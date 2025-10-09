@@ -1,0 +1,20 @@
+/* Tailwind v4 */
+@import "tailwindcss";
+
+html, body { margin: 0; padding: 0; height: 100%; }
+
+:root {
+  --stroke: #35D0DB;
+  --ocean-start: #07334A;
+  --ocean-end: #0D3E56;
+}
+
+.frame-edge {
+  box-shadow: 0 0 0 2px rgba(53, 208, 219, .35) inset;
+  border-radius: 8px;
+}
+
+.logo-hand {
+  font-family: var(--font-caveat), cursive;
+  letter-spacing: .5px;
+}
