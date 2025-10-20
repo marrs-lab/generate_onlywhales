@@ -1,20 +1,25 @@
 /* Tailwind v4 */
 @import "tailwindcss";
 
-html, body { margin: 0; padding: 0; height: 100%; }
+html,
+body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+}
 
 :root {
-  --stroke: #35D0DB;
-  --ocean-start: #07334A;
-  --ocean-end: #0D3E56;
+    --stroke: #35d0db;
+    --ocean-start: #07334a;
+    --ocean-end: #0d3e56;
 }
 
 .frame-edge {
-  box-shadow: 0 0 0 2px rgba(53, 208, 219, .35) inset;
-  border-radius: 8px;
+    box-shadow: 0 0 0 2px rgba(53, 208, 219, 0.35) inset;
+    border-radius: 8px;
 }
 
 .logo-hand {
-  font-family: var(--font-caveat), cursive;
-  letter-spacing: .5px;
+    font-family: var(--font-caveat), cursive;
+    letter-spacing: 0.5px;
 }
