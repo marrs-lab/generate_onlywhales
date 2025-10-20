@@ -12,10 +12,10 @@
 
 <!--- Explain subtasks as a ToDo List, if needed create additional issues or Tasks -->
 
--   [ ] first subtask
--   [ ] ...
--   [ ]
--   [ ]
+- [ ] first subtask
+- [ ] ...
+- [ ]
+- [ ]
 
 ## Additional notes
 
