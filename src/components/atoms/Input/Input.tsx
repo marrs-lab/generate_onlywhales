@@ -9,27 +9,28 @@ export const Input: React.FC<InputProps> = ({
     className = "",
     ...props
 }) => {
-    const baseClasses =
-        "border rounded-md focus:outline-none focus:ring-2 focus:ring-whale-500 focus:border-whale-500 transition-colors";
+    const baseClasses = "px-3 py-2 rounded focus:outline-none transition-colors w-full resize-none";
 
-    const variantClasses = {
-        prompt: "px-3 py-2 text-sm",
-        contact: "px-4 py-4 text-lg min-h-[120px]",
-    };
+    const variantClass = {
+        [InputVariant.PROMPT]: "bg-color-ocean-900 text-white border-color-ocean-600",
+        [InputVariant.SIMPLE]: "bg-color-ocean-900 text-white border-color-ocean-600",
+        [InputVariant.CONTACT]: "bg-color-ocean-900 text-white border-color-ocean-600",
+        [InputVariant.ESSAY]: "bg-color-ocean-900 text-white border-color-ocean-600",
+    }[variant];
 
-    const errorClasses = error
-        ? "border-red-500 focus:ring-red-500 focus:border-red-500"
-        : "border-secondary-300";
+    console.log("Current variant:", variant);
+    console.log("Variant class:", variantClass);
+    console.log("Available keys:", Object.keys(InputVariant));
 
-    const classes = `${baseClasses} ${variantClasses[variant]} ${errorClasses} ${className}`;
+    const errorClasses = error ? "border-red-500 focus:ring-red-500 focus:border-red-500" : "";
 
-    const InputComponent = multiline || variant === InputVariant.CONTACT ? "textarea" : "input";
+    const classes = `${baseClasses} ${variantClass} ${errorClasses} ${className}`;
+
+    const InputComponent = multiline || variant === InputVariant.ESSAY ? "textarea" : "input";
 
     return (
         <div className="w-full">
-            {label && (
-                <label className="block text-sm font-medium text-secondary-700 mb-2">{label}</label>
-            )}
+            {label && <label className="block text-sm font-medium text-white mb-2">{label}</label>}
             <InputComponent
                 className={classes}
                 {...(InputComponent === "textarea" ? { rows: 4 } : {})}

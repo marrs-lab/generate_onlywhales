@@ -67,7 +67,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ className = "" }) => {
             // Reset form on success
             setFormData({ name: "", email: "", subject: "", message: "" });
             alert("Email sent successfully!");
-        } catch (e) {
+        } catch (err) {
             alert("Failed to send email");
         } finally {
             setIsSubmitting(false);
@@ -77,7 +77,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ className = "" }) => {
     return (
         <form onSubmit={handleSubmit} className={`space-y-6 ${className}`}>
             <Input
-                variant={InputVariant.PROMPT}
+                variant={InputVariant.SIMPLE}
                 label="Your Name"
                 name="name"
                 value={formData.name}
@@ -88,7 +88,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ className = "" }) => {
             />
 
             <Input
-                variant={InputVariant.PROMPT}
+                variant={InputVariant.SIMPLE}
                 label="Email Address"
                 name="email"
                 type="email"
@@ -100,7 +100,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ className = "" }) => {
             />
 
             <Input
-                variant={InputVariant.PROMPT}
+                variant={InputVariant.SIMPLE}
                 label="Subject"
                 name="subject"
                 value={formData.subject}
@@ -111,7 +111,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ className = "" }) => {
             />
 
             <Input
-                variant={InputVariant.CONTACT}
+                variant={InputVariant.ESSAY}
                 label="Your Message"
                 name="message"
                 value={formData.message}

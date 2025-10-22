@@ -9,4 +9,6 @@ export interface InputProps
 export enum InputVariant {
     PROMPT = "prompt",
     CONTACT = "contact",
+    SIMPLE = "simple",
+    ESSAY = "essay",
 }

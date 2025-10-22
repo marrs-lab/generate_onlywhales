@@ -12,6 +12,16 @@ body {
     --stroke: #35d0db;
     --ocean-start: #07334a;
     --ocean-end: #0d3e56;
+    --color-ocean-50: #e6f4f4;
+    --color-ocean-100: #cce9e9;
+    --color-ocean-200: #99d3d3;
+    --color-ocean-300: #66bdbd;
+    --color-ocean-400: #33a7a7;
+    --color-ocean-500: #0d5c6e;
+    --color-ocean-600: #0a4a58;
+    --color-ocean-700: #083842;
+    --color-ocean-800: #05252c;
+    --color-ocean-900: #031316;
 }
 
 .frame-edge {
