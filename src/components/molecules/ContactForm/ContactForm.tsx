@@ -31,7 +31,6 @@ export const ContactForm: React.FC<ContactFormProps> = ({ className = "" }) => {
         const { name, value } = e.target;
         setFormData((prev) => ({ ...prev, [name]: value }));
 
-        // Clear error when user starts typing
         if (errors[name as keyof FormData]) {
             setErrors((prev) => ({ ...prev, [name]: "" }));
         }

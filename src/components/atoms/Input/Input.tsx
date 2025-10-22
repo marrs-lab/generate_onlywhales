@@ -9,7 +9,8 @@ export const Input: React.FC<InputProps> = ({
     className = "",
     ...props
 }) => {
-    const baseClasses = "px-3 py-2 rounded focus:outline-none transition-colors w-full resize-none";
+    const baseClasses =
+        "px-3 py-2 rounded focus:outline-none transition-colors w-full resize-none border";
 
     const variantClass = {
         [InputVariant.PROMPT]: "bg-color-ocean-900 text-white border-color-ocean-600",
