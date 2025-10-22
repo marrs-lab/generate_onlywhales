@@ -36,7 +36,7 @@ export const MenuButton: React.FC<MenuButtonProps> = ({
                     strokeLinecap="round"
                 />
             </svg>
-            Menu (soon)
+            <span className="whitespace-nowrap">Menu (soon)</span>
         </button>
     );
 };

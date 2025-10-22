@@ -10,6 +10,7 @@ interface NavLinksProps {
     mobile?: boolean;
     showMenu?: boolean;
     showTitle?: boolean;
+    showHomeLink?: boolean;
     //add config to toggle each of nav links?
 }
 
@@ -17,12 +18,20 @@ const NAV_LINKS: NavLink[] = [
     { href: "/tool", label: "Tool" },
     { href: "/about", label: "About" },
     { href: "/contact", label: "Contact" },
+    { href: "/", label: "Home" },
 ];
 
-export const NavLinkBar: React.FC<NavLinksProps> = ({ mobile = false, showMenu = false }) => {
+export const NavLinkBar: React.FC<NavLinksProps> = ({
+    mobile = false,
+    showMenu = false,
+    showTitle = true,
+    showHomeLink = false,
+}) => {
     const containerClasses = mobile
         ? "flex flex-col space-y-4"
         : "hidden md:flex items-center justify-end space-x-4";
+
+    const links = NAV_LINKS.filter((link) => (showHomeLink ? true : link.label !== "Home"));
 
     return (
         <nav
@@ -30,10 +39,10 @@ export const NavLinkBar: React.FC<NavLinksProps> = ({ mobile = false, showMenu =
             role="navigation"
             aria-label="Main navigation"
         >
-            <div className="flex-shrink-0">{showMenu && <MenuButton />}</div>
-            <header className="text-lg font-semibold text-white">Ecoloop AI</header>
+            <div className="flex-shrink-0 w-9">{showMenu && <MenuButton />}</div>
+            {showTitle && <header className="text-lg font-semibold text-white">Ecoloop AI</header>}
             <div className={containerClasses}>
-                {NAV_LINKS.map((link) => (
+                {links.map((link) => (
                     <LinkButton
                         key={link.href}
                         href={link.href}

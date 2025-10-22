@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import { NavLinkBar } from "@/components/organisms/NavLinkBar";
 import { useCallback, useMemo, useRef, useState, type MouseEvent } from "react";
 
 import SpeciesDetail from "@/components/SpeciesDetail";
@@ -115,31 +115,7 @@ export default function ToolPage() {
             onMouseUp={handleMouseUp}
             onMouseLeave={handleMouseUp}
         >
-            <header className="relative z-20 flex items-center justify-between border-b border-white/10 bg-slate-900/60 px-4 py-3 backdrop-blur md:px-6">
-                <button
-                    className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/10 px-3 py-2 text-sm text-white hover:bg-white/15"
-                    title="Navigation (coming soon)"
-                    type="button"
-                >
-                    <svg
-                        width="18"
-                        height="18"
-                        viewBox="0 0 24 24"
-                        className="opacity-80"
-                        aria-hidden
-                    >
-                        <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" strokeWidth="2" />
-                    </svg>
-                    Menu (soon)
-                </button>
-                <div className="font-bold tracking-wide text-white/90">Ecoloop AI — Tool</div>
-                <Link
-                    href="/"
-                    className="rounded-full border border-white/15 bg-white/10 px-3 py-2 text-sm text-white hover:bg-white/15"
-                >
-                    Home
-                </Link>
-            </header>
+            <NavLinkBar showMenu showHomeLink />
 
             <div className="relative z-0 w-full" style={{ height: "calc(100vh - 56px)" }}>
                 <aside
