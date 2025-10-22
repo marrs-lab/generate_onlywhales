@@ -1,12 +1,13 @@
 import React from "react";
 
-// export types
+// TODO: export types
 interface MenuButtonProps {
     onClick?: () => void;
     disabled?: boolean;
     className?: string;
 }
 
+// TODO: build as molecule of simple button?
 export const MenuButton: React.FC<MenuButtonProps> = ({
     onClick,
     disabled = false,
