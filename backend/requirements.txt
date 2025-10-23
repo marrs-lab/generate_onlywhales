@@ -5,6 +5,9 @@ requests==2.32.3
 python-dotenv==1.1.0
 pillow==11.1.0
 
+# models
+replicate==1.0.7
+
 # db
 supabase==2.22.1
 
