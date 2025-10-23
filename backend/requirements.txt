@@ -15,3 +15,6 @@ supabase==2.22.1
 # format
 black==24.10.0
 pylint==3.3.5
+
+# testing
+pytest==8.4.2
