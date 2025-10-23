@@ -1,0 +1,13 @@
+uvicorn==0.38.0
+fastapi==0.119.1
+pydantic==2.12.3
+requests==2.32.3
+python-dotenv==1.1.0
+pillow==11.1.0
+
+# db
+supabase==2.22.1
+
+# format
+black==24.10.0
+pylint==3.3.5

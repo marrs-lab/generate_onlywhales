@@ -1,5 +1,13 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
+# backend
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/.venv/
+**/.env/
+
+
 # dependencies
 **/package-lock.json
 **/node_modules
