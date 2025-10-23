@@ -1,5 +1,24 @@
+import React from "react";
+import { NavLinkBar } from "@/components/organisms/NavLinkBar";
+import { ContactFormHero } from "@/components/atoms/ContactFormHero";
+import { ContactForm } from "@/components/molecules/ContactForm";
+
 export default function Contact() {
     return (
-        <div className="min-h-screen grid place-items-center text-white">Contact coming soon…</div>
+        <main className="relative min-h-screen w-full bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800">
+            <NavLinkBar showMenu />
+
+            <div className="container mx-auto px-6 py-16">
+                <div className="max-w-4xl mx-auto">
+                    <ContactFormHero />
+
+                    <div className="bg-white/10 backdrop-blur-md rounded-2xl p-8 md:p-12 border border-white/20 shadow-2xl">
+                        <ContactForm className="max-w-2xl mx-auto" />
+                    </div>
+                </div>
+            </div>
+
+            <div className="pointer-events-none absolute inset-0 bg-black/10" />
+        </main>
     );
 }
