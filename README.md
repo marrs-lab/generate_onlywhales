@@ -125,12 +125,7 @@ npm run format   # Format with Prettier
 **Backend:**
 
 ```bash
-uvicorn app.main:app --reload  # Start development server
-pytest                         # Run tests
+python -m pytest               # Run tests
 black .                        # Format code
 pylint app/                    # Lint code
 ```
-
-## License
-
-This project is part of CompSci 408 coursework.
