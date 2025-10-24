@@ -18,18 +18,18 @@ class Settings(BaseSettings):
     environment: str = "development"
 
     # Database settings
-    database_url: Optional[str] = None
+    database_url: str
 
     # Supabase settings
-    supabase_url: Optional[str] = None
-    supabase_anon_key: Optional[str] = None
-    supabase_service_role_key: Optional[str] = None
+    supabase_url: str
+    supabase_anon_key: str
+    supabase_service_role_key: str
 
     # S3 Storage settings
-    s3_access_key: Optional[str] = None
-    s3_secret_key: Optional[str] = None
-    s3_region: Optional[str] = None
-    s3_endpoint: Optional[str] = None
+    s3_access_key: str
+    s3_secret_key: str
+    s3_region: str
+    s3_endpoint: str
 
     # API settings
     api_v1_prefix: str = "/api/v1"
@@ -39,4 +39,4 @@ class Settings(BaseSettings):
 
 
 # Create a global settings instance
-settings = Settings()
+settings = Settings()  # type: ignore
