@@ -12,7 +12,7 @@ const compat = new FlatCompat({
 const eslintConfig = [
     ...compat.extends("next/core-web-vitals", "next/typescript"),
     {
-        files: ["**/*.{js,jsx,ts,tsx}"],
+        files: ["./**/*.{js,jsx,ts,tsx}"],
         rules: {
             // Standard formatting rules
             indent: ["error", 4, { SwitchCase: 1 }],

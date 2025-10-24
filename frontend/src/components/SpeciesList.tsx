@@ -1,7 +1,7 @@
 "use client";
 
 import SpeciesCard from "./SpeciesCard";
-import type { Species } from "@/data/species";
+import type { Species } from "../data/species";
 
 type SpeciesListProps = {
     species: Species[];

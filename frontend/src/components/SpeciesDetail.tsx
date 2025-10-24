@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 
-import type { Species } from "@/data/species";
+import type { Species } from "../data/species";
 
 type SpeciesDetailProps = {
     species: Species;
