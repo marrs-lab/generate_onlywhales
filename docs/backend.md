@@ -85,6 +85,12 @@ ALLOWED_ORIGINS=["http://localhost:3000"]
 
 ### Development
 
+```bash
+supabase start
+#...
+supabase stop
+```
+
 ### Production
 
 To be implemented
