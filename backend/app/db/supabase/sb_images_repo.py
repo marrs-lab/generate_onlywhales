@@ -37,7 +37,7 @@ class SupabaseImagesRepository(ABC):
     async def insert(self, images: ImagesInsert) -> Optional[Images]:
         response = (
             self.client.table(self.table_name)
-            .insert(images.model_dump(exclude_none=True))
+            .insert(images.model_dump(exclude_none=True, mode="json"))
             .execute()
         )
 
@@ -57,7 +57,7 @@ class SupabaseImagesRepository(ABC):
     async def update(self, id: int, images: ImagesUpdate) -> Optional[Images]:
         response = (
             self.client.table(self.table_name)
-            .update(images.model_dump())
+            .update(images.model_dump(exclude_none=True, mode="json"))
             .eq("id", id)
             .execute()
         )

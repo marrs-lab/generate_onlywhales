@@ -54,7 +54,10 @@ async def seed_whale_species():
             description=species.get("description"),
             characteristics=species.get("characteristics"),
         )
-
+        try:
+            await whale_species_repo.delete(species["id"])
+        except Exception as e:
+            pass
         response = await whale_species_repo.insert(whale_species_insert)
 
         if isinstance(response, WhaleSpecies):

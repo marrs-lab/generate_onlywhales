@@ -61,16 +61,6 @@ async def seed_images():
     failed_inserts = 0
 
     for idx, image in enumerate(images_data, 1):
-        # Convert species_id from string to int if needed
-        species_id = None
-        if image.get("species_id"):
-            try:
-                species_id = int(image["species_id"])
-            except (ValueError, TypeError):
-                print(
-                    f"⚠️  Invalid species_id for image {idx}: {image.get('species_id')}"
-                )
-                species_id = None
         # Convert user_id string to UUID if needed
         user_id = uuid.UUID(image["user_id"])
 
@@ -82,7 +72,7 @@ async def seed_images():
             file_path=image["file_path"],
             image_type=image["image_type"],
             user_id=user_id,
-            species_id=species_id,
+            species_id=image.get("species_id"),
             status=status,
         )
 

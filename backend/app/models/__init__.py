@@ -53,3 +53,9 @@ __all__ = [
     "TrainingDatasets",
     "UploadedImages",
 ]
+
+# Rebuild models to resolve forward references from TYPE_CHECKING
+WhaleSpecies.model_rebuild()
+Images.model_rebuild()
+Users.model_rebuild()
+ActivityLog.model_rebuild()

@@ -1,4 +1,4 @@
-from typing import Optional, Any
+from typing import Optional
 from app.db.repositories.whale_species_repo import WhaleSpeciesRepository
 from app.models.whale_species_model import (
     WhaleSpecies,
@@ -30,6 +30,7 @@ class SupabaseWhaleSpeciesRepository(WhaleSpeciesRepository):
             .execute()
         )
         try:
+            WhaleSpecies.model_rebuild()
             return WhaleSpecies.model_validate(response.data)
         except ValidationError as e:
             logger.error(
@@ -42,7 +43,7 @@ class SupabaseWhaleSpeciesRepository(WhaleSpeciesRepository):
     ) -> Optional[WhaleSpecies]:
         response = (
             self.client.table(self.table_name)
-            .update(species.model_dump())
+            .update(species.model_dump(exclude_none=True, mode="json"))
             .eq("id", species_id)
             .execute()
         )
@@ -57,7 +58,7 @@ class SupabaseWhaleSpeciesRepository(WhaleSpeciesRepository):
     async def insert(self, whale_species: WhaleSpeciesInsert) -> Optional[WhaleSpecies]:
         response = (
             self.client.table(self.table_name)
-            .insert(whale_species.model_dump(exclude_none=True))
+            .insert(whale_species.model_dump(exclude_none=True, mode="json"))
             .execute()
         )
         try:
