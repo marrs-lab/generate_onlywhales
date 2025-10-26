@@ -1,0 +1,110 @@
+[
+    {
+        "common_name": "Humpback Whale",
+        "scientific_name": "Megaptera novaeangliae",
+        "family": "Balaenopteridae",
+        "genus": "Megaptera",
+        "description": "Large baleen whale known for complex songs and acrobatic breaching behavior",
+        "characteristics": {
+            "length": "12-16 meters",
+            "weight": "25-30 tonnes",
+            "diet": "Krill, small fish",
+            "conservation_status": "Least Concern",
+            "distinctive_features": [
+                "Long pectoral fins",
+                "Knobby head",
+                "Black and white tail flukes"
+            ]
+        }
+    },
+    {
+        "common_name": "Blue Whale",
+        "scientific_name": "Balaenoptera musculus",
+        "family": "Balaenopteridae",
+        "genus": "Balaenoptera",
+        "description": "The largest animal to have ever lived on Earth",
+        "characteristics": {
+            "length": "24-27 meters",
+            "weight": "100-200 tonnes",
+            "diet": "Krill",
+            "conservation_status": "Endangered",
+            "distinctive_features": [
+                "Blue-gray coloration",
+                "Mottled skin pattern",
+                "Enormous size"
+            ]
+        }
+    },
+    {
+        "common_name": "Orca",
+        "scientific_name": "Orcinus orca",
+        "family": "Delphinidae",
+        "genus": "Orcinus",
+        "description": "Largest member of the dolphin family, highly intelligent apex predator",
+        "characteristics": {
+            "length": "6-8 meters",
+            "weight": "3-6 tonnes",
+            "diet": "Fish, seals, other marine mammals",
+            "conservation_status": "Data Deficient",
+            "distinctive_features": [
+                "Black and white coloration",
+                "Tall dorsal fin",
+                "White eye patches"
+            ]
+        }
+    },
+    {
+        "common_name": "Beluga Whale",
+        "scientific_name": "Delphinapterus leucas",
+        "family": "Monodontidae",
+        "genus": "Delphinapterus",
+        "description": "Small, white Arctic whale known for its vocalization abilities",
+        "characteristics": {
+            "length": "4-5 meters",
+            "weight": "1.5 tonnes",
+            "diet": "Fish, squid, crustaceans",
+            "conservation_status": "Least Concern",
+            "distinctive_features": [
+                "White coloration",
+                "Rounded head (melon)",
+                "No dorsal fin"
+            ]
+        }
+    },
+    {
+        "common_name": "Gray Whale",
+        "scientific_name": "Eschrichtius robustus",
+        "family": "Eschrichtiidae",
+        "genus": "Eschrichtius",
+        "description": "Baleen whale known for one of the longest migrations of any mammal",
+        "characteristics": {
+            "length": "12-15 meters",
+            "weight": "15-35 tonnes",
+            "diet": "Bottom-dwelling amphipods",
+            "conservation_status": "Least Concern",
+            "distinctive_features": [
+                "Gray coloration",
+                "Barnacle-covered skin",
+                "No dorsal fin"
+            ]
+        }
+    },
+    {
+        "common_name": "Sperm Whale",
+        "scientific_name": "Physeter macrocephalus",
+        "family": "Physeteridae",
+        "genus": "Physeter",
+        "description": "Largest toothed whale and deepest diving mammal",
+        "characteristics": {
+            "length": "16-20 meters",
+            "weight": "40-50 tonnes",
+            "diet": "Giant squid, fish",
+            "conservation_status": "Vulnerable",
+            "distinctive_features": [
+                "Large square head",
+                "Wrinkled skin",
+                "Single blowhole on left side"
+            ]
+        }
+    }
+]
