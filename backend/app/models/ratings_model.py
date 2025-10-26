@@ -1,11 +1,12 @@
 from __future__ import annotations
+from typing import TYPE_CHECKING
 from pydantic import Field, UUID4
 import datetime
 
 from app.models.custom_models import CustomModel, CustomModelInsert, CustomModelUpdate
 
-from app.models.images_model import Images
-from app.models.users_model import Users
+if TYPE_CHECKING:
+    from app.models import Images, Users
 
 
 class RatingsBaseSchema(CustomModel):

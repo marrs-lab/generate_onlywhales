@@ -1,16 +1,14 @@
 from __future__ import annotations
 from ipaddress import IPv4Address, IPv6Address
 from pydantic import Field, UUID4, Json
-from typing import Any
+from typing import Any, TYPE_CHECKING
 import datetime
 
 from app.models.custom_models import CustomModel, CustomModelInsert, CustomModelUpdate
 from app.models.enum_types import PublicActivityTypeEnum
 
-from app.models.users_model import Users
-from app.models.images_model import Images
-from app.models.training_datasets_model import TrainingDatasets
-from app.models.model_checkpoints_model import ModelCheckpoints
+if TYPE_CHECKING:
+    from app.models import Users, Images, TrainingDatasets, ModelCheckpoints
 
 
 class ActivityLogBaseSchema(CustomModel):

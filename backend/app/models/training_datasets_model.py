@@ -1,14 +1,13 @@
 from __future__ import annotations
 from decimal import Decimal
 from pydantic import Field, UUID4
+from typing import TYPE_CHECKING
 import datetime
 
 from app.models.custom_models import CustomModel, CustomModelInsert, CustomModelUpdate
 
-from app.models.whale_species_model import WhaleSpecies
-from app.models.users_model import Users
-from app.models.activity_log_model import ActivityLog
-from app.models.training_dataset_images_model import TrainingDatasetImages
+if TYPE_CHECKING:
+    from app.models import WhaleSpecies, Users, ActivityLog, TrainingDatasetImages
 
 
 class TrainingDatasetsBaseSchema(CustomModel):

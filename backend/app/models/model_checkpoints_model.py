@@ -1,13 +1,12 @@
 from __future__ import annotations
 from pydantic import Field, UUID4, Json
-from typing import Any
+from typing import TYPE_CHECKING, Any
 import datetime
 
 from app.models.custom_models import CustomModel, CustomModelInsert, CustomModelUpdate
 
-from app.models.whale_species_model import WhaleSpecies
-from app.models.users_model import Users
-from app.models.activity_log_model import ActivityLog
+if TYPE_CHECKING:
+    from app.models import WhaleSpecies, Users, ActivityLog
 
 
 class ModelCheckpointsBaseSchema(CustomModel):

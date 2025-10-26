@@ -1,21 +1,13 @@
 from __future__ import annotations
-from decimal import Decimal
-from enum import Enum
-from ipaddress import IPv4Address, IPv6Address
-from pydantic import BaseModel
 from pydantic import Field
-from pydantic import UUID4
-from typing import Any
-from typing import Any
+from typing import Any, TYPE_CHECKING
 from pydantic import Json
 import datetime
 
 from app.models.custom_models import CustomModel, CustomModelInsert, CustomModelUpdate
 
-from app.models.images_model import Images
-from app.models.model_checkpoints_model import ModelCheckpoints
-from app.models.prompts_model import Prompts
-from app.models.training_datasets_model import TrainingDatasets
+if TYPE_CHECKING:
+    from app.models import Images, ModelCheckpoints, Prompts, TrainingDatasets
 
 
 class WhaleSpeciesBaseSchema(CustomModel):

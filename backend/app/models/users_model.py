@@ -1,24 +1,20 @@
 from __future__ import annotations
-from decimal import Decimal
-from enum import Enum
-from ipaddress import IPv4Address, IPv6Address
-from pydantic import BaseModel
-from pydantic import Field
-from pydantic import UUID4
-from typing import Any
-from typing import Any
-from pydantic import Json
+from pydantic import Field, UUID4
+from typing import TYPE_CHECKING
 import datetime
 
 from app.models.custom_models import CustomModel, CustomModelInsert, CustomModelUpdate
 from app.models.enum_types import PublicUserRoleEnum
 
-from app.models.activity_log_model import ActivityLog
-from app.models.images_model import Images
-from app.models.model_checkpoints_model import ModelCheckpoints
-from app.models.prompts_model import Prompts
-from app.models.ratings_model import Ratings
-from app.models.training_datasets_model import TrainingDatasets
+if TYPE_CHECKING:
+    from app.models import (
+        ActivityLog,
+        Images,
+        ModelCheckpoints,
+        Prompts,
+        Ratings,
+        TrainingDatasets,
+    )
 
 
 class UsersBaseSchema(CustomModel):

@@ -1,18 +1,13 @@
 from __future__ import annotations
 from decimal import Decimal
-from enum import Enum
-from ipaddress import IPv4Address, IPv6Address
-from pydantic import BaseModel
-from pydantic import Field
-from pydantic import UUID4
-from typing import Any
-from typing import Any
-from pydantic import Json
+from pydantic import Field, UUID4, Json
+from typing import TYPE_CHECKING, Any
 import datetime
 
 from app.models.custom_models import CustomModel, CustomModelInsert, CustomModelUpdate
 
-from app.models.images_model import Images
+if TYPE_CHECKING:
+    from app.models import Images
 
 
 class UploadedImagesBaseSchema(CustomModel):

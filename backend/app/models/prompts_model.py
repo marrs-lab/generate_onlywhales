@@ -1,12 +1,12 @@
 from __future__ import annotations
-from pydantic import Field
-from pydantic import UUID4
+from typing import TYPE_CHECKING
+from pydantic import Field, UUID4
 import datetime
 
 from app.models.custom_models import CustomModel, CustomModelInsert, CustomModelUpdate
 
-from app.models.users_model import Users
-from app.models.whale_species_model import WhaleSpecies
+if TYPE_CHECKING:
+    from app.models import Users, WhaleSpecies
 
 
 class PromptsBaseSchema(CustomModel):

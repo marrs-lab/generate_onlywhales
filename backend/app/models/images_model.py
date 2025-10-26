@@ -1,18 +1,22 @@
 from __future__ import annotations
 from decimal import Decimal
 from pydantic import Field, UUID4
+from typing import TYPE_CHECKING
 import datetime
 
 from app.models.custom_models import CustomModel, CustomModelInsert, CustomModelUpdate
 from app.models.enum_types import PublicImageStatusEnum
 
-from app.models.users_model import Users
-from app.models.whale_species_model import WhaleSpecies
-from app.models.activity_log_model import ActivityLog
-from app.models.generated_images_model import GeneratedImages
-from app.models.ratings_model import Ratings
-from app.models.training_dataset_images_model import TrainingDatasetImages
-from app.models.uploaded_images_model import UploadedImages
+if TYPE_CHECKING:
+    from app.models import (
+        Users,
+        WhaleSpecies,
+        ActivityLog,
+        GeneratedImages,
+        Ratings,
+        TrainingDatasetImages,
+        UploadedImages,
+    )
 
 
 class ImagesBaseSchema(CustomModel):
