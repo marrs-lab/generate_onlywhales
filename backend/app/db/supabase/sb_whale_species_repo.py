@@ -1,0 +1,76 @@
+from typing import Optional, Any
+from app.db.repositories.whale_species_repo import WhaleSpeciesRepository
+from app.models.whale_species_model import (
+    WhaleSpecies,
+    WhaleSpeciesInsert,
+    WhaleSpeciesUpdate,
+)
+from pydantic import ValidationError
+from logging import getLogger
+from app.db.session import supabase
+
+logger = getLogger(__name__)
+
+
+class SupabaseWhaleSpeciesRepository(WhaleSpeciesRepository):
+    """
+    Supabase implementation of WhaleSpeciesRepository
+    """
+
+    def __init__(self):
+        self.client = supabase
+        self.table_name = "whale_species"
+
+    async def get_by_id(self, id: int) -> Optional[WhaleSpecies]:
+        response = (
+            self.client.table(self.table_name)
+            .select("*")
+            .eq("id", id)
+            .single()
+            .execute()
+        )
+        try:
+            return WhaleSpecies.model_validate(response.data)
+        except ValidationError as e:
+            logger.error(
+                f"Error validating whale species model: {e} for data: {response.data}"
+            )
+            return None
+
+    async def update(
+        self, species_id: int, species: WhaleSpeciesUpdate
+    ) -> Optional[WhaleSpecies]:
+        response = (
+            self.client.table(self.table_name)
+            .update(species.model_dump())
+            .eq("id", species_id)
+            .execute()
+        )
+        try:
+            return WhaleSpecies.model_validate(response.data)
+        except ValidationError as e:
+            logger.error(
+                f"Error updating whale species model: {e} for data: {response.data}"
+            )
+            return None
+
+    async def insert(self, whale_species: WhaleSpeciesInsert) -> Optional[WhaleSpecies]:
+        response = (
+            self.client.table(self.table_name)
+            .insert(whale_species.model_dump())
+            .execute()
+        )
+        try:
+            return WhaleSpecies.model_validate(response.data[0])
+        except ValidationError as e:
+            logger.error(
+                f"Error validating inserted whale species model: {e} for data: {response.data}"
+            )
+            return None
+
+    async def delete(self, species_id: int) -> bool:
+        response = (
+            self.client.table(self.table_name).delete().eq("id", species_id).execute()
+        )
+
+        return len(response.data) > 0
