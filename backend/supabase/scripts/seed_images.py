@@ -13,7 +13,6 @@ import uuid
 # Add the backend directory to Python path so we can import from app
 sys.path.append(str(Path(__file__).parent.parent))
 
-from app.db.session import supabase
 from app.db.supabase.sb_images_repo import SupabaseImagesRepository
 
 # Import from models __init__.py to avoid circular import issues
@@ -70,7 +69,7 @@ async def seed_images():
         # Create ImagesInsert object
         image_insert = ImagesInsert(
             file_path=image["file_path"],
-            image_type=image["image_type"],
+            image_type=image.get("image_type"),
             user_id=user_id,
             species_id=image.get("species_id"),
             status=status,
@@ -93,6 +92,10 @@ async def seed_images():
 
 
 if __name__ == "__main__":
+    # Have to manually add user before running this script
+    print(
+        "Please ensure that the user with ID 'b82380c0-f91e-46be-bf6c-c4948a2c7987' exists in the database before running this script."
+    )
     successful, failed = asyncio.run(seed_images())
     if failed == 0:
         print("All images were successfully seeded!")
