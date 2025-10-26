@@ -57,7 +57,7 @@ class SupabaseWhaleSpeciesRepository(WhaleSpeciesRepository):
     async def insert(self, whale_species: WhaleSpeciesInsert) -> Optional[WhaleSpecies]:
         response = (
             self.client.table(self.table_name)
-            .insert(whale_species.model_dump())
+            .insert(whale_species.model_dump(exclude_none=True))
             .execute()
         )
         try:

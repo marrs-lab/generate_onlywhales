@@ -36,7 +36,9 @@ class SupabaseImagesRepository(ABC):
 
     async def insert(self, images: ImagesInsert) -> Optional[Images]:
         response = (
-            self.client.table(self.table_name).insert(images.model_dump()).execute()
+            self.client.table(self.table_name)
+            .insert(images.model_dump(exclude_none=True))
+            .execute()
         )
 
         if not response.data or len(response.data) == 0:
