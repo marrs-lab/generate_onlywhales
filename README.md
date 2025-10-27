@@ -2,6 +2,17 @@
 
 We provide a user friendly interface to generate new whale iages with fine tuned Lora models. We grow a scientific database of real and generated images of various whale species that can be used for image detection and further fine tuning models.
 
+## Versions
+
+v0.3 - **Prototype_Complete**
+
+-   Completed first version of database
+-   repository layer design pattern
+-   pydantic models for database
+-   service layer fro fetching and uploading data
+-   api for communication with frontend
+-   frontend redesign
+
 ## Tech Stack
 
 ### Frontend
@@ -95,21 +106,12 @@ app_whales/
 ├── frontend/           # Next.js frontend application
 │   ├── src/app/       # App router pages
 │   ├── src/components/ # Reusable UI components
-│   └── public/        # Static assets including species images
 ├── backend/           # FastAPI backend application
 │   ├── app/          # Main application code
 │   ├── tests/        # Test files
 │   └── requirements.txt
 └── docs/             # Documentation
 ```
-
-## Contributing
-
-(1. Fork the repository) if external
-2. Create your feature branch (`git checkout -b num-amazing-feature`)
-3. Commit your changes (`git commit -m '[num] Add amazing feature'`)
-4. Push to the branch (`git push origin num-amazing-feature`)
-5. Open a Pull Request
 
 ## Development Commands
 
@@ -128,5 +130,5 @@ npm run format   # Format with Prettier
 python -m pytest               # Run tests
 black .                        # Format code
 pylint app/                    # Lint code
-uvicorn                        # api 
+uvicorn                        # api
 ```
