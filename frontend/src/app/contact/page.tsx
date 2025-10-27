@@ -1,7 +1,6 @@
-import React from "react";
-import { NavLinkBar } from "@/components/organisms/NavLinkBar";
 import { ContactFormHero } from "@/components/atoms/ContactFormHero";
 import { ContactForm } from "@/components/molecules/ContactForm";
+import { NavLinkBar } from "@/components/organisms/NavLinkBar";
 
 export default function Contact() {
     return (
