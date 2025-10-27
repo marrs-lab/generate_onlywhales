@@ -57,7 +57,7 @@ cd backend
 sh initial_setup.sh
 ```
 
-API available at [http://localhost:8000](http://localhost:8000)
+API available at [http://0.0.0.0:8000](http://0.0.0.0:8000)
 
 ### Environment Setup
 
@@ -105,10 +105,10 @@ app_whales/
 
 ## Contributing
 
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
+(1. Fork the repository) if external
+2. Create your feature branch (`git checkout -b num-amazing-feature`)
+3. Commit your changes (`git commit -m '[num] Add amazing feature'`)
+4. Push to the branch (`git push origin num-amazing-feature`)
 5. Open a Pull Request
 
 ## Development Commands
@@ -128,4 +128,5 @@ npm run format   # Format with Prettier
 python -m pytest               # Run tests
 black .                        # Format code
 pylint app/                    # Lint code
+uvicorn                        # api 
 ```
