@@ -27,8 +27,8 @@ export default function SpeciesDetail({ species, onBack }: SpeciesDetailProps) {
             </div>
 
             <div className="flex items-center gap-4 text-sm text-white/80">
-                <div>⭐️⭐️⭐️☆☆ (3/5)</div>
-                <div>CLIP similarity: 70</div>
+                <div>Average Rating: ⭐️⭐️⭐️☆ ☆ (3/5)</div>
+                <div>Average CLIP Similarity: 70</div>
             </div>
 
             <div className="flex flex-wrap gap-2">
@@ -62,8 +62,9 @@ export default function SpeciesDetail({ species, onBack }: SpeciesDetailProps) {
             </div>
 
             <p className="text-sm leading-relaxed text-white/80">
-                A placeholder description for {species.common}. This section will contain details
-                about the images and the species. Content is static for now.
+                A placeholder description for the {species.common}. This section will contain details
+                about the images and the species. Content is static for now until database is completely
+                implemented.
             </p>
         </div>
     );
