@@ -7,10 +7,10 @@ from app.api.v1.schemas.images_schemas import (
     ImagesListForModelOverviewResponse,
 )
 
-router = APIRouter(prefix="/species")
+router = APIRouter(prefix="/images")
 
 
-@router.get("/images", response_model=ImagesListForModelOverviewResponse)
+@router.get("/species", response_model=ImagesListForModelOverviewResponse)
 async def get_images_by_species(
     species_name: str,
     amount: int = 4,
