@@ -75,3 +75,20 @@ class SupabaseWhaleSpeciesRepository(WhaleSpeciesRepository):
         )
 
         return len(response.data) > 0
+
+    async def get_by_name(self, common_name: str) -> Optional[WhaleSpecies]:
+        """Get a whale species by common name"""
+        response = (
+            self.client.table(self.table_name)
+            .select("*")
+            .eq("common_name", common_name)
+            .single()
+            .execute()
+        )
+        try:
+            return WhaleSpecies.model_validate(response.data)
+        except ValidationError as e:
+            logger.error(
+                f"Error validating whale species model by name: {e} for data: {response.data}"
+            )
+            return None

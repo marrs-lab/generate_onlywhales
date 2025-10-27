@@ -9,13 +9,13 @@ class ImagesRepository(ABC):
         pass
 
     @abstractmethod
-    async def insert(self, images: ImagesInsert) -> None:
+    async def insert(self, images: ImagesInsert) -> Optional[Images]:
         pass
 
     @abstractmethod
-    async def update(self, id: int, images: ImagesUpdate) -> None:
+    async def update(self, id: int, images: ImagesUpdate) -> Optional[Images]:
         pass
 
     @abstractmethod
-    def delete(self, id: int) -> bool:
+    async def delete(self, id: int) -> bool:
         pass
