@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
-
+import { useEffect, useState } from "react";
 import type { Species } from "../data/species";
+import { apiService, ImageForDisplayResponse } from "../lib/api";
 
 type SpeciesDetailProps = {
     species: Species;
@@ -10,6 +11,34 @@ type SpeciesDetailProps = {
 };
 
 export default function SpeciesDetail({ species, onBack }: SpeciesDetailProps) {
+    const [images, setImages] = useState<ImageForDisplayResponse[]>([]);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState<string | null>(null);
+
+    useEffect(() => {
+        const fetchImages = async () => {
+            setLoading(true);
+            setError(null);
+
+            try {
+                const response = await apiService.getImagesBySpecies(species.common);
+                if (!response.images || response.total === 0) {
+                    setImages([]);
+                    return;
+                }
+                setImages(response.images);
+            } catch (err) {
+                console.error("Error fetching images:", err);
+                setError(`Failed to load images for ${species.common}`);
+                setImages([]);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchImages();
+    }, []); // Empty dependency array to run only once on mount
+
     return (
         <div className="space-y-4">
             <div className="flex items-center gap-3">
@@ -43,14 +72,14 @@ export default function SpeciesDetail({ species, onBack }: SpeciesDetailProps) {
             </div>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {species.images.slice(0, 4).map((image, index) => (
+                {images.map((image, index) => (
                     <div
                         key={image.url}
                         className="overflow-hidden rounded-lg border border-white/10 bg-white/5"
                     >
                         <Image
                             src={image.url}
-                            alt={`${species.common} ${index + 1}`}
+                            alt={`${species.common} image ${index + 1}`}
                             width={800}
                             height={600}
                             sizes="(max-width: 768px) 100vw, 50vw"
@@ -62,9 +91,9 @@ export default function SpeciesDetail({ species, onBack }: SpeciesDetailProps) {
             </div>
 
             <p className="text-sm leading-relaxed text-white/80">
-                A placeholder description for the {species.common}. This section will contain details
-                about the images and the species. Content is static for now until database is completely
-                implemented.
+                A placeholder description for the {species.common}. This section will contain
+                details about the images and the species. Content is static for now until database
+                is completely implemented.
             </p>
         </div>
     );
