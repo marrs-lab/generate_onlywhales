@@ -11,7 +11,9 @@ import "./globals.css";
         src: [{path: './fonts/Plusquam Sans Bold.woff2'}], variable: "--font-plusquam"});
 
     export const metadata: Metadata = {
-        title: "EcoLoop Identification",
+        title: {
+            default: "ecoLoop",
+            template: "%s | ecoLoop",},
         description: "Explore all our data and options.",
     };
 
