@@ -93,6 +93,12 @@ body {
     --stroke: #35d0db;
     --ocean-start: #07334a;
     --ocean-end: #0d3e56;
+    --color-primary: #0F3A53;
+    --color-secondary: #E6F0F7;
+    --color-accent: #C2410C;
+    --color-accent-complement: #1DD3B0;
+    --color-text: #0B1220;
+    --color-muted: #9FB3C3; 
 }
 
 .frame-edge {

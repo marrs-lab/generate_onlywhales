@@ -42,9 +42,6 @@ return (
         <NavLinkBar />
     </div>
 
-    <img src="/hero/overlay.png" 
-    className="absolute inset-0 z-10 h-full w-full object-cover" />
-
     <div className="relative z-20 flex h-full items-start justify-center px-8 pt-16 md:px-16">
         <section className="w-full max-w-5xl text-center">
         <h1 className="hero-splash-text">
@@ -53,10 +50,12 @@ return (
 
         <div className= "cutout"/>
 
-        <div className="mt-85">
-            <LinkButton href="/tool" variant={LinkButtonVariant.HIGHLIGHT}>
-                Get started now!
-            </LinkButton>
+        <div className="relative z-30 mt-8 inline-block">
+            <LinkButton href="/tool" 
+                variant={LinkButtonVariant.HIGHLIGHT}
+                className= "px-8 py-4 text-lg md:text-xl font-bold shadow-lg">
+                    Get Started HERE!
+                </LinkButton>
             </div>
         </section>
     </div>

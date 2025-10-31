@@ -13,7 +13,7 @@ import "./globals.css";
     export const metadata: Metadata = {
         title: {
             default: "ecoLoop",
-            template: "%s | ecoLoop",},
+            template: "ecoLoop | %s",},
         description: "Explore all our data and options.",
     };
 
