@@ -63,9 +63,13 @@
         position: absolute;
         inset: 0;
         z-index: 25;
-        background: linear-gradient(to bottom left,
-            rgb(255 255 255 / 0.2),
-            rgb(255 255 255 / 0.7));
+        background: linear-gradient(to bottom,
+            rgba(var(--color-secondary-rgb), 0.1) 0%,
+            rgba(var(--color-secondary-rgb), 0.2) 30%,
+            rgba(var(--color-secondary-rgb), 0.4) 60%,
+            rgba(var(--color-secondary-rgb), 0.9) 80%,
+            rgba(var(--color-secondary-rgb), 1) 100%
+        );
         backdrop-filter: blur(1px);
         clip-path: polygon(100% 30%, 100% 100%, 0% 100%);
     }
@@ -95,6 +99,7 @@ body {
     --ocean-end: #0d3e56;
     --color-primary: #0F3A53;
     --color-secondary: #E6F0F7;
+    --color-secondary-rgb: 230, 240, 247;
     --color-accent: #C2410C;
     --color-accent-complement: #1DD3B0;
     --color-text: #0B1220;

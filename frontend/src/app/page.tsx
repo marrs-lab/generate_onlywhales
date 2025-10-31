@@ -1,10 +1,13 @@
 //Which lines should I refactor given the code, and why is it glaringly problematic? What about it needs to be refactored?
 //Sanity check-- are the variables easily readable and understandable?
+//Help me figure out why the cutout layer isn't properly color-matching the background colors of the Page Sections.
 
 "use client";
 
 import { LinkButton, LinkButtonVariant } from "@/components/atoms/LinkButton";
 import { NavLinkBar } from "@/components/organisms/NavLinkBar";
+import ContactSection from "@/components/organisms/PageSections/ContactSection";
+import HelpSection from "@/components/organisms/PageSections/HelpSection";
 import { useEffect, useState } from "react";
 
 const IMAGES = [
@@ -26,41 +29,48 @@ export default function Home() {
 
 const s = IMAGES[slide];
 
+
 return (
-    <main
-    className="fixed inset-0 overflow-hidden bg-center bg-cover bg-no-repeat">
-    <div className="absolute inset-0 z-10">
-        {IMAGES.map((x, i) => (
-            <img key = {x.id}
-            src = {x.id}
-            className={`slider ${i === slide ? "current-active" : ""}`}
-            />
-        ))} 
-    </div>
+    <main className="relative w-full bg-[var(--color-secondary)]">
+        <div className="fixed inset-x-0 top-0 z-50">
+            <NavLinkBar />
+        </div>
 
-    <div className="absolute inset-x-0 top-0 z-50">
-        <NavLinkBar />
-    </div>
-
-    <div className="relative z-20 flex h-full items-start justify-center px-8 pt-16 md:px-16">
-        <section className="w-full max-w-5xl text-center">
-        <h1 className="hero-splash-text">
-                {s.title}
-        </h1>
-
-        <div className= "cutout"/>
-
-        <div className="relative z-30 mt-8 inline-block">
-            <LinkButton href="/tool" 
-                variant={LinkButtonVariant.HIGHLIGHT}
-                className= "px-8 py-4 text-lg md:text-xl font-bold shadow-lg">
-                    Get Started HERE!
-                </LinkButton>
+        <section id="splash"
+            className="relative h-[100dvh] overflow-hidden">
+            <div className="absolute inset-0 z-0">
+                {IMAGES.map((x, i) => (
+                    <img key={x.id}
+                        src={x.id}
+                        className={`slider ${i === slide ? "current-active" : ""}`}/>
+                ))}
             </div>
-        </section>
-    </div>
 
-        <div className="pointer-events-none absolute inset-0 bg-black/5" />
+            <div className="relative z-20 flex h-full items-start justify-center px-8 pt-24 md:px-16">
+                <section className="w-full max-w-5xl text-center">
+                    <h1 className="hero-splash-text">
+                        {s.title}
+                    </h1>
+                </section>
+            </div>
+
+            <div className="cutout" />
+
+            <div className="relative z-30 mt-8 inline-block">
+                <LinkButton href="/tool"
+                    variant={LinkButtonVariant.HIGHLIGHT}
+                    className="px-8 py-4 text-lg md:text-xl font-bold shadow-lg">
+                        Get Started HERE!
+                    </LinkButton>
+                </div>
+            </section>
+
+        <section className="bg-[var(--color-secondary)] -mt-px">
+            <HelpSection />
+        </section>
+        <section className="bg-[var(--color-secondary)]">
+            <ContactSection />
+        </section>
     </main>
     );
 }
