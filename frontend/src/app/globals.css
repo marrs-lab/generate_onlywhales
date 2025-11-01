@@ -1,16 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-    --color-ocean-50: #e6f4f4;
-    --color-ocean-100: #cce9e9;
-    --color-ocean-200: #99d3d3;
-    --color-ocean-300: #66bdbd;
-    --color-ocean-400: #33a7a7;
-    --color-ocean-500: #0d5c6e;
-    --color-ocean-600: #0a4a58;
-    --color-ocean-700: #083842;
-    --color-ocean-800: #05252c;
-    --color-ocean-900: #031316;
+    --stroke: #35d0db;
+    --ocean-start: #07334a;
+    --ocean-end: #0d3e56;
+    --color-primary: #0F3A53;
+    --color-secondary: #CFE3EF;
+    --color-secondary-rgb: 207, 227, 239;
+    --color-accent: #006C80;
+    --color-accent-complement: #8A5A00;
+    --color-text: #0B1220;
+    --color-muted: #9FB3C3;
+    --color-muted-rgb: 159, 179, 195;
 }
 
 @keyframes float {
@@ -34,6 +35,65 @@
     }
 }
 
+@layer components {
+    .splash-text {
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: .01em;
+        margin-top: clamp(0.5rem, 2.5vh, 1.25rem);
+        font-size: clamp(3rem, 6vw, 8rem);
+        color: #fff;
+        text-shadow: 0 3px 12px rgba(0,0,0,.35);
+    }
+
+    .accent-text {
+        display: inline-block;
+        max-width: 56ch;
+        font-weight: 500;
+        line-height: 1.35;
+        letter-spacing: .01em;
+        margin-top: clamp(0.5rem, 2.5vh, 1.25rem);
+        font-size: clamp(0.9rem, 1.8vw, 1.25rem);
+        color: rgb(255 255 255 / 0.95);
+        text-shadow: 0 3px 12px rgba(0,0,0,.35);
+    }
+
+    .divider {
+        width: 80%;
+        height: 3px;
+        margin-inline: auto;
+        background-color: var(--color-accent);
+    }
+}
+
+@layer utilities {
+    .cutout {
+        position: absolute;
+        inset: 0;
+        z-index: 25;
+        background: linear-gradient(to bottom,
+            rgba(var(--color-secondary-rgb), 0.1) 0%,
+            rgba(var(--color-secondary-rgb), 0.2) 30%,
+            rgba(var(--color-secondary-rgb), 0.4) 60%,
+            rgba(var(--color-secondary-rgb), 0.9) 80%,
+            rgba(var(--color-secondary-rgb), 1) 100%
+        );
+        backdrop-filter: blur(1px);
+        clip-path: polygon(100% 70%, 100% 100%, 0% 100%);
+    }
+
+    .slider {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transition: opacity 1000ms ease-in-out
+    }
+    .current-active {opacity: 1}
+    .animate-fade {animation: fadeIn 500ms ease-out both;}
+    .animate-float {animation: float 5s ease-in-out infinite}
+}
+
+
 html,
 body {
     margin: 0;
@@ -45,6 +105,14 @@ body {
     --stroke: #35d0db;
     --ocean-start: #07334a;
     --ocean-end: #0d3e56;
+    --color-primary: #0F3A53;
+    --color-secondary: #CFE3EF;
+    --color-secondary-rgb: 207, 227, 239;
+    --color-accent: #006C80;
+    --color-accent-complement: #8A5A00;
+    --color-text: #0B1220;
+    --color-muted: #9FB3C3;
+    --color-muted-rgb: 159, 179, 195;
 }
 
 .frame-edge {
