@@ -9,7 +9,7 @@ from app.models.generated_images_model import (
 
 class GeneratedImagesRepository(ABC):
     @abstractmethod
-    async def get_by_id(self, id: int) -> Optional[GeneratedImages]:
+    async def get_by_id(self, image_id: int) -> Optional[GeneratedImages]:
         pass
 
     @abstractmethod
@@ -18,10 +18,10 @@ class GeneratedImagesRepository(ABC):
 
     @abstractmethod
     async def update(
-        self, id: int, images: GeneratedImagesUpdate
+        self, image_id: int, images: GeneratedImagesUpdate
     ) -> Optional[GeneratedImages]:
         pass
 
     @abstractmethod
-    async def delete(self, id: int) -> bool:
+    async def delete(self, image_id: int) -> bool:
         pass
