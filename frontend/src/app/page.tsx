@@ -1,4 +1,6 @@
 //Which lines should I refactor given the code, and why is it glaringly problematic? What about it needs to be refactored?
+//Which lines are unnecessary?
+//Do not change the syntax, logic, or anything else about the code. However, help me keep as consistent of style as possible.
 //Sanity check-- are the variables easily readable and understandable?
 //Help me figure out why the cutout layer isn't properly color-matching the background colors of the Page Sections.
 
@@ -48,7 +50,7 @@ return (
 
             <div className="relative z-20 flex h-full items-start justify-center px-8 pt-24 md:px-16">
                 <section className="w-full max-w-5xl text-center">
-                    <h1 className="hero-splash-text">
+                    <h1 className="splash-text">
                         {s.title}
                     </h1>
                 </section>
@@ -74,3 +76,6 @@ return (
     </main>
     );
 }
+
+//button should have gesture push framer
+//words should fly out and in

@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-    --color-ocean-50: #e6f4f4;
-    --color-ocean-100: #cce9e9;
-    --color-ocean-200: #99d3d3;
-    --color-ocean-300: #66bdbd;
-    --color-ocean-400: #33a7a7;
-    --color-ocean-500: #0d5c6e;
-    --color-ocean-600: #0a4a58;
-    --color-ocean-700: #083842;
-    --color-ocean-800: #05252c;
-    --color-ocean-900: #031316;
+    --stroke: #35d0db;
+    --ocean-start: #07334a;
+    --ocean-end: #0d3e56;
+    --color-primary: #0F3A53;
+    --color-secondary: #CFE3EF;
+    --color-secondary-rgb: 207, 227, 239;
+    --color-accent: #006C80;
+    --color-accent-complement: #8A5A00;
+    --color-text: #0B1220;
+    --color-muted: #9FB3C3;
 }
 
 @keyframes float {
@@ -35,7 +35,7 @@
 }
 
 @layer components {
-    .hero-splash-text {
+    .splash-text {
         font-weight: 800;
         line-height: 1;
         letter-spacing: .01em;
@@ -45,7 +45,7 @@
         text-shadow: 0 3px 12px rgba(0,0,0,.35);
     }
 
-    .hero-accent {
+    .accent-text {
         display: inline-block;
         max-width: 56ch;
         font-weight: 500;
@@ -98,12 +98,12 @@ body {
     --ocean-start: #07334a;
     --ocean-end: #0d3e56;
     --color-primary: #0F3A53;
-    --color-secondary: #E6F0F7;
-    --color-secondary-rgb: 230, 240, 247;
-    --color-accent: #C2410C;
-    --color-accent-complement: #1DD3B0;
+    --color-secondary: #CFE3EF;
+    --color-secondary-rgb: 207, 227, 239;
+    --color-accent: #006C80;
+    --color-accent-complement: #8A5A00;
     --color-text: #0B1220;
-    --color-muted: #9FB3C3; 
+    --color-muted: #9FB3C3;
 }
 
 .frame-edge {

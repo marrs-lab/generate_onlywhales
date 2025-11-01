@@ -1,41 +1,127 @@
-import { LinkButton, LinkButtonVariant } from "@/components/atoms/LinkButton";
+//Which lines should I refactor given the code, and why is it glaringly problematic? What about it needs to be refactored?
+//Which lines are unnecessary?
+//Keep in mind I still want my code to be wholly original (do not change the syntax, logic, variable names, or any functional part of the code). However, please reformat my code to keep as consistent of a style as possible in terms of indents and style ONLY.
+
+import { motion, type Variants } from "framer-motion";
 import Image from "next/image";
 
-export default function About() {
+type Step = { id: number; image: string; title: string; accent: string };
+
+const STEPS: Step[] = [
+    {id: 0, image: "/hero/hero1.jpg", title: "Step One",   accent: "Pick any of the wonderful whale species available in our tool."},
+    {id: 1, image: "/hero/hero1.jpg", title: "Step Two",   accent: "Describe the scene using species-preset tags. We'll take care of the rest."},
+    {id: 2, image: "/hero/hero1.jpg", title: "Step Three", accent: "Generate, keep what you love, and refine as much as you'd like."},
+    {id: 3, image: "/hero/hero1.jpg", title: "Step Four",  accent: "Share, export, save, copy. Hopefully, those images will help track a few whales!"},
+];
+
+const BounceFadeVariant: Variants = {
+    offscreen: {scale: 0.75, y: 0, opacity: 0, transition: {
+        duration: 0.25,
+        ease: "easeOut"},
+    },
+    onscreen: {scale: 1, opacity: 1, y: 0, transition: {
+        type: "spring",
+        bounce: 0.3,
+        duration: 0.6,},
+    },
+};
+
+const FadeVariant: Variants = {
+    offscreen: {opacity: 0, transition: {
+        duration: 0.7,
+        ease: "easeOut"},
+    },
+    onscreen: {opacity: 1, transition: {
+        duration: 0.7,
+        ease: "easeOut"},
+    },
+}
+
+function SideSide({x, i}: {x: Step; i: number}) {
+    const counter = i % 2 === 0;
+
     return (
-            <main className="relative w-full bg-[var(--color-secondary)] text-[var(--color-text)]">
-    
-                <div className="relative z-20 flex h-full items-start justify-center px-4 pt-16 md:px-16">
-                        <section className="w-full max-w-5xl text-center">
-                        <h1 className="drop-shadow-xl">
-                            <span className="logo-hand font-bold whitespace-nowrap text-[clamp(1rem,3vw,5rem)]">
-                                🐋 Like whales? Us too.
-                            </span>
-                        </h1>
+    <motion.div
+        className="grid grid-cols-1 md:grid-cols-2"
+        initial="offscreen"
+        whileInView="onscreen"
+        viewport={{amount: 0.3, margin: "-10% 0px -10% 0px"}}
+        style={{margin: "120px 0", alignItems: "center", gap: 3}}>
 
-                        <h2 className= "drop-shadow-xl md:text-2xl">
-                            <span className= "w-full max-w-5xl text-center">
-                                So this tool is here to help conservation and research through better datasets!
-                            </span>
-                        </h2>
+    <motion.div variants={BounceFadeVariant} style={{
+            gridColumn: counter ? "1" : "2",
+            gridRow: 1,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: counter ? "flex-end" : "flex-start"}}>
+        <div className="relative"
+            style={{maxWidth: 600,
+            textAlign: counter ? "right" : "left"}}>
+            <div className="absolute inset-0" />
+            <div className="rounded p-4">
+                <div className = "splash-text !text-[var(--color-primary)] !text-[50px]"> {x.title} </div>
+                <p className = "accent-text !text-[var(--color-text)] !text-[25px]"> {x.accent} </p>
+            </div>
+            </div>
+        </motion.div>
 
-                        <div className="mt-10 bg-white/10 backdrop-blur-md rounded-2xl p-8 md:p-12 border border-white/20 shadow-2xl">
-                            <figure className="mx-auto w-full">
-                                <Image src= "/about/steps.png"
-                                alt= "Three-step graphic for using the tool: step one to pick a species, step two to add tags/prompts, step three to generate"
-                                width= {1600}
-                                height= {700}
-                                className= "mx-auto h-auto w-full max-w-[960px] object-contain rounded-xl"/>
-                            </figure>
-                        </div>
-                
-                        <div className="mt-10">
-                            <LinkButton href="/tool" variant={LinkButtonVariant.HIGHLIGHT}>
-                                Get started now!
-                            </LinkButton>
-                            </div>
-                        </section>
-                    </div>
-            </main>
-        );
-    }
+    <motion.div variants={BounceFadeVariant} style={{
+            gridColumn: counter ? "2" : "1",
+            gridRow: 1,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: counter ? "flex-start" : "flex-end"}}>
+        <div className= "relative"
+            style={{maxWidth: 600,
+                border: "5px solid var(--color-primary)",
+                overflow: "hidden"
+            }}>
+        <div className= "relative overflow-hidden rounded"
+            style= {{background: "rgba(var(--color-secondary-rgb),0.35)"}}>
+            <Image src= {x.image}
+                width= {600}
+                height= {400}
+                alt="add"/>
+            </div>
+            </div>
+        </motion.div>
+    </motion.div>
+    );
+}
+
+export default function HelpSection() {
+return (
+    <main className= "relative w-full bg-[var(--color-secondary)] text-[var(--color-text)]">
+        <div className= "relative">
+        <section className= "text-center">
+            <motion.div
+                initial="offscreen"
+                whileInView="onscreen"
+                viewport={{amount: 0.65, once: false}}
+                variants={FadeVariant}>
+                <h1 className= "splash-text !text-[var(--color-primary)]">
+                    New to ecoLoop?
+                </h1>
+            </motion.div>
+
+            <motion.div
+                initial="offscreen"
+                whileInView="onscreen"
+                viewport={{amount: 0.95, once: false}}
+                variants={FadeVariant}>
+                <h2 className= "accent-text !text-[var(--color-text)]">
+                    Let's get you going with a quick-start guide!
+                </h2>
+            </motion.div>
+
+        <div>
+            {STEPS.map((x, i) => (
+                <SideSide key={x.id} x={x} i={i} />
+            ))}
+        </div>
+        
+        </section>
+        </div>
+    </main>
+    );
+}
