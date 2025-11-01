@@ -1,3 +1,5 @@
+//currently bugged with tool page, will be fixed via tool page redesign
+
 "use client"
 import { LinkButton, LinkButtonVariant } from "@/components/atoms/LinkButton";
 import { motion, useMotionValueEvent, useScroll, type Variants } from "framer-motion";
@@ -37,16 +39,16 @@ export const NavLinkBar: React.FC<NavLinksProps> = ({
     mobile = false,
 }) => {
     const activeLinks = NAV_LINKS
-    const fixed = "fixed inset-x-0 top-0 z-50 grid grid-cols-[2rem_1fr_auto]" +
-    "backdrop-blur px-4 py-3 md:px-6";
+    const fixed = "fixed inset-x-0 top-0 z-[125] grid grid-cols-[2rem_1fr_auto]" +
+    "px-4 py-3 md:px-6";
     const containerClasses = mobile
         ? "flex flex-col space-y-4"
         : "hidden md:flex items-center justify-end space-x-4";
     
     const { scrollYProgress } = useScroll();
     const [fadeState, setState] = React.useState < "onscreen" | "offscreen" > ("onscreen");
-    useMotionValueEvent(scrollYProgress, "change", (v) => {
-        setState(v > 0.03 ? "offscreen" : "onscreen");
+    useMotionValueEvent(scrollYProgress, "change", (i) => {
+        setState(i > 0.025 ? "offscreen" : "onscreen");
     });
 
     return (
