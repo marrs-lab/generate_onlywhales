@@ -43,11 +43,11 @@ return (
             <Link href="/tool" className="cutout cursor-pointer block z-50"/>
         </section>
 
-        <section className="bg-[var(--color-secondary)] -mt-px">
+        <section id="helpsection" className="bg-[var(--color-secondary)] -mt-px">
             <HelpSection />
         </section>
 
-        <section className="relative">
+        <section id="missionsection" className="relative">
             <MissionSection />
         </section>
     </main>
