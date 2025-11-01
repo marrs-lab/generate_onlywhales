@@ -1,63 +1,91 @@
-
-/* <p className="mt-[65vh] md:mt-[55vh] inline-block max-w-xl text-left text-white/95 text-[clamp(0.75rem,2vw,1.5rem)] drop-shadow-xl [-webkit-text-stroke:.5px_rgba(0,0,0,.9)] [text-shadow:0_1px_0_rgba(0,0,0,.5)] [text-shadow:0_3px_12px_rgba(0,0,0,.75)]">
-                        {s.accent}
-                    </p> */
-
 //Which lines should I refactor given the code, and why is it glaringly problematic? What about it needs to be refactored?
+//Which lines are unnecessary?
+//Do not change the syntax, logic, or anything else about the code. However, help me keep as consistent of style as possible.
 //Sanity check-- are the variables easily readable and understandable?
+//Help me figure out why the cutout layer isn't properly color-matching the background colors of the Page Sections.
 
 "use client";
 
 import { LinkButton, LinkButtonVariant } from "@/components/atoms/LinkButton";
 import { NavLinkBar } from "@/components/organisms/NavLinkBar";
-import { useEffect, useState } from "react";
+import HelpSection from "@/components/organisms/PageSections/HelpSection";
+import MissionSection from "@/components/organisms/PageSections/MissionSection";
+import { motion, useMotionValueEvent, useScroll, type Variants } from "framer-motion";
+import * as React from "react";
 
-const IMAGES = [
-    { id: "/hero/hero1.jpg", title: "Create Comm-Ocean", accent: "Wherever, whenever." },
-    { id: "/hero/hero2.jpg", title: "Sand-sational Sensing", accent: "Species-aware and tailor built for you." },
-    { id: "/hero/hero3.jpg", title: "Fin-tastic Finds", accent: "Let's keep you in the ecoLoop." },
-];
-
-const INTERVAL = 10_000;
+const FadeVariant: Variants = {
+    offscreen: {opacity: 0, transition: {
+        duration: 0.4,
+        ease: "easeOut"},
+    },
+    onscreen: {opacity: 1, transition: {
+        duration: 0.4,
+        ease: "easeOut"},
+    },
+}
 
 export default function Home() {
-    const [slide, setSlide] = useState(0);
-    useEffect(() => {
-    const t = setInterval(() => setSlide((i) => (i + 1) % IMAGES.length), INTERVAL);
-    return () => clearInterval(t);
-}, []);
-
-const s = IMAGES[slide];
+    const { scrollYProgress } = useScroll();
+    const [fadeState, setState] = React.useState < "onscreen" | "offscreen" > ("onscreen");
+    useMotionValueEvent(scrollYProgress, "change", (i) => {
+        setState(i > 0.025 ? "offscreen" : "onscreen");
+    });
 
 return (
-    <main
-    className="fixed inset-0 overflow-hidden bg-center bg-cover bg-no-repeat"
-    style={{ backgroundImage: `url(${s.id})` }}
-    >
-    <div className="absolute inset-x-0 top-0 z-30">
-        <NavLinkBar />
-    </div>
+    <main className="relative w-full bg-[var(--color-secondary)]">
+        <div className="fixed inset-x-0 top-0 z-40">
+            <NavLinkBar />
+        </div>
 
-    <img src="/hero/overlay.png" 
-    className="absolute inset-0 z-10 h-full w-full object-cover" />
+        <section id="splash"
+            className="relative h-[100dvh] overflow-hidden">
+                <div className="absolute inset-0 z-0" style= {{backgroundImage: "url(/hero/hero3.jpg)", backgroundSize: "cover"}} />
 
-    <div className="relative z-20 flex h-full items-start justify-center px-8 pt-16 md:px-16">
-        <section className="w-full max-w-5xl text-center">
-        <h1 className="text-white drop-shadow-xl">
-            <span className="logo-hand font-bold whitespace-nowrap text-[clamp(3rem,6vw,8rem)]">
-                {s.title}
-            </span>
-        </h1>
+                <video className= "absolute inset-0 z-0 h-full w-full object-cover"
+                    playsInline autoPlay loop muted>
+                    <source src="/hero/landing.webm" type="video/webm" />
+                    <source src="/hero/landing.mp4" type="video/mp4"/>
+                </video>
 
-        <div className="mt-85">
-            <LinkButton href="/tool" variant={LinkButtonVariant.HIGHLIGHT}>
-                Get started now!
-            </LinkButton>
-            </div>
+            <motion.div variants={FadeVariant} animate={fadeState}>
+                <div className="absolute inset-x-0 bottom-33 flex items-center justify-end md:pr-17 z-45">
+                    <section className="w-full max-w-5xl flex items-center justify-end">
+                        <h1 className="splash-text !text-transparent bg-clip-text bg-gradient-to-r from-[var(--color-muted)] to-[var(--color-primary)]"> 
+                            ecoLoop 
+                        </h1>
+                    </section>
+                </div>
+
+                <div className="absolute inset-x-0 bottom-26 justify-items-end md:pr-33 z-45">
+                    <section className="w-full max-w-5xl flex items-center justify-end">
+                        <h2 className="accent-text !text-[var(--color-text)]"> 
+                            Whalewatching reimagined. 
+                        </h2>
+                    </section>
+                </div>
+            </motion.div>
+
+            <motion.div variants={FadeVariant} 
+                animate={fadeState} 
+                whileHover={{ scale: 1.025, transition: { duration: 0.3 } }}
+                className="absolute inset-x-0 bottom-5 grid items-center justify-items-end pr-5 md:pr-5 z-50">
+                <LinkButton href="/tool"
+                    variant={LinkButtonVariant.HIGHLIGHT}
+                    className="pointer-events-auto px-40 py-5 !bg-[var(--color-primary)] text-white">
+                        Click here to get started!
+                </LinkButton>
+            </motion.div>
+
+            <div className="cutout absolute inset-x-0 z-30 pointer-events-none" />
         </section>
-    </div>
 
-        <div className="pointer-events-none absolute inset-0 bg-black/5" />
+        <section id="helpsection" className="bg-[var(--color-secondary)] -mt-px">
+            <HelpSection />
+        </section>
+
+        <section id="missionsection" className="relative">
+            <MissionSection />
+        </section>
     </main>
     );
 }

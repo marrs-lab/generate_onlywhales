@@ -4,7 +4,11 @@ import { NavLinkBar } from "@/components/organisms/NavLinkBar";
 
 export default function Contact() {
     return (
-        <main className="relative min-h-screen w-full bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800">
+        <main className="relative min-h-screen w-full bg-gradient-to-br
+            from-[var(--ocean-start)]
+            via-[var(--color-primary)]
+            to-[var(--ocean-end)]
+            text-[rgba(var(--color-secondary-rgb))]">
             <NavLinkBar showMenu />
 
             <div className="container mx-auto px-6 py-16">
