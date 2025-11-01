@@ -1,6 +1,6 @@
 from __future__ import annotations
 from typing import Optional, List
-from pydantic import ValidationError
+from pydantic import ValidationError, UUID4
 from logging import getLogger
 
 from app.models.images_model import Images, ImagesInsert, ImagesUpdate
@@ -16,7 +16,7 @@ class SupabaseImagesRepository(ImagesRepository):
         self.client = client
         self.table_name = "images"
 
-    async def get_by_id(self, id: int) -> Optional[Images]:
+    async def get_by_id(self, id: UUID4) -> Optional[Images]:
         response = (
             self.client.table(self.table_name)
             .select("*")
@@ -56,7 +56,7 @@ class SupabaseImagesRepository(ImagesRepository):
             )
             return None
 
-    async def update(self, id: int, images: ImagesUpdate) -> Optional[Images]:
+    async def update(self, id: UUID4, images: ImagesUpdate) -> Optional[Images]:
         response = (
             self.client.table(self.table_name)
             .update(images.model_dump(exclude_none=True, mode="json"))
@@ -75,7 +75,7 @@ class SupabaseImagesRepository(ImagesRepository):
             )
             return None
 
-    async def delete(self, id: int) -> bool:
+    async def delete(self, id: UUID4) -> bool:
         """
         Delete an image by ID. Returns True if successful, False otherwise
         """

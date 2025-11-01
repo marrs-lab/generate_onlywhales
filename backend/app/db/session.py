@@ -15,3 +15,5 @@ class SupabaseSession:
 
 supabase_session = SupabaseSession()
 supabase = supabase_session.get_client()
+
+# consider storage service here? idk
