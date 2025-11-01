@@ -11,6 +11,7 @@
     --color-accent-complement: #8A5A00;
     --color-text: #0B1220;
     --color-muted: #9FB3C3;
+    --color-muted-rgb: 159, 179, 195;
 }
 
 @keyframes float {
@@ -56,6 +57,13 @@
         color: rgb(255 255 255 / 0.95);
         text-shadow: 0 3px 12px rgba(0,0,0,.35);
     }
+
+    .divider {
+        width: 80%;
+        height: 3px;
+        margin-inline: auto;
+        background-color: var(--color-accent);
+    }
 }
 
 @layer utilities {
@@ -71,7 +79,7 @@
             rgba(var(--color-secondary-rgb), 1) 100%
         );
         backdrop-filter: blur(1px);
-        clip-path: polygon(100% 30%, 100% 100%, 0% 100%);
+        clip-path: polygon(100% 70%, 100% 100%, 0% 100%);
     }
 
     .slider {
@@ -104,6 +112,7 @@ body {
     --color-accent-complement: #8A5A00;
     --color-text: #0B1220;
     --color-muted: #9FB3C3;
+    --color-muted-rgb: 159, 179, 195;
 }
 
 .frame-edge {
