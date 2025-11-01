@@ -1,5 +1,5 @@
 from __future__ import annotations
-from typing import Optional
+from typing import Optional, List
 from pydantic import ValidationError
 from logging import getLogger
 
@@ -89,7 +89,7 @@ class SupabaseImagesRepository(ImagesRepository):
         status: Optional[PublicImageStatusEnum] = None,
         limit: int = 20,
         offset: int = 0,
-    ) -> Optional[list[Images]]:
+    ) -> List[Images]:
         # implement status filtering
         response = (
             self.client.table(self.table_name)
@@ -100,7 +100,7 @@ class SupabaseImagesRepository(ImagesRepository):
 
         if not response.data:
             logger.info(f"No images found for species_id: {species_id}")
-            return None
+            return []
 
         images = []
         for item in response.data[:limit]:
