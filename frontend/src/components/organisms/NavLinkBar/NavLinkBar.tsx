@@ -31,7 +31,7 @@ const NAV_LINKS: NavLink[] = [
     { href: "/#helpsection", label: "Guide" },
     { href: "/#missionsection", label: "Mission" },
     { href: "/contact", label: "Contact" },
-    { href: "/tool", label: "Tool" },
+    { href: "/tool/landing", label: "Tool" },
 ];
 
 
