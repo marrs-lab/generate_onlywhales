@@ -2,6 +2,8 @@
 //Which lines are unnecessary?
 //Keep in mind I still want my code to be wholly original (do not change the syntax, logic, variable names, or any functional part of the code). However, please reformat my code to keep as consistent of a style as possible in terms of indents and style ONLY.
 
+//credit for mulberry32: https://stackoverflow.com/questions/521295/seeding-the-random-number-generator-in-javascript
+
 import { motion, type Variants } from "framer-motion";
 import Image from "next/image";
 
@@ -40,7 +42,6 @@ const FadeVariant: Variants = {
     },
 }
 
-//https://stackoverflow.com/questions/521295/seeding-the-random-number-generator-in-javascript credit for mulberry
 function mulberry32(rng: number) {
     return function() {
         var t = rng += 0x6D2B79F5;
@@ -50,6 +51,15 @@ function mulberry32(rng: number) {
     }
 }
 
+//TODO Random whale icons for the help page background!
+/*function GenerateWhales(count: number, seed: number) {
+    const random = mulberry32(seed);
+
+}
+function WhaleArt({count= 50, seed= 1105}: Whales) {
+
+}
+*/
 
 function SideSide({x, i}: {x: Step; i: number}) {
     const counter = i % 2 === 0;

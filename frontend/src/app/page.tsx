@@ -4,12 +4,18 @@
 //Sanity check-- are the variables easily readable and understandable?
 //Help me figure out why the cutout layer isn't properly color-matching the background colors of the Page Sections.
 
+/*<div className= "pointer-events-none absolute inset-0 grid z-100">
+                <span className= "accent-text !text-[var(--color-text)] !text-[25px]">
+                    Click here to get started!
+                </span>
+            </div> */
+
 "use client";
 
-import { LinkButton, LinkButtonVariant } from "@/components/atoms/LinkButton";
 import { NavLinkBar } from "@/components/organisms/NavLinkBar";
 import HelpSection from "@/components/organisms/PageSections/HelpSection";
 import MissionSection from "@/components/organisms/PageSections/MissionSection";
+import Link from "next/link";
 
 export default function Home() {
 return (
@@ -34,16 +40,8 @@ return (
                 </section>
             </div>
 
-            <div className="cutout" />
-
-            <div className="relative z-30 mt-8 inline-block">
-                <LinkButton href="/tool"
-                    variant={LinkButtonVariant.HIGHLIGHT}
-                    className="px-8 py-4 text-lg md:text-xl font-bold shadow-lg">
-                        Get Started HERE!
-                    </LinkButton>
-                </div>
-            </section>
+            <Link href="/tool" className="cutout cursor-pointer block z-50"/>
+        </section>
 
         <section className="bg-[var(--color-secondary)] -mt-px">
             <HelpSection />
@@ -56,4 +54,4 @@ return (
     );
 }
 
-//button should have gesture push framer
+//TODO button should have gesture push framer motion on hover
