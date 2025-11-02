@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { NavLinkBar } from "@/components/organisms/NavLinkBar";
+import Image from "next/image";
 import { useCallback, useMemo, useRef, useState, type MouseEvent } from "react";
 
 import SpeciesDetail from "@/components/SpeciesDetail";
@@ -84,18 +84,31 @@ export default function ToolPage() {
         setImageSrc(null);
 
         try {
-            const response = await fetch("/api/generate", {
+            // TODO: add proper backend API integration
+            const response = await fetch("http://localhost:8000/api/v1/images/generate", {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ prompt: finalPrompt }),
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    prompt: finalPrompt,
+                    species_name: selected?.common ?? null,
+                    is_freeform: true,
+                }),
             });
 
-            const data = await response.json();
             if (!response.ok) {
-                throw new Error(data?.error ?? "Generation failed");
+                const errorData = await response.json();
+                throw new Error(errorData.detail || "Generation failed");
             }
 
-            setImageSrc(`data:${data.mimeType};base64,${data.imageBase64}`);
+            const data = await response.json();
+
+            if (data.success && data.image_url) {
+                setImageSrc(data.image_url);
+            } else {
+                throw new Error("No image URL found in response");
+            }
         } catch (cause) {
             const message = cause instanceof Error ? cause.message : String(cause);
             setError(message);
@@ -115,7 +128,7 @@ export default function ToolPage() {
             onMouseUp={handleMouseUp}
             onMouseLeave={handleMouseUp}
         >
-            <NavLinkBar showMenu showHomeLink />
+            <NavLinkBar />
 
             <div className="relative z-0 w-full" style={{ height: "calc(100vh - 56px)" }}>
                 <aside
@@ -158,6 +171,7 @@ export default function ToolPage() {
                         </div>
 
                         <textarea
+                            id="prompt-input"
                             value={prompt}
                             onChange={(event) => setPrompt(event.target.value)}
                             placeholder={`Describe a ${selectedPlaceholder}…`}
