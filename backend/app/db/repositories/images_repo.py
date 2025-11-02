@@ -2,7 +2,7 @@ from abc import ABC, abstractmethod
 from typing import Optional, List
 from pydantic import UUID4
 from app.models.images_model import Images, ImagesInsert, ImagesUpdate
-from backend.app.models.enum_types import PublicImageStatusEnum
+from app.models.enum_types import PublicImageStatusEnum
 
 
 class ImagesRepository(ABC):
