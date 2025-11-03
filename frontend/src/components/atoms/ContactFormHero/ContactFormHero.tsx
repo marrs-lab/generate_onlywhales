@@ -13,9 +13,7 @@ export const ContactFormHero: React.FC<ContactHeroProps> = ({
 }) => {
     return (
         <div className={`text-center mb-12 ${className}`}>
-            <h1 className="splash-text drop-shadow-lg">
-                🐋 {title}
-            </h1>
+            <h1 className="splash-text drop-shadow-lg">🐋 {title}</h1>
             <p className="accent-text mx-auto drop-shadow">{subtitle}</p>
         </div>
     );
