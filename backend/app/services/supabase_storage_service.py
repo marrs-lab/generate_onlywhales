@@ -38,11 +38,14 @@ class SupabaseStorageService:
                 },
             )
 
-            public_url = self.client.storage.from_(self.bucket_name).get_public_url(
-                file_path
+            public_url_response = self.client.storage.from_(
+                self.bucket_name
+            ).create_signed_url(
+                path=file_path,
+                expires_in=60 * 60 * 24 * 7,
             )
 
-            return public_url
+            return public_url_response["signedURL"]
 
         except Exception as e:
             logger.error(f"Error uploading generated image: {e}")
