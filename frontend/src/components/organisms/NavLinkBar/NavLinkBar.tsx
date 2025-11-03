@@ -1,3 +1,5 @@
+//Without changing my code's syntax, logic, structure, and so on (or adding/deleting sections), please clean the styling of the code for consistency.
+
 "use client"
 import { LinkButton, LinkButtonVariant } from "@/components/atoms/LinkButton";
 import { motion, useMotionValueEvent, useScroll, type Variants } from "framer-motion";
@@ -26,14 +28,14 @@ const FadeVariant: Variants = {
     },
 }
 
+//change back to /tool/landing after demo
 const NAV_LINKS: NavLink[] = [
     { href: "/", label: "Home" },
     { href: "/#helpsection", label: "Guide" },
     { href: "/#missionsection", label: "Mission" },
     { href: "/contact", label: "Contact" },
-    { href: "/tool/landing", label: "Tool" },
+    { href: "/tool", label: "Tool" },
 ];
-
 
 export const NavLinkBar: React.FC<NavLinksProps> = ({
     mobile = false,
@@ -47,39 +49,44 @@ export const NavLinkBar: React.FC<NavLinksProps> = ({
         ? "flex flex-col space-y-4"
         : "hidden md:flex items-center justify-end space-x-4";
     
-    const { scrollYProgress } = useScroll();
+    const { scrollY, scrollYProgress } = useScroll();
     const [fadeState, setState] = React.useState < "onscreen" | "offscreen" > ("onscreen");
-    useMotionValueEvent(scrollYProgress, "change", (i) => {
+    const refY = React.useRef(0);
+    useMotionValueEvent(scrollY, "change", (i) => {
         if (toolPage) return; 
-        setState(i > 0.025 ? "offscreen" : "onscreen");
+        const setter = i - refY.current;
+        if (setter > 5) setState("offscreen")
+        if (setter < 5) setState("onscreen")
+        refY.current = i;
     });
 
     return (
-        <motion.nav variants={FadeVariant} animate={fadeState}>
-            <Link href="/" className = "flex px-2 pt-2 md:px-6">
+        <motion.nav variants={FadeVariant} animate={fadeState} aria-label="site navigation container">
+            <Link href="/" className="flex px-2 pt-2 md:px-6" aria-label="go to homepage">
                 <Image
                     src="/misc-icons/logo.png"
-                    alt="write later"
+                    alt="logo for the duke marine robotics & remote sensing lab"
                     width={180}
                     height={90} />
             </Link>
-        <nav
-            className={fixedBar}
-            role="navigation"
-            aria-label="Main navigation">
-
-            <div className={containerClasses}>
-                {activeLinks.map((link) => (
-                    <LinkButton
-                        key={link.href}
-                        href={link.href}
-                        variant={LinkButtonVariant.NAV_BAR}
-                    >
-                        {link.label}
-                    </LinkButton>
-                ))}
-            </div>
-        </nav>
+            <nav
+                className={fixedBar}
+                role="navigation"
+                aria-label="main navigation bar">
+                <div className={containerClasses}>
+                    {activeLinks.map((link) => (
+                        <LinkButton
+                            key={link.href}
+                            href={link.href}
+                            variant={LinkButtonVariant.NAV_BAR}
+                            aria-current={pathname === link.href ? "page" : undefined}
+                            aria-label={`Go to ${link.label}`}
+                        >
+                            {link.label}
+                        </LinkButton>
+                    ))}
+                </div>
+            </nav>
         </motion.nav>
     );
 };
