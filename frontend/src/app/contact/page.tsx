@@ -9,7 +9,7 @@ export default function Contact() {
             via-[var(--color-primary)]
             to-[var(--ocean-end)]
             text-[rgba(var(--color-secondary-rgb))]">
-            <NavLinkBar showMenu />
+            <NavLinkBar/>
 
             <div className="container mx-auto px-6 py-16">
                 <div className="max-w-4xl mx-auto">
