@@ -7,9 +7,9 @@ import { motion, type Variants } from "framer-motion";
 import { useEffect, useState } from "react";
 
 const IMAGES = [
-    { id: "/hero/hero1.jpg", title: "", accent: "Wherever, whenever." },
-    { id: "/hero/hero2.jpg", title: "", accent: "placeholder" },
-    { id: "/hero/hero3.jpg", title: "", accent: "placeholder" },
+    { id: "/hero/hero1.JPG", title: "", accent: "Wherever, whenever." },
+    { id: "/hero/hero2.JPG", title: "", accent: "placeholder" },
+    { id: "/hero/hero3.JPG", title: "", accent: "placeholder" },
 ];
 
 const INTERVAL = 10_000;
