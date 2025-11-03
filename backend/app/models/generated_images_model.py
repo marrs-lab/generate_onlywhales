@@ -7,7 +7,7 @@ import datetime
 from app.models.custom_models import CustomModel, CustomModelInsert, CustomModelUpdate
 
 if TYPE_CHECKING:
-    from app.models import Images
+    from app.models import Images, Prompts
 
 
 class GeneratedImagesBaseSchema(CustomModel):
@@ -39,6 +39,7 @@ class GeneratedImages(GeneratedImagesBaseSchema):
 
     # Foreign Keys
     image: Images | None = Field(default=None)
+    prompt: Prompts | None = Field(default=None)
 
 
 class GeneratedImagesInsert(CustomModelInsert):

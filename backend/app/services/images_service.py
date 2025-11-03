@@ -8,14 +8,17 @@ from app.models import (
     PublicImageStatusEnum,
     WhaleSpecies,
 )
-from app.db.supabase import SupabaseImagesRepository, SupabaseWhaleSpeciesRepository
+from app.db.supabase import (
+    SupabaseImagesRepository as ImagesRepo,
+    SupabaseWhaleSpeciesRepository as WhaleSpeciesRepo,
+)
 
 
 class ImagesService:
     def __init__(
         self,
-        repository: SupabaseImagesRepository = SupabaseImagesRepository(),
-        whale_species_repo: SupabaseWhaleSpeciesRepository = SupabaseWhaleSpeciesRepository(),
+        repository: ImagesRepo = ImagesRepo(),
+        whale_species_repo: WhaleSpeciesRepo = WhaleSpeciesRepo(),
     ):
         self.repository = repository
         self.whale_species_repo = whale_species_repo

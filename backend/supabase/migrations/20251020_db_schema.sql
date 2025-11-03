@@ -1,3 +1,5 @@
+-- DB pre migrations
+
 -- USER MANAGEMENT
 
 -- User roles enum
