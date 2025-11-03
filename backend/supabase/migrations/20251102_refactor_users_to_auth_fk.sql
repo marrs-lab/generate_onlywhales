@@ -77,34 +77,11 @@ ALTER TABLE training_datasets ADD CONSTRAINT training_datasets_created_by_fkey
     FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE SET NULL;
 
 -- Step 7: Update the trigger function to handle new auth users
--- This automatically creates a public.users profile when an auth.users record is created
 CREATE OR REPLACE FUNCTION public.handle_new_user()
 RETURNS TRIGGER AS $$
 BEGIN
-    INSERT INTO public.users (
-        id, 
-        role, 
-        username,
-        bio,
-        organization,
-        created_at
-    )
-    VALUES (
-        NEW.id, 
-        'authenticated',
-        -- Try to extract username from raw_user_meta_data or email
-        COALESCE(
-            NEW.raw_user_meta_data->>'username',
-            NEW.raw_user_meta_data->>'user_name',
-            NEW.raw_user_meta_data->>'name',
-            split_part(NEW.email, '@', 1)  -- Use email prefix as fallback
-        ),
-        -- Extract bio if provided in metadata
-        NEW.raw_user_meta_data->>'bio',
-        -- Extract organization if provided in metadata
-        NEW.raw_user_meta_data->>'organization',
-        NOW()
-    )
+    INSERT INTO public.users (id, role, created_at)
+    VALUES (NEW.id, 'authenticated', NOW())
     ON CONFLICT (id) DO NOTHING;
     RETURN NEW;
 END;
