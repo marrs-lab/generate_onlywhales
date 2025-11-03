@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { NavLinkBar } from "@/components/organisms/NavLinkBar";
+import Image from "next/image";
 import { useCallback, useMemo, useRef, useState, type MouseEvent } from "react";
 
 import SpeciesDetail from "@/components/SpeciesDetail";
@@ -84,18 +84,32 @@ export default function ToolPage() {
         setImageSrc(null);
 
         try {
-            const response = await fetch("/api/generate", {
+            // TODO: add proper backend API integration
+
+            const response = await fetch("http://localhost:8000/api/v1/images/generate", {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ prompt: finalPrompt }),
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    prompt: finalPrompt,
+                    species_name: selected?.common ?? null,
+                    is_freeform: true,
+                }),
             });
 
-            const data = await response.json();
             if (!response.ok) {
-                throw new Error(data?.error ?? "Generation failed");
+                const errorData = await response.json();
+                throw new Error(errorData.detail || "Generation failed");
             }
 
-            setImageSrc(`data:${data.mimeType};base64,${data.imageBase64}`);
+            const data = await response.json();
+
+            if (data.success && data.image_url) {
+                setImageSrc(data.image_url);
+            } else {
+                throw new Error("No image URL found in response");
+            }
         } catch (cause) {
             const message = cause instanceof Error ? cause.message : String(cause);
             setError(message);
@@ -110,15 +124,26 @@ export default function ToolPage() {
 
     return (
         <div
+            role="main"
+            aria-labelledby="tool-title"
+            aria-describedby="tool-instructions"
+            aria-busy={isGenerating}
             className="min-h-screen w-full bg-slate-950/90 text-white"
             onMouseMove={handleMouseMove}
             onMouseUp={handleMouseUp}
             onMouseLeave={handleMouseUp}
         >
-            <NavLinkBar showMenu showHomeLink />
+            <NavLinkBar />
+
+            <p id="tool-instructions" className="sr-only">
+                First choose a whale species from the list. Next, enter a description in the prompt
+                box. Finally, press Generate to create an image.
+            </p>
 
             <div className="relative z-0 w-full" style={{ height: "calc(100vh - 56px)" }}>
                 <aside
+                    id="species-panel"
+                    aria-label="pick a species here"
                     className="absolute left-0 top-0 h-full overflow-y-auto border-r border-white/10 bg-slate-900/40"
                     style={{ width: `${leftPercent}%` }}
                 >
@@ -127,7 +152,12 @@ export default function ToolPage() {
                             <SpeciesDetail species={selected} onBack={() => setSelectedId(null)} />
                         ) : (
                             <>
-                                <div className="text-xs uppercase tracking-wider text-white/60">
+                                <div
+                                    id="species-heading"
+                                    role="heading"
+                                    aria-level={2}
+                                    className="text-xs uppercase tracking-wider text-white/60"
+                                >
                                     Choose species
                                 </div>
                                 <SpeciesList
@@ -141,6 +171,14 @@ export default function ToolPage() {
 
                 <div
                     onMouseDown={handleMouseDown}
+                    role="separator"
+                    aria-label="resize panels"
+                    aria-orientation="vertical"
+                    aria-controls="species-panel generator-panel"
+                    aria-valuemin={MIN_LEFT_PERCENT}
+                    aria-valuemax={MAX_LEFT_PERCENT}
+                    aria-valuenow={Math.round(leftPercent)}
+                    tabIndex={0}
                     className="group absolute top-0 h-full w-6 -translate-x-1/2 cursor-col-resize"
                     style={{ left: `${leftPercent}%` }}
                 >
@@ -149,26 +187,52 @@ export default function ToolPage() {
                 </div>
 
                 <section
+                    id="generator-panel"
+                    role="region"
+                    aria-labelledby="prompt-heading"
                     className="absolute right-0 top-0 h-full overflow-y-auto"
                     style={{ width: `${100 - leftPercent}%` }}
                 >
                     <div className="p-5 md:p-7">
-                        <div className="mb-4 text-xs uppercase tracking-wider text-white/60">
+                        <div id="tool-title" role="heading" aria-level={1} className="sr-only">
+                            Whale image generation tool
+                        </div>
+
+                        <div
+                            id="prompt-heading"
+                            role="heading"
+                            aria-level={2}
+                            className="mb-4 text-xs uppercase tracking-wider text-white/60"
+                        >
                             Prompt
                         </div>
 
                         <textarea
+                            aria-labelledby="prompt-heading"
+                            aria-describedby="prompt-help"
                             value={prompt}
                             onChange={(event) => setPrompt(event.target.value)}
                             placeholder={`Describe a ${selectedPlaceholder}…`}
                             className="min-h-[120px] w-full rounded-xl border border-white/10 bg-slate-900/50 p-4 outline-none transition focus:border-white/30"
                         />
+                        <p id="prompt-help" className="sr-only">
+                            Enter a description for the image you want to generate.
+                        </p>
 
                         <div className="mt-5">
-                            <div className="mb-2 text-xs uppercase tracking-wider text-white/60">
+                            <div
+                                id="tags-heading"
+                                role="heading"
+                                aria-level={3}
+                                className="mb-2 text-xs uppercase tracking-wider text-white/60"
+                            >
                                 Tags (toggle)
                             </div>
-                            <div className="flex flex-wrap gap-2">
+                            <div
+                                className="flex flex-wrap gap-2"
+                                role="group"
+                                aria-labelledby="tags-heading"
+                            >
                                 {DEFAULT_TAGS.map((tag) => {
                                     const isActive = tags.includes(tag);
                                     const tagClasses = isActive
@@ -182,6 +246,7 @@ export default function ToolPage() {
                                             onClick={() => toggleTag(tag)}
                                             className={tagClasses}
                                             aria-pressed={isActive}
+                                            aria-label={`Toggle tag ${tag}`}
                                         >
                                             {tag}
                                         </button>
@@ -191,26 +256,40 @@ export default function ToolPage() {
                         </div>
 
                         <div className="mt-6 space-y-2">
+                            <div role="status" aria-live="polite" className="sr-only">
+                                {isGenerating ? "Generating" : "Idle"}
+                            </div>
                             <button
                                 type="button"
                                 onClick={handleGenerate}
                                 disabled={isGenerating || !composedPrompt.trim()}
+                                aria-disabled={isGenerating || !composedPrompt.trim()}
+                                aria-label="button to generate whale image"
                                 className="inline-flex items-center justify-center rounded-lg bg-cyan-300 px-5 py-3 font-semibold text-slate-900 shadow transition hover:brightness-105 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
                             >
                                 {isGenerating ? "Generating…" : "Generate"}
                             </button>
-                            {error && <div className="text-sm text-rose-300">Error: {error}</div>}
+                            {error && (
+                                <div role="alert" className="text-sm text-rose-300">
+                                    Error: {error}
+                                </div>
+                            )}
                         </div>
 
                         {imageSrc && (
-                            <div className="mt-6">
-                                <div className="mb-2 text-xs uppercase tracking-wider text-white/60">
+                            <div className="mt-6" role="region" aria-labelledby="result-heading">
+                                <div
+                                    id="result-heading"
+                                    role="heading"
+                                    aria-level={2}
+                                    className="mb-2 text-xs uppercase tracking-wider text-white/60"
+                                >
                                     Result
                                 </div>
                                 <div className="w-full max-w-[640px]">
                                     <Image
                                         src={imageSrc}
-                                        alt="Generated whale"
+                                        alt="a generated whale image"
                                         width={1280}
                                         height={720}
                                         sizes="(max-width: 768px) 100vw, 640px"
