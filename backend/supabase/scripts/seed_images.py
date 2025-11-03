@@ -11,7 +11,9 @@ from pathlib import Path
 import uuid
 
 # Add the backend directory to Python path so we can import from app
-sys.path.append(str(Path(__file__).parent.parent))
+backend_dir = Path(__file__).parent.parent.parent
+sys.path.insert(0, str(backend_dir))
+
 
 from app.db.supabase.sb_images_repo import SupabaseImagesRepository
 

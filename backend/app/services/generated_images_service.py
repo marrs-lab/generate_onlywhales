@@ -49,7 +49,7 @@ class GeneratedImagesService:
             inference_image = await host_model_service.generate_image(prompt_text)
 
             if not inference_image:
-                logger.error("Image generation failed")
+                logger.error("Image inference failed")
                 return None
 
             image_buffer = BytesIO()
