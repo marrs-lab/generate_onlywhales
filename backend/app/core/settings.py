@@ -37,9 +37,6 @@ class Settings(BaseSettings):
     # CORS settings
     allowed_origins: list = ["http://localhost:3000"]
 
-    # ML Model Hosting settings
-    hf_token: Optional[str] = None  # HuggingFace API token
-
 
 # Create a global settings instance
 settings = Settings()  # type: ignore
