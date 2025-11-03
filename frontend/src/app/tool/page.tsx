@@ -283,7 +283,7 @@ export default function ToolPage() {
                                 <div className="w-full max-w-[640px]">
                                     <Image
                                         src={imageSrc}
-                                        alt="A generated whale image"
+                                        alt="a generated whale image"
                                         width={1280}
                                         height={720}
                                         sizes="(max-width: 768px) 100vw, 640px"
