@@ -84,6 +84,9 @@ export default function ToolPage() {
         setImageSrc(null);
 
         try {
+
+            // TODO: add proper backend API integration
+            
             const response = await fetch("http://localhost:8000/api/v1/images/generate", {
                 method: "POST",
                 headers: {
