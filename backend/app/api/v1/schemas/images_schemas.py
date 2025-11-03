@@ -17,8 +17,8 @@ class ImagesListForModelOverviewResponse(BaseModel):
 
 
 class GenerateImageRequest(BaseModel):
-    prompt: str = Field(
-        ..., min_length=1, description="Text prompt for image generation"
+    prompt: Optional[str] = Field(
+        None, min_length=1, description="Text prompt for image generation"
     )
     species_name: Optional[str] = Field(None, description="Whale species name")
     selected_tags: Optional[List[int]] = Field(None, description="List of tag IDs")

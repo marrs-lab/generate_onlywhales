@@ -57,7 +57,7 @@ class GeneratedImagesService:
             image_data = image_buffer.getvalue()
 
             public_url = await supabase_storage.upload_generated_image(
-                image_data=image_data, original_filename="blah.jpg"
+                image_data=image_data, original_filename="generated.jpg"
             )
 
             if not public_url:

@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Depends, HTTPException, status
-from app.api.dependencies import get_images_service
+from app.api.dependencies import get_images_service, get_current_user_id
 from typing import List
 from pydantic import UUID4
 from logging import getLogger
@@ -48,18 +48,17 @@ async def get_images_by_species(
 @router.post("/generate", response_model=GenerateImageResponse)
 async def generate_image(
     request: GenerateImageRequest,
+    user_id: UUID4 = Depends(get_current_user_id),
 ):
     try:
-        # TODO: Get actual user_id from authentication
-        # For now, using a placeholder UUID
-        from uuid import UUID
-
-        user_id: UUID4 = UUID("b82380c0-f91e-46be-bf6c-c4948a2c7987", version=4)
-
-        logger.info(f"Generating image with prompt: {request.prompt}")
+        logger.info(f"User {user_id} generating image with prompt: {request.prompt}")
+        if not request.prompt:
+            prompt = "A majestic whale"
+        else:
+            prompt = request.prompt
 
         result = await generated_images_service.generate_and_save_image(
-            prompt_text=request.prompt,
+            prompt_text=prompt,
             user_id=user_id,
             species_name=request.species_name,
             selected_tags=request.selected_tags,
