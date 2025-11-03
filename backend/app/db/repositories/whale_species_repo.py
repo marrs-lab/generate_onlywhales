@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from typing import Optional
+from typing import List, Optional
 from app.models.whale_species_model import (
     WhaleSpecies,
     WhaleSpeciesInsert,
@@ -24,8 +24,4 @@ class WhaleSpeciesRepository(ABC):
 
     @abstractmethod
     async def delete(self, species_id: int) -> bool:
-        pass
-
-    @abstractmethod
-    async def get_by_name(self, common_name: str) -> Optional[WhaleSpecies]:
         pass

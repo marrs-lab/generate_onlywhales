@@ -1,8 +1,8 @@
 "use client";
 
-import { Input, InputVariant } from "@/components/atoms/Input";
-import { ButtonVariant, SimpleButton } from "@/components/atoms/SimpleButton";
 import React, { useState } from "react";
+import { Input, InputVariant } from "@/components/atoms/Input";
+import { SimpleButton, ButtonVariant } from "@/components/atoms/SimpleButton";
 
 // TODO: interface in types file
 export interface FormData {
@@ -81,7 +81,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ className = "" }) => {
                 name="name"
                 value={formData.name}
                 onChange={handleInputChange}
-                placeholder="Please enter your name"
+                placeholder="Enter your full name"
                 error={errors.name}
                 required
             />
@@ -115,7 +115,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ className = "" }) => {
                 name="message"
                 value={formData.message}
                 onChange={handleInputChange}
-                placeholder="Tell us your feedback, ask us about features, or just say hello..."
+                placeholder="Tell us about your whale-related question, sighting, or just say hello..."
                 error={errors.message}
                 multiline
                 required

@@ -18,13 +18,16 @@ if TYPE_CHECKING:
 
 
 class UsersBaseSchema(CustomModel):
-    # Primary Key (fk to auth.users)
+
+    # Primary Keys
     id: UUID4
 
     # Columns
+    account_migrated_from: UUID4 | None = Field(default=None)
     anonymous_identifier: str | None = Field(default=None)
     bio: str | None = Field(default=None)
     created_at: datetime.datetime
+    email: str | None = Field(default=None)
     last_login: datetime.datetime | None = Field(default=None)
     organization: str | None = Field(default=None)
     role: PublicUserRoleEnum
@@ -39,7 +42,8 @@ class Users(UsersBaseSchema):
     Inherits from UsersBaseSchema. Add any customization here.
     """
 
-    # Relationships
+    # Foreign Keys
+    users: Users | None = Field(default=None)
     activity_logs: list[ActivityLog] | None = Field(default=None)
     images: list[Images] | None = Field(default=None)
     model_checkpoints: list[ModelCheckpoints] | None = Field(default=None)
@@ -49,18 +53,28 @@ class Users(UsersBaseSchema):
 
 
 class UsersInsert(CustomModelInsert):
-    """UsersInsert Schema
 
-    Note: id must match an existing auth.users(id) as it's a foreign key.
-    handle_new_user() automatically creates users records for new auth users
-    """
+    # Primary Keys
+    id: UUID4 | None = Field(default=None)  # has default value
 
-    id: UUID4
+    # Field properties:
+    # account_migrated_from: nullable
+    # anonymous_identifier: nullable
+    # bio: nullable
+    # created_at: has default value
+    # email: nullable
+    # last_login: nullable
+    # organization: nullable
+    # role: has default value
+    # updated_at: has default value
+    # username: nullable
 
     # Optional fields
+    account_migrated_from: UUID4 | None = Field(default=None)
     anonymous_identifier: str | None = Field(default=None)
     bio: str | None = Field(default=None)
     created_at: datetime.datetime | None = Field(default=None)
+    email: str | None = Field(default=None)
     last_login: datetime.datetime | None = Field(default=None)
     organization: str | None = Field(default=None)
     role: PublicUserRoleEnum | None = Field(default=None)
@@ -69,18 +83,16 @@ class UsersInsert(CustomModelInsert):
 
 
 class UsersUpdate(CustomModelUpdate):
-    """UsersUpdate Schema
 
-    Used to update extended user profile information.
-    """
-
-    # Primary Key (cannot be updated)
+    # Primary Keys
     id: UUID4 | None = Field(default=None)
 
     # Field properties:
+    # account_migrated_from: nullable
     # anonymous_identifier: nullable
     # bio: nullable
     # created_at: has default value
+    # email: nullable
     # last_login: nullable
     # organization: nullable
     # role: has default value
@@ -88,9 +100,11 @@ class UsersUpdate(CustomModelUpdate):
     # username: nullable
 
     # Optional fields
+    account_migrated_from: UUID4 | None = Field(default=None)
     anonymous_identifier: str | None = Field(default=None)
     bio: str | None = Field(default=None)
     created_at: datetime.datetime | None = Field(default=None)
+    email: str | None = Field(default=None)
     last_login: datetime.datetime | None = Field(default=None)
     organization: str | None = Field(default=None)
     role: PublicUserRoleEnum | None = Field(default=None)

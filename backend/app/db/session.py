@@ -6,7 +6,7 @@ from app.core.settings import settings
 class SupabaseSession:
     def __init__(self):
         self._url = settings.supabase_url
-        self._key = settings.supabase_service_role_key
+        self._key = settings.supabase_anon_key
         self.client: Client = create_client(self._url, self._key)
 
     def get_client(self) -> Client:
@@ -15,5 +15,3 @@ class SupabaseSession:
 
 supabase_session = SupabaseSession()
 supabase = supabase_session.get_client()
-
-# consider storage service here? idk
