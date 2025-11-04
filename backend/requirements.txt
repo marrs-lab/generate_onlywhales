@@ -8,9 +8,12 @@ pillow==11.1.0
 
 # models
 replicate==1.0.7
+fal_client==0.8.1
+huggingface_hub==1.0.1
 
 # db
 supabase==2.22.1
+boto3==1.40.64
 
 # format
 black==24.10.0
