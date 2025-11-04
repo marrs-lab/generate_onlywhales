@@ -19,7 +19,7 @@ def get_images_service(
 
 
 # Default system user for development/testing needs replaced
-DEFAULT_USER_ID = UUID("d49e599f-9522-4283-bba4-54accd757264")
+DEFAULT_USER_ID = UUID("155f77ff-b1f2-40d4-9b7d-d37884f04b8d")
 
 
 async def get_current_user_id() -> UUID4:

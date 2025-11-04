@@ -15,6 +15,17 @@ v0.3 - **Prototype_Complete**
 
 ## Tech Stack
 
+## Development
+
+Create env.docker files for frontend and backend first
+
+```bash
+cd backend
+supabase start
+cd ..
+docker-compose up --build
+```
+
 ### Frontend
 
 Link to the [Frontend Documentation](./docs/frontend.md)
