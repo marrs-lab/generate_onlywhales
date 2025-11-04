@@ -85,8 +85,9 @@ export default function ToolPage() {
 
         try {
             // TODO: add proper backend API integration
-            const apiUrl = process.env.API_URL;
-            const response = await fetch(`${apiUrl}/api/v1/images/generate`, {
+            const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api";
+
+            const response = await fetch(`${API_BASE_URL}/v1/images/generate`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
