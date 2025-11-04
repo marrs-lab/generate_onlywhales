@@ -22,6 +22,13 @@ class SupabaseStorageService:
         unique_name = f"{uuid.uuid4()}{ext}"
         return f"{folder}/{unique_name}"
 
+    def _convert_url_for_client(self, url: str) -> str:
+        """Convert internal Docker URLs to external URLs accessible from browser"""
+        if "host.docker.internal" in url:
+            # TODO: properly handle different envs
+            return url.replace("host.docker.internal", "localhost")
+        return url
+
     async def upload_generated_image(
         self,
         image_data: bytes,
@@ -45,7 +52,9 @@ class SupabaseStorageService:
                 expires_in=60 * 60 * 24 * 7,
             )
 
-            return public_url_response["signedURL"]
+            # Convert the URL for client access
+            signed_url = public_url_response["signedURL"]
+            return self._convert_url_for_client(signed_url)
 
         except Exception as e:
             logger.error(f"Error uploading generated image: {e}")
@@ -68,7 +77,8 @@ class SupabaseStorageService:
             return False
 
     def get_public_url(self, file_path: str) -> str:
-        return self.client.storage.from_(self.bucket_name).get_public_url(file_path)
+        url = self.client.storage.from_(self.bucket_name).get_public_url(file_path)
+        return self._convert_url_for_client(url)
 
     def _get_content_type(self, filename: str) -> str:
         """Determine content type from filename"""

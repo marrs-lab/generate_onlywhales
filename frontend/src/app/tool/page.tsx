@@ -7,6 +7,7 @@ import { useCallback, useMemo, useRef, useState, type MouseEvent } from "react";
 import SpeciesDetail from "@/components/SpeciesDetail";
 import SpeciesList from "@/components/SpeciesList";
 import { SPECIES } from "@/data/species";
+import { config } from "@/lib/config";
 
 const MIN_LEFT_PERCENT = 26;
 const MAX_LEFT_PERCENT = 70;
@@ -84,10 +85,10 @@ export default function ToolPage() {
         setImageSrc(null);
 
         try {
-
             // TODO: add proper backend API integration
-            
-            const response = await fetch("http://localhost:8000/api/v1/images/generate", {
+            // const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL; // or localhost
+
+            const response = await fetch(`${config.apiUrl}/v1/images/generate`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -137,7 +138,8 @@ export default function ToolPage() {
             <NavLinkBar />
 
             <p id="tool-instructions" className="sr-only">
-                First choose a whale species from the list. Next, enter a description in the prompt box. Finally, press Generate to create an image.
+                First choose a whale species from the list. Next, enter a description in the prompt
+                box. Finally, press Generate to create an image.
             </p>
 
             <div className="relative z-0 w-full" style={{ height: "calc(100vh - 56px)" }}>
@@ -194,12 +196,7 @@ export default function ToolPage() {
                     style={{ width: `${100 - leftPercent}%` }}
                 >
                     <div className="p-5 md:p-7">
-                        <div
-                            id="tool-title"
-                            role="heading"
-                            aria-level={1}
-                            className="sr-only"
-                        >
+                        <div id="tool-title" role="heading" aria-level={1} className="sr-only">
                             Whale image generation tool
                         </div>
 
@@ -233,7 +230,11 @@ export default function ToolPage() {
                             >
                                 Tags (toggle)
                             </div>
-                            <div className="flex flex-wrap gap-2" role="group" aria-labelledby="tags-heading">
+                            <div
+                                className="flex flex-wrap gap-2"
+                                role="group"
+                                aria-labelledby="tags-heading"
+                            >
                                 {DEFAULT_TAGS.map((tag) => {
                                     const isActive = tags.includes(tag);
                                     const tagClasses = isActive
@@ -270,7 +271,11 @@ export default function ToolPage() {
                             >
                                 {isGenerating ? "Generating…" : "Generate"}
                             </button>
-                            {error && <div role="alert" className="text-sm text-rose-300">Error: {error}</div>}
+                            {error && (
+                                <div role="alert" className="text-sm text-rose-300">
+                                    Error: {error}
+                                </div>
+                            )}
                         </div>
 
                         {imageSrc && (
