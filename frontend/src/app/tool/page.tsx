@@ -7,6 +7,7 @@ import { useCallback, useMemo, useRef, useState, type MouseEvent } from "react";
 import SpeciesDetail from "@/components/SpeciesDetail";
 import SpeciesList from "@/components/SpeciesList";
 import { SPECIES } from "@/data/species";
+import { config } from "@/lib/config";
 
 const MIN_LEFT_PERCENT = 26;
 const MAX_LEFT_PERCENT = 70;
@@ -85,9 +86,9 @@ export default function ToolPage() {
 
         try {
             // TODO: add proper backend API integration
-            const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api";
+            // const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL; // or localhost
 
-            const response = await fetch(`${API_BASE_URL}/v1/images/generate`, {
+            const response = await fetch(`${config.apiUrl}/v1/images/generate`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
