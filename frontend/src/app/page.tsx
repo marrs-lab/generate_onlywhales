@@ -4,7 +4,7 @@
 //Sanity check-- are the variables easily readable and understandable?
 //Help me figure out why the cutout layer isn't properly color-matching the background colors of the Page Sections.
 //Without changing my code's syntax, logic, structure, and so on (or adding/deleting sections), please clean the styling of the code for consistency.
-//What are the most important elements to consider when looking at aria-label and screen readers? 
+//What are the most important elements to consider when looking at aria-label and screen readers?
 
 "use client";
 
@@ -16,15 +16,21 @@ import { motion, useMotionValueEvent, useScroll, type Variants } from "framer-mo
 import * as React from "react";
 
 const FadeVariant: Variants = {
-    offscreen: {opacity: 0, transition: {
-        duration: 0.4,
-        ease: "easeOut"},
+    offscreen: {
+        opacity: 0,
+        transition: {
+            duration: 0.4,
+            ease: "easeOut",
+        },
     },
-    onscreen: {opacity: 1, transition: {
-        duration: 0.4,
-        ease: "easeOut"},
+    onscreen: {
+        opacity: 1,
+        transition: {
+            duration: 0.4,
+            ease: "easeOut",
+        },
     },
-}
+};
 
 export default function Home() {
     const { scrollYProgress } = useScroll();
@@ -34,25 +40,55 @@ export default function Home() {
     });
 
     return (
-        <main id="main" tabIndex={-1} aria-labelledby="site-title tagline" className="relative w-full bg-[var(--color-secondary)]">
-            <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[200] focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:text-slate-900">Skip to main content</a>
+        <main
+            id="main"
+            tabIndex={-1}
+            aria-labelledby="site-title tagline"
+            className="relative w-full bg-[var(--color-secondary)]"
+        >
+            <a
+                href="#main"
+                className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[200] focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:text-slate-900"
+            >
+                Skip to main content
+            </a>
 
             <header role="banner" className="fixed inset-x-0 top-0 z-40">
                 <NavLinkBar />
             </header>
 
-            <section id="splash" aria-labelledby="site-title tagline" role="region" className="relative h-[100dvh] overflow-hidden">
-                <div className="absolute inset-0 z-0" aria-hidden="true" style={{backgroundImage: "url(/hero/hero3.jpg)", backgroundSize: "cover"}} />
+            <section
+                id="splash"
+                aria-labelledby="site-title tagline"
+                role="region"
+                className="relative h-[100dvh] overflow-hidden"
+            >
+                <div
+                    className="absolute inset-0 z-0"
+                    aria-hidden="true"
+                    style={{ backgroundImage: "url(/hero/hero3.jpg)", backgroundSize: "cover" }}
+                />
 
-                <video className="absolute inset-0 z-0 h-full w-full object-cover" playsInline autoPlay loop muted aria-hidden="true" tabIndex={-1}>
+                <video
+                    className="absolute inset-0 z-0 h-full w-full object-cover"
+                    playsInline
+                    autoPlay
+                    loop
+                    muted
+                    aria-hidden="true"
+                    tabIndex={-1}
+                >
                     <source src="/hero/landing.webm" type="video/webm" />
-                    <source src="/hero/landing.mp4" type="video/mp4"/>
+                    <source src="/hero/landing.mp4" type="video/mp4" />
                 </video>
 
                 <motion.div variants={FadeVariant} animate={fadeState}>
                     <div className="absolute inset-x-0 bottom-33 flex items-center justify-end md:pr-17 z-45">
                         <section className="w-full max-w-5xl flex items-center justify-end">
-                            <h1 id="site-title" className="splash-text !text-transparent bg-clip-text bg-gradient-to-r from-[var(--color-muted)] to-[var(--color-primary)]">
+                            <h1
+                                id="site-title"
+                                className="splash-text !text-transparent bg-clip-text bg-gradient-to-r from-[var(--color-muted)] to-[var(--color-primary)]"
+                            >
                                 ecoLoop
                             </h1>
                         </section>
@@ -67,10 +103,12 @@ export default function Home() {
                     </div>
                 </motion.div>
 
-                <motion.div variants={FadeVariant}
+                <motion.div
+                    variants={FadeVariant}
                     animate={fadeState}
                     whileHover={{ scale: 1.025, transition: { duration: 0.3 } }}
-                    className="absolute inset-x-0 bottom-5 grid items-center justify-items-end pr-5 md:pr-5 z-50">
+                    className="absolute inset-x-0 bottom-5 grid items-center justify-items-end pr-5 md:pr-5 z-50"
+                >
                     <LinkButton
                         href="/tool"
                         variant={LinkButtonVariant.HIGHLIGHT}
@@ -81,10 +119,17 @@ export default function Home() {
                     </LinkButton>
                 </motion.div>
 
-                <div className="cutout absolute inset-x-0 z-30 pointer-events-none" aria-hidden="true" />
+                <div
+                    className="cutout absolute inset-x-0 z-30 pointer-events-none"
+                    aria-hidden="true"
+                />
             </section>
 
-            <section id="helpsection" aria-label="tool guide and explanation" className="bg-[var(--color-secondary)] -mt-px">
+            <section
+                id="helpsection"
+                aria-label="tool guide and explanation"
+                className="bg-[var(--color-secondary)] -mt-px"
+            >
                 <HelpSection />
             </section>
 
