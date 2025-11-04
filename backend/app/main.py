@@ -12,11 +12,25 @@ app = FastAPI(
     redoc_url="/redoc",
 )
 
+allowed_origins = []
+if settings.environment == "development":
+    allowed_origins = [
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+        "http://host.docker.internal:3000",
+    ]
+else:
+    # Production origins
+    allowed_origins = [
+        "https://ecoloop-frontend.onrender.com",
+        "https://www.ecoloop-frontend.onrender.com",
+    ]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # do properly for prod
+    allow_origins=allowed_origins,
     allow_credentials=True,
-    allow_methods=["*"],
+    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allow_headers=["*"],
 )
 
