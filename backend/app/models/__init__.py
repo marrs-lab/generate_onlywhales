@@ -15,13 +15,9 @@ from .users_model import Users, UsersInsert, UsersUpdate
 from .images_model import Images, ImagesInsert, ImagesUpdate
 
 from .activity_log_model import ActivityLog
-from .generated_images_model import (
-    GeneratedImages,
-    GeneratedImagesInsert,
-    GeneratedImagesUpdate,
-)
+from .generated_images_model import GeneratedImages
 from .model_checkpoints_model import ModelCheckpoints
-from .prompts_model import Prompts, PromptsInsert, PromptsUpdate
+from .prompts_model import Prompts
 from .ratings_model import Ratings
 from .tags_model import Tags
 from .training_dataset_images_model import TrainingDatasetImages
@@ -49,12 +45,8 @@ __all__ = [
     "ImagesUpdate",
     "ActivityLog",
     "GeneratedImages",
-    "GeneratedImagesInsert",
-    "GeneratedImagesUpdate",
     "ModelCheckpoints",
     "Prompts",
-    "PromptsInsert",
-    "PromptsUpdate",
     "Ratings",
     "Tags",
     "TrainingDatasetImages",
@@ -67,5 +59,3 @@ WhaleSpecies.model_rebuild()
 Images.model_rebuild()
 Users.model_rebuild()
 ActivityLog.model_rebuild()
-GeneratedImages.model_rebuild()
-Prompts.model_rebuild()

@@ -1,13 +1,11 @@
 from abc import ABC, abstractmethod
-from typing import Optional, List
-from pydantic import UUID4
+from typing import Optional
 from app.models.images_model import Images, ImagesInsert, ImagesUpdate
-from app.models.enum_types import PublicImageStatusEnum
 
 
 class ImagesRepository(ABC):
     @abstractmethod
-    async def get_by_id(self, id: UUID4) -> Optional[Images]:
+    async def get_by_id(self, id: int) -> Optional[Images]:
         pass
 
     @abstractmethod
@@ -15,19 +13,9 @@ class ImagesRepository(ABC):
         pass
 
     @abstractmethod
-    async def update(self, id: UUID4, images: ImagesUpdate) -> Optional[Images]:
+    async def update(self, id: int, images: ImagesUpdate) -> Optional[Images]:
         pass
 
     @abstractmethod
-    async def delete(self, id: UUID4) -> bool:
-        pass
-
-    @abstractmethod
-    async def get_images_for_species_id(
-        self,
-        species_id: int,
-        status: Optional[PublicImageStatusEnum] = None,
-        limit: int = 20,
-        offset: int = 0,
-    ) -> List[Images]:
+    async def delete(self, id: int) -> bool:
         pass
