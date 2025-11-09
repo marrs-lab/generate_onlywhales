@@ -35,7 +35,7 @@ build:backend:
 build:frontend:
     stage: build
     image: docker:28.5
-        tags:
+    tags:
         - dood-runner
     before_script:
         - docker info
