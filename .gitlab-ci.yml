@@ -19,6 +19,8 @@ build:backend:
     image: docker:dind
     services:
         - docker:dind
+    before_script:
+        - until docker info; do sleep 1; done
     script:
         - docker build -t $BACKEND_IMAGE:$CI_COMMIT_SHORT_SHA ./backend
         - docker save $BACKEND_IMAGE:$CI_COMMIT_SHORT_SHA > backend.tar
@@ -36,6 +38,8 @@ build:frontend:
     image: docker:dind
     services:
         - docker:dind
+    before_script:
+        - until docker info; do sleep 1; done
     script:
         - docker build -t $FRONTEND_IMAGE:$CI_COMMIT_SHORT_SHA ./frontend
         - docker save $FRONTEND_IMAGE:$CI_COMMIT_SHORT_SHA > frontend.tar
