@@ -16,9 +16,7 @@ variables:
 
 build:backend:
     stage: build
-    image: docker:dind
-    services:
-        - docker:dind
+    image: docker:28.5
     before_script:
         - until docker info; do sleep 1; done
     script:
@@ -35,9 +33,7 @@ build:backend:
 
 build:frontend:
     stage: build
-    image: docker:dind
-    services:
-        - docker:dind
+    image: docker:28.5
     before_script:
         - until docker info; do sleep 1; done
     script:
@@ -54,9 +50,7 @@ build:frontend:
 
 test:all:
     stage: test
-    image: docker:24-dind
-    services:
-        - docker:24-dind
+    image: docker:28.5
     dependencies:
         - build:backend
         - build:frontend
@@ -86,9 +80,7 @@ test:all:
 
 push:develop:
     stage: push
-    image: docker:dind
-    services:
-        - docker:dind
+    image: docker:28.5
     <<: *docker_login
     dependencies:
         - build:backend
@@ -109,9 +101,7 @@ push:develop:
 
 push:production:
     stage: push
-    image: docker:dind
-    services:
-        - docker:dind
+    image: docker:28.5
     <<: *docker_login
     dependencies:
         - build:backend
