@@ -6,7 +6,6 @@ stages:
 
 variables:
     DOCKER_DRIVER: overlay2
-    DOCKER_TLS_CERTDIR: "/certs"
     BACKEND_IMAGE: phillipsievers/ecoloop-backend
     FRONTEND_IMAGE: phillipsievers/ecoloop-frontend
 
@@ -17,8 +16,10 @@ variables:
 build:backend:
     stage: build
     image: docker:28.5
+    tags:
+        - dood-runner
     before_script:
-        - until docker info; do sleep 1; done
+        - docker info
     script:
         - docker build -t $BACKEND_IMAGE:$CI_COMMIT_SHORT_SHA ./backend
         - docker save $BACKEND_IMAGE:$CI_COMMIT_SHORT_SHA > backend.tar
@@ -34,8 +35,10 @@ build:backend:
 build:frontend:
     stage: build
     image: docker:28.5
+        tags:
+        - dood-runner
     before_script:
-        - until docker info; do sleep 1; done
+        - docker info
     script:
         - docker build -t $FRONTEND_IMAGE:$CI_COMMIT_SHORT_SHA ./frontend
         - docker save $FRONTEND_IMAGE:$CI_COMMIT_SHORT_SHA > frontend.tar
@@ -51,10 +54,13 @@ build:frontend:
 test:all:
     stage: test
     image: docker:28.5
+    tags:
+        - dood-runner
     dependencies:
         - build:backend
         - build:frontend
     before_script:
+        - docker info
         - docker load < backend.tar
         - docker load < frontend.tar
     script:
@@ -81,6 +87,8 @@ test:all:
 push:develop:
     stage: push
     image: docker:28.5
+    tags:
+        - dood-runner
     <<: *docker_login
     dependencies:
         - build:backend
@@ -102,6 +110,8 @@ push:develop:
 push:production:
     stage: push
     image: docker:28.5
+    tags:
+        - dood-runner
     <<: *docker_login
     dependencies:
         - build:backend
