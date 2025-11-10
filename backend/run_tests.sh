@@ -29,7 +29,7 @@ if [[ -z "$VIRTUAL_ENV" ]]; then
 fi
 
 # Set test environment variables
-export TESTING=true
+export TESTING=1
 export PYTHONPATH="${PYTHONPATH}:$(pwd)"
 
 # Run pytest with coverage and detailed output
