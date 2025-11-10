@@ -1,15 +1,28 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from pathlib import Path
 from typing import Optional
+import os
 
 from app.config import BASE_DIR
 
 
+def get_env_file() -> str:
+    """Determine which env file to use based on TESTING environment variable"""
+    testing = os.getenv("TESTING", "false").lower()
+    if testing == "true":
+        env_file = BASE_DIR / ".env.test"
+    else:
+        env_file = BASE_DIR / ".env"
+
+    return str(env_file)
+
+
 class Settings(BaseSettings):
-    # loading .env
     model_config = SettingsConfigDict(
-        env_file=Path(BASE_DIR, ".env"),
+        env_file=get_env_file(),
         env_file_encoding="utf-8",
+        case_sensitive=False,
+        extra="ignore",
     )
 
     # App settings

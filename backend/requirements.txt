@@ -22,3 +22,4 @@ pylint==3.3.5
 
 # testing
 pytest==8.4.2
+pytest-asyncio==1.2.0

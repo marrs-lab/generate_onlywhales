@@ -1,4 +1,8 @@
-# copied from the git ignore, some redundant 
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+
+#gitlab
+.gitlab-ci-local/*
 
 # backend
 .pytest_cache/
@@ -53,6 +57,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!**/.env.test
 
 # vercel
 .vercel
