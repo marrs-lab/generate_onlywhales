@@ -1,16 +1,23 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from pathlib import Path
 from typing import Optional
+import os
 
 from app.config import BASE_DIR
 
 
 class Settings(BaseSettings):
     # loading .env
-    model_config = SettingsConfigDict(
-        env_file=Path(BASE_DIR, ".env"),
-        env_file_encoding="utf-8",
-    )
+    if "TESTING" in os.environ and os.environ["TESTING"] == "1":
+        model_config = SettingsConfigDict(
+            env_file=Path(BASE_DIR, ".env.test"),
+            env_file_encoding="utf-8",
+        )
+    else:
+        model_config = SettingsConfigDict(
+            env_file=Path(BASE_DIR, ".env"),
+            env_file_encoding="utf-8",
+        )
 
     # App settings
     project_name: str = "ecoLoop"
