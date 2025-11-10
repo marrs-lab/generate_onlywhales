@@ -18,15 +18,11 @@ build:backend:
     image: docker:28.5
     tags:
         - dood-runner
-    before_script:
-        - docker info
+    <<: *docker_login
     script:
+        - docker info
         - docker build -t $BACKEND_IMAGE:$CI_COMMIT_SHORT_SHA ./backend
-        - docker save $BACKEND_IMAGE:$CI_COMMIT_SHORT_SHA > backend.tar
-    artifacts:
-        paths:
-            - backend.tar
-        expire_in: 1 hour
+        - docker push $BACKEND_IMAGE:$CI_COMMIT_SHORT_SHA
     rules:
         - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
         - if: '$CI_COMMIT_BRANCH == "develop"'
@@ -37,15 +33,11 @@ build:frontend:
     image: docker:28.5
     tags:
         - dood-runner
-    before_script:
-        - docker info
+    <<: *docker_login
     script:
+        - docker info
         - docker build -t $FRONTEND_IMAGE:$CI_COMMIT_SHORT_SHA ./frontend
-        - docker save $FRONTEND_IMAGE:$CI_COMMIT_SHORT_SHA > frontend.tar
-    artifacts:
-        paths:
-            - frontend.tar
-        expire_in: 1 hour
+        - docker push $FRONTEND_IMAGE:$CI_COMMIT_SHORT_SHA
     rules:
         - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
         - if: '$CI_COMMIT_BRANCH == "develop"'
@@ -56,14 +48,12 @@ test:all:
     image: docker:28.5
     tags:
         - dood-runner
-    dependencies:
-        - build:backend
-        - build:frontend
-    before_script:
-        - docker info
-        - docker load < backend.tar
-        - docker load < frontend.tar
+    <<: *docker_login
     script:
+        - docker info
+        - docker pull $BACKEND_IMAGE:$CI_COMMIT_SHORT_SHA
+        - docker pull $FRONTEND_IMAGE:$CI_COMMIT_SHORT_SHA
+
         # Frontend linting
         - echo "Frontend linting"
         - docker run --rm $FRONTEND_IMAGE:$CI_COMMIT_SHORT_SHA sh -c "npm run lint || true"
@@ -90,12 +80,9 @@ push:develop:
     tags:
         - dood-runner
     <<: *docker_login
-    dependencies:
-        - build:backend
-        - build:frontend
     script:
-        - docker load < backend.tar
-        - docker load < frontend.tar
+        - docker pull $BACKEND_IMAGE:$CI_COMMIT_SHORT_SHA
+        - docker pull $FRONTEND_IMAGE:$CI_COMMIT_SHORT_SHA
         - docker tag $BACKEND_IMAGE:$CI_COMMIT_SHORT_SHA $BACKEND_IMAGE:develop
         - docker tag $BACKEND_IMAGE:$CI_COMMIT_SHORT_SHA $BACKEND_IMAGE:develop-$CI_COMMIT_SHORT_SHA
         - docker tag $FRONTEND_IMAGE:$CI_COMMIT_SHORT_SHA $FRONTEND_IMAGE:develop
@@ -113,12 +100,9 @@ push:production:
     tags:
         - dood-runner
     <<: *docker_login
-    dependencies:
-        - build:backend
-        - build:frontend
     script:
-        - docker load < backend.tar
-        - docker load < frontend.tar
+        - docker pull $BACKEND_IMAGE:$CI_COMMIT_SHORT_SHA
+        - docker pull $FRONTEND_IMAGE:$CI_COMMIT_SHORT_SHA
         - docker tag $BACKEND_IMAGE:$CI_COMMIT_SHORT_SHA $BACKEND_IMAGE:latest
         - docker tag $BACKEND_IMAGE:$CI_COMMIT_SHORT_SHA $BACKEND_IMAGE:prod-$CI_COMMIT_SHORT_SHA
         - docker tag $FRONTEND_IMAGE:$CI_COMMIT_SHORT_SHA $FRONTEND_IMAGE:latest
