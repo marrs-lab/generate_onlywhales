@@ -1,3 +1,3 @@
 export const config = {
-    apiUrl: process.env.NEXT_PUBLIC_API_URL || "https://backend-ecoloop.onrender.com/api",
+    apiUrl: process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api",
 } as const;

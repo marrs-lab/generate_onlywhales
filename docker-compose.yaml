@@ -6,7 +6,7 @@ services:
         ports:
             - "8000:8000"
         env_file:
-            - ./backend/.env.docker
+            - ./backend/.env
         extra_hosts:
             - "host.docker.internal:host-gateway"
         networks:
@@ -16,10 +16,10 @@ services:
         build:
             context: ./frontend
             dockerfile: Dockerfile
+            args:
+                - NEXT_PUBLIC_API_URL=http://localhost:8000/api
         ports:
             - "3000:3000"
-        env_file:
-            - ./frontend/.env.docker
         environment:
             - NEXT_PUBLIC_API_URL=http://localhost:8000/api
         networks:
