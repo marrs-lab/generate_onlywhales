@@ -60,11 +60,11 @@ test:all:
 
         # pydantic import check
         - echo "Backend Pydantic validation"
-        - docker run --rm $BACKEND_IMAGE:$CI_COMMIT_SHORT_SHA python -c "from app.models import *; print('models good')"
+        - docker run --rm -e TESTING=true $BACKEND_IMAGE:$CI_COMMIT_SHORT_SHA python -c "from app.models import *; print('models good')"
 
         # Backend pytest - env vars in .env.test
         - echo "Backend tests"
-        - docker run --rm $BACKEND_IMAGE:$CI_COMMIT_SHORT_SHA ./run_tests.sh
+        - docker run --rm -e TESTING=true $BACKEND_IMAGE:$CI_COMMIT_SHORT_SHA ./run_tests.sh
         # add more as needed
 
     allow_failure: false
