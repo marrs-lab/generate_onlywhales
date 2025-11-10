@@ -1,5 +1,5 @@
-from app.db.session import SupabaseSession, supabase_session
-from supabase import Client
+# from app.db.session import SupabaseSession, supabase_session
+# from supabase import Client
 
 
 # class TestSupabaseSession:
