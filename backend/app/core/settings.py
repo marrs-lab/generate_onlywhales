@@ -8,7 +8,7 @@ from app.config import BASE_DIR
 
 class Settings(BaseSettings):
     # loading .env
-    if "TESTING" in os.environ and os.environ["TESTING"] == "1":
+    if "TESTING" in os.environ and os.environ["TESTING"] == "true":
         model_config = SettingsConfigDict(
             env_file=Path(BASE_DIR, ".env.test"),
             env_file_encoding="utf-8",
