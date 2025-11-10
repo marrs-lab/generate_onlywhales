@@ -1,4 +1,4 @@
-from app.core.settings import settings
+# from app.core.settings import settings
 
 
 # def test_settings_loading():
