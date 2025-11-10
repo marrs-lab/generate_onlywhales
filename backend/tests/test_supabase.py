@@ -1,7 +1,8 @@
 # from app.db.session import SupabaseSession, supabase_session
+
 # from supabase import Client
-
-
+#
+#
 # class TestSupabaseSession:
 #
 #     def test_session_initialization(self):
@@ -20,3 +21,4 @@
 #         client = supabase_session.get_client()
 #         assert client is not None
 #         assert isinstance(client, Client)
+#

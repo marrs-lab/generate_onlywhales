@@ -27,9 +27,17 @@ if [[ -z "$VIRTUAL_ENV" ]]; then
 fi
 
 # Set test environment variables
-# we need to add .env stuff for docker ci here 
 export TESTING=true
 export PYTHONPATH="${PYTHONPATH}:$(pwd)"
+
+# Load test environment variables from .env.test
+if [ -f ".env.test" ]; then
+    echo -e "${BLUE}Loading test environment from .env.test${NC}\n"
+    export $(grep -v '^#' .env.test | xargs)
+else
+    echo -e "${RED}No .env.test file found. Please create one for testing.${NC}"
+    exit 1
+fi
 
 # Check if pytest is installed
 if ! python -c "import pytest" 2>/dev/null; then

@@ -1,10 +1,16 @@
 import pytest
+import os
+from pathlib import Path
+from dotenv import load_dotenv
 from unittest.mock import Mock, MagicMock
 from fastapi.testclient import TestClient
 from app.main import app
 from app.db.session import supabase_session
 from uuid import UUID
 from datetime import datetime
+
+env_path = Path(__file__).parent.parent / ".env.test"
+load_dotenv(dotenv_path=env_path, override=True)
 
 
 @pytest.fixture
