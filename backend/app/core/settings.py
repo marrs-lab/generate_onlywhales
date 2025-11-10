@@ -6,18 +6,24 @@ import os
 from app.config import BASE_DIR
 
 
-class Settings(BaseSettings):
-    # loading .env
-    if "TESTING" in os.environ and os.environ["TESTING"] == "true":
-        model_config = SettingsConfigDict(
-            env_file=Path(BASE_DIR, ".env.test"),
-            env_file_encoding="utf-8",
-        )
+def get_env_file() -> str:
+    """Determine which env file to use based on TESTING environment variable"""
+    testing = os.getenv("TESTING", "false").lower()
+    if testing == "true":
+        env_file = BASE_DIR / ".env.test"
     else:
-        model_config = SettingsConfigDict(
-            env_file=Path(BASE_DIR, ".env"),
-            env_file_encoding="utf-8",
-        )
+        env_file = BASE_DIR / ".env"
+
+    return str(env_file)
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=get_env_file(),
+        env_file_encoding="utf-8",
+        case_sensitive=False,
+        extra="ignore",
+    )
 
     # App settings
     project_name: str = "ecoLoop"
