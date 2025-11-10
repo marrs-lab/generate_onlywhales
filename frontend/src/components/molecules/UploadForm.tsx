@@ -56,7 +56,9 @@ export const UploadForm: React.FC<UploadFormProps> = ({ className = "" }) => {
                 {files.length > 0 && (
                     <ul className="mt-4 max-h-32 overflow-auto text-left text-sm text-white/85">
                         {files.map((f) => (
-                            <li key={f.name} className="truncate">{f.name}</li>
+                            <li key={f.name} className="truncate">
+                                {f.name}
+                            </li>
                         ))}
                     </ul>
                 )}

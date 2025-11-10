@@ -6,7 +6,7 @@ import Link from "next/link";
 
 const FadeVariant: Variants = {
     offscreen: { opacity: 0, transition: { duration: 0.5, ease: "easeOut" } },
-    onscreen:  { opacity: 1, transition: { duration: 0.5, ease: "easeOut" } }
+    onscreen: { opacity: 1, transition: { duration: 0.5, ease: "easeOut" } },
 };
 
 type ToolCardProps = {
@@ -26,11 +26,7 @@ function ToolCard({ href, src, label, popup }: ToolCardProps) {
                 whileHover={{ scale: 1.01, y: -2, transition: { duration: 0.2 } }}
                 className="relative overflow-hidden rounded-3xl min-h-[80dvh] w-[46vw] max-w-[370px]"
             >
-                <img
-                    src={src}
-                    alt=""
-                    className="absolute inset-0 h-full w-full object-cover"
-                />
+                <img src={src} alt="" className="absolute inset-0 h-full w-full object-cover" />
                 <div className="absolute inset-0 group-hover:bg-black/40" />
                 <div className="absolute inset-x-0 bottom-0">
                     <div className="bg-gradient-to-t from-black/70 px-6 pb-6 pt-12">
@@ -80,7 +76,7 @@ export default function ToolLanding() {
                         height: "100%",
                         width: "46vw",
                         background:
-                            "linear-gradient(90deg, rgba(var(--color-secondary-rgb),0.85), rgba(var(--color-secondary-rgb),0.45), transparent)"
+                            "linear-gradient(90deg, rgba(var(--color-secondary-rgb),0.85), rgba(var(--color-secondary-rgb),0.45), transparent)",
                     }}
                 />
                 <div className="absolute z-30 top-60 left-10">
@@ -95,18 +91,18 @@ export default function ToolLanding() {
                 </div>
 
                 <div className="absolute z-30 left-180 top-24 grid grid-flow-col auto-cols-max gap-8">
-                            <ToolCard
-                                href={"/tool"}
-                                src="/tool-hero/generate.JPEG"
-                                label="Generate"
-                                popup="Generate realistic images with our tool!"
-                            />
-                            <ToolCard
-                                href={"/tool/upload"}
-                                src="/tool-hero/upload.JPEG"
-                                label="Upload"
-                                popup="Upload and tag your own images!"
-                            />
+                    <ToolCard
+                        href={"/tool"}
+                        src="/tool-hero/generate.JPEG"
+                        label="Generate"
+                        popup="Generate realistic images with our tool!"
+                    />
+                    <ToolCard
+                        href={"/tool/upload"}
+                        src="/tool-hero/upload.JPEG"
+                        label="Upload"
+                        popup="Upload and tag your own images!"
+                    />
                 </div>
             </section>
         </main>

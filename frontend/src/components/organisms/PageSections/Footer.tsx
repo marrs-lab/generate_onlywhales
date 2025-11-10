@@ -23,15 +23,11 @@ export default function Footer() {
     return (
         <footer className="bg-slate-950 text-white">
             <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-6 py-10 md:grid-cols-12 md:py-20">
-
                 <div className="md:col-span-7">
                     <h2 className="mb-6 text-lg font-semibold">Contact The MaRRS Lab</h2>
                     <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
                         {ADDRESSES.map((block) => (
-                            <address
-                                key={block.heading}
-                                className="not-italic leading-relaxed"
-                            >
+                            <address key={block.heading} className="not-italic leading-relaxed">
                                 <div className="mb-2 text-sm font-semibold uppercase text-white/70">
                                     {block.heading}
                                 </div>
@@ -62,7 +58,6 @@ export default function Footer() {
                         ))}
                     </div>
                 </div>
-
 
                 <div className="md:col-span-5">
                     <div className="w-full max-w-[520px] md:ml-auto">
