@@ -22,7 +22,9 @@ if [[ -z "$VIRTUAL_ENV" ]]; then
         echo -e "${RED}  python -m venv .venv${NC}"
         echo -e "${RED}  source .venv/bin/activate${NC}"
         echo -e "${RED}  pip install -r requirements.txt${NC}"
-        exit 1
+        python -m venv .venv
+        source .venv/bin/activate
+        pip install -r requirements.txt
     fi
 fi
 
