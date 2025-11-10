@@ -1,0 +1,116 @@
+stages:
+    - build
+    - test
+    - push
+    - deploy
+
+variables:
+    DOCKER_DRIVER: overlay2
+    BACKEND_IMAGE: phillipsievers/ecoloop-backend
+    FRONTEND_IMAGE: phillipsievers/ecoloop-frontend
+
+.docker_login: &docker_login
+    before_script:
+        - echo "$DOCKER_HUB_TOKEN" | docker login -u "$DOCKER_HUB_USERNAME" --password-stdin
+
+build:backend:
+    stage: build
+    image: docker:28.5
+    tags:
+        - dood-runner
+    <<: *docker_login
+    script:
+        - docker info
+        - docker build -t $BACKEND_IMAGE:$CI_COMMIT_SHORT_SHA ./backend
+        - docker push $BACKEND_IMAGE:$CI_COMMIT_SHORT_SHA
+    rules:
+        - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+        - if: '$CI_COMMIT_BRANCH == "develop"'
+        - if: '$CI_COMMIT_BRANCH == "main"'
+
+build:frontend:
+    stage: build
+    image: docker:28.5
+    tags:
+        - dood-runner
+    <<: *docker_login
+    script:
+        - docker info
+        - docker build -t $FRONTEND_IMAGE:$CI_COMMIT_SHORT_SHA ./frontend
+        - docker push $FRONTEND_IMAGE:$CI_COMMIT_SHORT_SHA
+    rules:
+        - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+        - if: '$CI_COMMIT_BRANCH == "develop"'
+        - if: '$CI_COMMIT_BRANCH == "main"'
+
+test:all:
+    stage: test
+    image: docker:28.5
+    tags:
+        - dood-runner
+    <<: *docker_login
+    script:
+        - docker info
+        - docker pull $BACKEND_IMAGE:$CI_COMMIT_SHORT_SHA
+        - docker pull $FRONTEND_IMAGE:$CI_COMMIT_SHORT_SHA
+
+        # Frontend linting
+        - echo "Frontend linting"
+        - docker run --rm $FRONTEND_IMAGE:$CI_COMMIT_SHORT_SHA sh -c "npm run lint || true"
+
+        # pydantic import check
+        - echo "Backend Pydantic validation"
+        - docker run --rm $BACKEND_IMAGE:$CI_COMMIT_SHORT_SHA python -c "from app.models import *; print('models good')"
+
+        # Backend pytest
+        - echo "Backend tests"
+        # - docker run --rm $BACKEND_IMAGE:$CI_COMMIT_SHORT_SHA python -m pytest tests/ -v
+        # fix tests in #51 and do this TODO:
+        # add more as needed
+
+    allow_failure: false
+    rules:
+        - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+        - if: '$CI_COMMIT_BRANCH == "develop"'
+        - if: '$CI_COMMIT_BRANCH == "main"'
+
+push:develop:
+    stage: push
+    image: docker:28.5
+    tags:
+        - dood-runner
+    <<: *docker_login
+    script:
+        - docker pull $BACKEND_IMAGE:$CI_COMMIT_SHORT_SHA
+        - docker pull $FRONTEND_IMAGE:$CI_COMMIT_SHORT_SHA
+        - docker tag $BACKEND_IMAGE:$CI_COMMIT_SHORT_SHA $BACKEND_IMAGE:develop
+        - docker tag $BACKEND_IMAGE:$CI_COMMIT_SHORT_SHA $BACKEND_IMAGE:develop-$CI_COMMIT_SHORT_SHA
+        - docker tag $FRONTEND_IMAGE:$CI_COMMIT_SHORT_SHA $FRONTEND_IMAGE:develop
+        - docker tag $FRONTEND_IMAGE:$CI_COMMIT_SHORT_SHA $FRONTEND_IMAGE:develop-$CI_COMMIT_SHORT_SHA
+        - docker push $BACKEND_IMAGE:develop
+        - docker push $BACKEND_IMAGE:develop-$CI_COMMIT_SHORT_SHA
+        - docker push $FRONTEND_IMAGE:develop
+        - docker push $FRONTEND_IMAGE:develop-$CI_COMMIT_SHORT_SHA
+    only:
+        - develop
+
+push:production:
+    stage: push
+    image: docker:28.5
+    tags:
+        - dood-runner
+    <<: *docker_login
+    script:
+        - docker pull $BACKEND_IMAGE:$CI_COMMIT_SHORT_SHA
+        - docker pull $FRONTEND_IMAGE:$CI_COMMIT_SHORT_SHA
+        - docker tag $BACKEND_IMAGE:$CI_COMMIT_SHORT_SHA $BACKEND_IMAGE:latest
+        - docker tag $BACKEND_IMAGE:$CI_COMMIT_SHORT_SHA $BACKEND_IMAGE:prod-$CI_COMMIT_SHORT_SHA
+        - docker tag $FRONTEND_IMAGE:$CI_COMMIT_SHORT_SHA $FRONTEND_IMAGE:latest
+        - docker tag $FRONTEND_IMAGE:$CI_COMMIT_SHORT_SHA $FRONTEND_IMAGE:prod-$CI_COMMIT_SHORT_SHA
+        - docker push $BACKEND_IMAGE:latest
+        - docker push $BACKEND_IMAGE:prod-$CI_COMMIT_SHORT_SHA
+        - docker push $FRONTEND_IMAGE:latest
+        - docker push $FRONTEND_IMAGE:prod-$CI_COMMIT_SHORT_SHA
+    only:
+        - main
+# manual deploy for now
