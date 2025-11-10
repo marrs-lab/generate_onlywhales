@@ -40,7 +40,7 @@ const NAV_LINKS: NavLink[] = [
     { href: "/#helpsection", label: "Guide" },
     { href: "/#missionsection", label: "Mission" },
     { href: "/contact", label: "Contact" },
-    { href: "/tool", label: "Tool" },
+    { href: "/tool/landing", label: "Tool" },
 ];
 
 export const NavLinkBar: React.FC<NavLinksProps> = ({ mobile = false }) => {
@@ -59,9 +59,9 @@ export const NavLinkBar: React.FC<NavLinksProps> = ({ mobile = false }) => {
     useMotionValueEvent(scrollY, "change", (i) => {
         if (toolPage) return;
         const setter = i - refY.current;
-        if (setter > 5) setState("offscreen");
-        if (setter < 5) setState("onscreen");
         refY.current = i;
+        if (setter > 5 && fadeState !== "offscreen") setState("offscreen");
+        if (setter < -5 && fadeState !== "onscreen") setState("onscreen");
     });
 
     return (

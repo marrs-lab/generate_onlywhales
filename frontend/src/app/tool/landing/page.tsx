@@ -1,69 +1,110 @@
 "use client";
 
 import { NavLinkBar } from "@/components/organisms/NavLinkBar";
+import { motion, type Variants } from "framer-motion";
 import Link from "next/link";
+
+const FadeVariant: Variants = {
+    offscreen: { opacity: 0, transition: { duration: 0.5, ease: "easeOut" } },
+    onscreen: { opacity: 1, transition: { duration: 0.5, ease: "easeOut" } },
+};
+
+type ToolCardProps = {
+    href: string;
+    src: string;
+    label: "Generate" | "Upload";
+    popup: string;
+};
+
+function ToolCard({ href, src, label, popup }: ToolCardProps) {
+    return (
+        <Link href={href} className="group block">
+            <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, ease: "easeOut" }}
+                whileHover={{ scale: 1.01, y: -2, transition: { duration: 0.2 } }}
+                className="relative overflow-hidden rounded-3xl min-h-[80dvh] w-[46vw] max-w-[370px]"
+            >
+                <img src={src} alt="" className="absolute inset-0 h-full w-full object-cover" />
+                <div className="absolute inset-0 group-hover:bg-black/40" />
+                <div className="absolute inset-x-0 bottom-0">
+                    <div className="bg-gradient-to-t from-black/70 px-6 pb-6 pt-12">
+                        <p className="text-2xl font-extrabold text-white">{label}</p>
+                    </div>
+                </div>
+                <div className="absolute inset-x-0 bottom-24 px-6">
+                    <p className="translate-y-2 opacity-0 text-white transition-all group-hover:translate-y-0 group-hover:opacity-100">
+                        {popup}
+                    </p>
+                </div>
+            </motion.div>
+        </Link>
+    );
+}
 
 export default function ToolLanding() {
     return (
-        <main
-            className="relative min-h-screen w-full bg-gradient-to-br
-            from-[var(--ocean-start)]
-            via-[var(--color-primary)]
-            to-[var(--ocean-end)]
-            text-[rgba(var(--color-secondary-rgb))]"
-        >
-            <NavLinkBar />
+        <main className="relative min-h-screen">
+            <header className="fixed inset-x-0 top-0 z-40">
+                <NavLinkBar />
+            </header>
 
-            <div className="container mx-auto grid place-items-center px-6">
-                <section className="w-full max-w-5xl">
-                    <header className="mb-10 text-center">
-                        <h1 className="splash-text !text-[50px] mx-auto">
-                            What would you like to do today?
-                        </h1>
-                    </header>
+            <section className="relative min-h-screen">
+                <div
+                    className="absolute inset-0 z-0"
+                    aria-hidden="true"
+                    style={{ backgroundImage: "url(/hero/hero3.jpg)", backgroundSize: "cover" }}
+                />
 
-                    <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-                        <Link
-                            href="/tool"
-                            className="bg-white/10 backdrop-blur-md rounded-2xl p-8 md:p-12 border border-white/20 shadow-2xl"
-                        >
-                            <div className="mb-4 flex items-center gap-3">
-                                <div className="grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-white/10 text-lg">
-                                    🐋
-                                </div>
-                                <h2 className="text-white text-lg font-semibold">
-                                    Generate Images!
-                                </h2>
-                            </div>
+                <video
+                    className="absolute inset-0 object-cover"
+                    playsInline
+                    autoPlay
+                    loop
+                    muted
+                    style={{ width: "100%", height: "100%" }}
+                >
+                    <source src="/tool-hero/landing.webm" type="video/webm" />
+                    <source src="/tool-hero/landing.mp4" type="video/mp4" />
+                </video>
 
-                            <p className="mb-5 text-sm text-white/80">
-                                Create realistic whale images in various contexts with context-aware
-                                tags.
-                            </p>
-                        </Link>
+                <div
+                    className="absolute top-0 left-0"
+                    style={{
+                        zIndex: 10,
+                        height: "100%",
+                        width: "46vw",
+                        background:
+                            "linear-gradient(90deg, rgba(var(--color-secondary-rgb),0.85), rgba(var(--color-secondary-rgb),0.45), transparent)",
+                    }}
+                />
+                <div className="absolute z-30 top-60 left-10">
+                    <motion.div
+                        variants={FadeVariant}
+                        initial="offscreen"
+                        animate="onscreen"
+                        className="splash-text !text-transparent bg-clip-text bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-accent)]"
+                    >
+                        Dive In.
+                    </motion.div>
+                </div>
 
-                        <Link
-                            href="/tool/upload"
-                            className="bg-white/10 backdrop-blur-md rounded-2xl p-8 md:p-12 border border-white/20 shadow-2xl"
-                        >
-                            <div className="mb-4 flex items-center gap-3">
-                                <div className="grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-white/10 text-lg">
-                                    ☁️
-                                </div>
-                                <h2 className="text-white text-lg font-semibold">
-                                    Upload Your Own!
-                                </h2>
-                            </div>
-
-                            <p className="mb-5 text-sm text-white/80">
-                                Upload and tag your own images to our growing database.
-                            </p>
-                        </Link>
-                    </div>
-                </section>
-            </div>
-
-            <div className="pointer-events-none absolute inset-0 bg-black/10" />
+                <div className="absolute z-30 left-180 top-24 grid grid-flow-col auto-cols-max gap-8">
+                    <ToolCard
+                        href={"/tool"}
+                        src="/tool-hero/generate.JPEG"
+                        label="Generate"
+                        popup="Generate realistic images with our tool!"
+                    />
+                    <ToolCard
+                        href={"/tool/upload"}
+                        src="/tool-hero/upload.JPEG"
+                        label="Upload"
+                        popup="Upload and tag your own images!"
+                    />
+                </div>
+            </section>
         </main>
     );
 }

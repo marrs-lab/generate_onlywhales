@@ -1,3 +1,4 @@
+import Footer from "@/components/organisms/PageSections/Footer";
 import type { Metadata } from "next";
 import { Fraunces, Inter } from "next/font/google";
 import localFont from "next/font/local";
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 className={`${fraunces.variable} ${aileron.variable} ${plusquam.variable} ${inter.variable} min-h-screen bg-slate-950`}
             >
                 {children}
+                <Footer />
             </body>
         </html>
     );
