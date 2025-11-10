@@ -106,3 +106,34 @@ def sample_generated_image():
         "generation_parameters": {},
         "created_at": datetime(2025, 1, 1, 0, 0, 0),
     }
+
+
+@pytest.fixture
+def sample_user():
+    """Sample user data for testing"""
+    return {
+        "id": UUID("d49e599f-9522-4283-bba4-54accd757264", version=4),
+        "anonymous_identifier": None,
+        "username": "testman",
+        "role": "authenticated",
+        "organization": None,
+        "bio": None,
+        "created_at": datetime(2025, 1, 1, 0, 0, 0),
+        "updated_at": datetime(2025, 1, 1, 0, 0, 0),
+        "last_login": None,
+    }
+
+
+@pytest.fixture
+def sample_prompt():
+    """Sample prompt data for testing"""
+    return {
+        "id": UUID("6b961515-972a-4729-b54d-619abfcc3c30", version=4),
+        "user_id": UUID("d49e599f-9522-4283-bba4-54accd757264", version=4),
+        "is_freeform": True,
+        "selected_tags": None,
+        "freeform_text": "humpback whale photo (Humpback Whale)",
+        "final_prompt": "humpback whale photo (Humpback Whale)",
+        "species_id": 1,
+        "created_at": datetime(2025, 1, 1, 0, 0, 0),
+    }
