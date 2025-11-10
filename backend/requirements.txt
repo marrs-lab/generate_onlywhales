@@ -13,6 +13,7 @@ huggingface_hub==1.0.1
 
 # db
 supabase==2.22.1
+supabase_auth==2.22.1
 boto3==1.40.64
 
 # format
