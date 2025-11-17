@@ -1,0 +1,23 @@
+from logging import getLogger
+from typing import Optional
+
+from app.db.supabase.sb_contact_messages_repo import SupabaseContactMessagesRepository
+from app.models.contact_message_model import ContactMessage, ContactMessageInsert
+
+logger = getLogger(__name__)
+
+
+class ContactService:
+    def __init__(self, repository: Optional[SupabaseContactMessagesRepository] = None):
+        self.repository = repository or SupabaseContactMessagesRepository()
+
+    async def submit_message(self, name: str, email: str, subject: str, message: str) -> ContactMessage:
+        payload = ContactMessageInsert(name=name, email=email, subject=subject, message=message)
+        stored = await self.repository.insert(payload)
+        if not stored:
+            raise RuntimeError("Unable to store contact message")
+        logger.info("Stored contact message from %s (%s)", name, email)
+        return stored
+
+
+contact_service = ContactService()
