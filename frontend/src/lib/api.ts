@@ -32,4 +32,30 @@ export const apiService = {
             throw error;
         }
     },
+
+    async login(credentials: {
+        email: string;
+        password: string;
+    }): Promise<{ access_token: string }> {
+        try {
+            const response = await fetch(`${API_BASE_URL}/v1/auth/login`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(credentials),
+            });
+
+            if (!response.ok) {
+                const errorData = await response.json();
+                throw new Error(errorData.detail || `HTTP error! status: ${response.status}`);
+            }
+
+            const data = await response.json();
+            return data;
+        } catch (error) {
+            console.error("Error during login:", error);
+            throw error;
+        }
+    },
 };

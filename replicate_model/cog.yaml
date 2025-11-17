@@ -1,0 +1,19 @@
+build:
+  gpu: true
+  cuda: "12.1"
+  python_version: "3.11"
+  python_packages:
+    - "numpy<2"
+    - torch==2.1.0
+    - torchvision==0.16.0
+    - diffusers==0.25.0
+    - transformers==4.36.0
+    - accelerate==0.25.0
+    - safetensors==0.4.1
+    - huggingface_hub==0.19.4
+    - Pillow==10.1.0
+  run:
+    - curl -o /usr/local/bin/pget -L "https://github.com/replicate/pget/releases/latest/download/pget_$(uname -s)_$(uname -m)" && chmod +x /usr/local/bin/pget
+
+predict: "predict.py:Predictor"
+image: "r8.im/aryamandalal/ecoloop-ai"
