@@ -9,7 +9,10 @@ pillow==11.1.0
 # models
 replicate==1.0.7
 fal_client==0.8.1
-huggingface_hub==1.0.1
+#huggingface_hub==1.0.1 | conflict with transformers
+numpy==2.3.5
+transformers==4.57.1
+torch==2.9.1
 
 # db
 supabase==2.22.1
