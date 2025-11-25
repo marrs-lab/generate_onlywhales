@@ -79,9 +79,14 @@ class TestClipService:
         """Test that an image passing the threshold returns correct score and status"""
         image_url = "https://example.com/whale.jpg"
 
+        mock_embedding = torch.randn(1, 512)
+        mock_embedding = mock_embedding / mock_embedding.norm(dim=-1, keepdim=True)
+
         with patch.object(
             clip_service, "_load_image_from_url"
         ) as mock_load, patch.object(
+            clip_service, "_compute_image_embedding", return_value=mock_embedding
+        ) as mock_embed, patch.object(
             clip_service, "_compute_similarity", return_value=0.75
         ):
 
@@ -93,15 +98,21 @@ class TestClipService:
             assert passes is True
             assert score >= clip_service.threshold
             mock_load.assert_called_once_with(image_url)
+            mock_embed.assert_called_once()
 
     @pytest.mark.asyncio
     async def test_evaluate_image_fails_threshold(self, clip_service):
         """Test that an image failing the threshold returns correct score and status"""
         image_url = "https://example.com/not-whale.jpg"
 
+        mock_embedding = torch.randn(1, 512)
+        mock_embedding = mock_embedding / mock_embedding.norm(dim=-1, keepdim=True)
+
         with patch.object(
             clip_service, "_load_image_from_url"
         ) as mock_load, patch.object(
+            clip_service, "_compute_image_embedding", return_value=mock_embedding
+        ) as mock_embed, patch.object(
             clip_service, "_compute_similarity", return_value=0.3
         ):
 
@@ -113,6 +124,7 @@ class TestClipService:
             assert passes is False
             assert score < clip_service.threshold
             mock_load.assert_called_once_with(image_url)
+            mock_embed.assert_called_once()
 
     @pytest.mark.asyncio
     async def test_evaluate_and_update_image_success(

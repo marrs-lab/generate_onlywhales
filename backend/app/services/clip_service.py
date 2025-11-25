@@ -32,7 +32,7 @@ class ClipService:
         clip_model_name: str = "openai/clip-vit-base-patch32"
         clip_threshold: float = 0.5
         clip_centroid_path: str = "whale_species_centroid.pt"
-        clip_device: str = "mps"  # mps, cuda, or cpu
+        clip_device: str = "cpu"  # mps, cuda, or cpu
 
         self.images_repository = images_repository or ImagesRepository()
         self.threshold = clip_threshold
