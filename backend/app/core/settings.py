@@ -53,6 +53,11 @@ class Settings(BaseSettings):
     # ML Model Hosting settings
     hf_token: Optional[str] = None  # HuggingFace API token
 
+    # security
+    auth_secret_key: str
+    auth_algorithm: str = "HS256"
+    access_token_expire_minutes: int = 60 * 24  # 1 day
+
 
 # Create a global settings instance
 settings = Settings()  # type: ignore
