@@ -6,6 +6,9 @@ requests==2.32.3
 python-dotenv==1.1.0
 pillow==11.1.0
 
+#sec
+python-jose==3.5.0
+
 # models
 replicate==1.0.7
 fal_client==0.8.1
