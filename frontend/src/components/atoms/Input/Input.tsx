@@ -13,15 +13,11 @@ export const Input: React.FC<InputProps> = ({
         "px-3 py-2 rounded focus:outline-none transition-colors w-full resize-none border";
 
     const variantClass = {
-        [InputVariant.PROMPT]: "bg-color-ocean-900 text-white border-color-ocean-600",
-        [InputVariant.SIMPLE]: "bg-color-ocean-900 text-white border-color-ocean-600",
-        [InputVariant.CONTACT]: "bg-color-ocean-900 text-white border-color-ocean-600",
-        [InputVariant.ESSAY]: "bg-color-ocean-900 text-white border-color-ocean-600",
+        [InputVariant.PROMPT]: "bg-ocean-900 text-white border-ocean-600",
+        [InputVariant.SIMPLE]: "bg-ocean-900 text-white border-ocean-600",
+        [InputVariant.CONTACT]: "bg-ocean-900 text-white border-ocean-600",
+        [InputVariant.ESSAY]: "bg-ocean-900 text-white border-ocean-600",
     }[variant];
-
-    console.log("Current variant:", variant);
-    console.log("Variant class:", variantClass);
-    console.log("Available keys:", Object.keys(InputVariant));
 
     const errorClasses = error ? "border-red-500 focus:ring-red-500 focus:border-red-500" : "";
 

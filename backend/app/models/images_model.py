@@ -1,6 +1,7 @@
 from __future__ import annotations
 from decimal import Decimal
-from pydantic import Field, UUID4
+from pydantic import Field
+from uuid import UUID
 from typing import TYPE_CHECKING
 import datetime
 
@@ -22,11 +23,11 @@ if TYPE_CHECKING:
 class ImagesBaseSchema(CustomModel):
 
     # pk
-    id: UUID4
+    id: UUID
 
     # Columns
     approved_at: datetime.datetime | None = Field(default=None)
-    approved_by: UUID4 | None = Field(default=None)
+    approved_by: UUID | None = Field(default=None)
     approved_for_training: bool | None = Field(default=None)
     average_human_rating: Decimal | None = Field(default=None)
     clip_model_version: str | None = Field(default=None)
@@ -44,7 +45,7 @@ class ImagesBaseSchema(CustomModel):
     status: PublicImageStatusEnum
     total_ratings: int | None = Field(default=None)
     updated_at: datetime.datetime
-    user_id: UUID4
+    user_id: UUID
     width: int | None = Field(default=None)
 
 
@@ -68,7 +69,7 @@ class Images(ImagesBaseSchema):
 class ImagesInsert(CustomModelInsert):
 
     # pk
-    id: UUID4 | None = Field(default=None)
+    id: UUID | None = Field(default=None)
 
     # Field properties:
     # approved_at: nullable
@@ -93,11 +94,11 @@ class ImagesInsert(CustomModelInsert):
     # Required fields
     file_path: str
     image_type: str
-    user_id: UUID4
+    user_id: UUID
 
     # Optional fields
     approved_at: datetime.datetime | None = Field(default=None)
-    approved_by: UUID4 | None = Field(default=None)
+    approved_by: UUID | None = Field(default=None)
     approved_for_training: bool | None = Field(default=None)
     average_human_rating: Decimal | None = Field(default=None)
     clip_model_version: str | None = Field(default=None)
@@ -119,7 +120,7 @@ class ImagesInsert(CustomModelInsert):
 class ImagesUpdate(CustomModelUpdate):
 
     # pk
-    id: UUID4 | None = Field(default=None)
+    id: UUID | None = Field(default=None)
 
     # Field properties:
     # approved_at: nullable
@@ -143,7 +144,7 @@ class ImagesUpdate(CustomModelUpdate):
 
     # Optional fields
     approved_at: datetime.datetime | None = Field(default=None)
-    approved_by: UUID4 | None = Field(default=None)
+    approved_by: UUID | None = Field(default=None)
     approved_for_training: bool | None = Field(default=None)
     average_human_rating: Decimal | None = Field(default=None)
     clip_model_version: str | None = Field(default=None)
@@ -161,5 +162,5 @@ class ImagesUpdate(CustomModelUpdate):
     status: PublicImageStatusEnum | None = Field(default=None)
     total_ratings: int | None = Field(default=None)
     updated_at: datetime.datetime | None = Field(default=None)
-    user_id: UUID4 | None = Field(default=None)
+    user_id: UUID | None = Field(default=None)
     width: int | None = Field(default=None)

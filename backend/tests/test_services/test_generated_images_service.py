@@ -83,8 +83,17 @@ class TestGeneratedImagesService:
         species_name = "Humpback Whale"
         public_url = "https://example.com/generated.jpg"
 
-        # Mock model generation
-        mock_host_model.generate_image = AsyncMock(return_value=sample_pil_image)
+        # Mock model generation - returns tuple of (image, generation_params)
+        generation_params = {
+            "model": "test-model",
+            "guidance_scale": 7.5,
+            "num_inference_steps": 50,
+            "seed": 12345,
+            "prompt": prompt_text,
+        }
+        mock_host_model.generate_image = AsyncMock(
+            return_value=(sample_pil_image, generation_params)
+        )
 
         # Mock storage upload
         mock_storage.upload_generated_image = AsyncMock(return_value=public_url)

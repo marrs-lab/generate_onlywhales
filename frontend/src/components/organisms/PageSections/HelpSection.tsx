@@ -9,36 +9,34 @@ import { motion, type Variants } from "framer-motion";
 import Image from "next/image";
 
 type Step = { id: number; image: string; title: string; accent: string };
-type Whales = { count: number; seed: number };
 
 const STEPS: Step[] = [
     {
         id: 0,
-        image: "/hero/hero1.jpg",
+        image: "/hero/hero1.JPG",
         title: "Step One",
         accent: "Pick any of the wonderful whale species available in our tool.",
     },
     {
         id: 1,
-        image: "/hero/hero1.jpg",
+        image: "/hero/hero2.JPG",
         title: "Step Two",
         accent: "Describe the scene using species-preset tags. We'll take care of the rest.",
     },
     {
         id: 2,
-        image: "/hero/hero1.jpg",
+        image: "/hero/hero3.JPG",
         title: "Step Three",
         accent: "Generate, keep what you love, and refine as much as you'd like.",
     },
     {
         id: 3,
-        image: "/hero/hero1.jpg",
+        image: "/hero/hero4.JPG",
         title: "Step Four",
         accent: "Share, export, save, copy. Hopefully, those images will help track a few whales!",
     },
 ];
 
-const WHALES = ["humpback", "blue", "orca", "beluga", "gray", "sperm"];
 
 const BounceFadeVariant: Variants = {
     offscreen: {
@@ -80,19 +78,6 @@ const FadeVariant: Variants = {
 };
 
 //TODO Random whale icons for the help page background!
-/*function GenerateWhales(count: number, seed: number) {
-    const random = mulberry32(seed); } 
-    
-function WhaleArt({count= 50, seed= 1105}: Whales) { } */
-
-function mulberry32(rng: number) {
-    return function () {
-        let t = (rng += 0x6d2b79f5);
-        t = Math.imul(t ^ (t >>> 15), t | 1);
-        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
-}
 
 function SideSide({ x, i }: { x: Step; i: number }) {
     const counter = i % 2 === 0;

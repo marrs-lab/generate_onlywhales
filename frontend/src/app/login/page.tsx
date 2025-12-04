@@ -1,10 +1,10 @@
 "use client";
 
+import { FormEvent, useState, Suspense } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { NavLinkBar } from "@/components/organisms/NavLinkBar";
 import { apiService } from "@/lib/api";
 import { clearAuthToken, setAuthToken } from "@/lib/auth";
-import { useRouter, useSearchParams } from "next/navigation";
-import { FormEvent, Suspense, useState } from "react";
 
 function LoginForm() {
     const [email, setEmail] = useState("demo@ecoloop.ai");

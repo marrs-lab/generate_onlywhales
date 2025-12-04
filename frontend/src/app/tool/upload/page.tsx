@@ -1,29 +1,36 @@
+"use client";
+
 import { UploadForm } from "@/components/molecules/UploadForm";
 import { NavLinkBar } from "@/components/organisms/NavLinkBar";
+import { ProtectedRoute } from "@/components/ProtectedRoute";
 
 export default function UploadTool() {
     return (
-        <main
-            className="relative min-h-screen w-full bg-gradient-to-br
-            from-[var(--ocean-start)]
-            via-[var(--color-primary)]
-            to-[var(--ocean-end)]
-            text-[rgba(var(--color-secondary-rgb))]"
-        >
-            <NavLinkBar />
-            <div className="mt-10 grid bg-white/10 backdrop-blur-md rounded-2xl p-8 md:p-12 border border-white/20 shadow-2xl place-items-center">
-                <section className="w-full max-w-3xl rounded-2xl border border-white/15 bg-white/10 p-8 shadow-2xl backdrop-blur-md">
-                    <h1 className="splash-text text-center"> Upload </h1>
-                    <p className="accent-text mx-auto h-auto w-full text-center">
-                        {" "}
-                        WIP: Stay Tuned!{" "}
-                    </p>
-                    <div className="mt-8 rounded-xl border border-white/10 bg-white/5 p-12 text-white">
-                        <UploadForm className="max-w-2xl mx-auto" />
-                    </div>
-                </section>
-            </div>
-            <div className="pointer-events-none absolute inset-0 bg-black/10" />
-        </main>
+        <ProtectedRoute>
+            <main
+                className="relative min-h-screen bg-cover bg-no-repeat text-white"
+                style={{
+                    backgroundImage:
+                    "linear-gradient(180deg, rgba(0, 46, 83, 0.92) 0%, rgba(0, 30, 56, 0.95) 100%), url('/hero/hero1.JPG')",
+                }}
+            >
+                <div className="absolute inset-0 bg-slate-900/35" />
+                <NavLinkBar />
+
+                <div className="relative z-10 mx-auto mt-24 max-w-4xl rounded-3xl border border-white/20 bg-white/10 p-8 shadow-2xl backdrop-blur-xl">
+                    <section className="space-y-6 text-center">
+                        <h1 className="splash-text text-4xl">Upload</h1>
+                        <p className="accent-text mx-auto max-w-2xl text-base text-white/80">
+                        Share vetted captures to improve model diversity. We support metadata, consent tags,
+                        and automated quality checks to keep the training set trustworthy.
+                        </p>
+                        <div className="mt-10 rounded-2xl border border-white/15 bg-white/5 p-6 text-left text-white">
+                            <UploadForm className="mx-auto" />
+                        </div>
+                    </section>
+                </div>
+                <div className="pointer-events-none absolute inset-0 bg-black/10" />
+            </main>
+        </ProtectedRoute>
     );
 }

@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import type { Species } from "../data/species";
-import { apiService, ImageForDisplayResponse } from "../lib/api";
+import type { Species } from "@/data/species";
+import { apiService, ImageForDisplayResponse } from "@/lib/api";
 
 type SpeciesDetailProps = {
     species: Species;
@@ -16,28 +16,36 @@ export default function SpeciesDetail({ species, onBack }: SpeciesDetailProps) {
     const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
+        let isMounted = true;
         const fetchImages = async () => {
             setLoading(true);
             setError(null);
 
             try {
                 const response = await apiService.getImagesBySpecies(species.common);
-                if (!response.images || response.total === 0) {
-                    setImages([]);
-                    return;
+                if (!isMounted) return;
+                setImages(response.images ?? []);
+                if ((response.images ?? []).length === 0) {
+                    setError("No approved images yet for this species.");
                 }
-                setImages(response.images);
             } catch (err) {
                 console.error("Error fetching images:", err);
-                setError(`Failed to load images for ${species.common}`);
-                setImages([]);
+                if (isMounted) {
+                    setError(`Failed to load images for ${species.common}`);
+                    setImages([]);
+                }
             } finally {
-                setLoading(false);
+                if (isMounted) {
+                    setLoading(false);
+                }
             }
         };
 
         fetchImages();
-    }, []); // Empty dependency array to run only once on mount
+        return () => {
+            isMounted = false;
+        };
+    }, [species.common]);
 
     return (
         <div className="space-y-4">
@@ -70,6 +78,9 @@ export default function SpeciesDetail({ species, onBack }: SpeciesDetailProps) {
                     </span>
                 ))}
             </div>
+
+            {loading && <p className="text-sm text-white/70">Loading curated imagery…</p>}
+            {error && !loading && <p className="text-sm text-red-200">{error}</p>}
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {images.map((image, index) => (

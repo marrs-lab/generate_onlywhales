@@ -72,3 +72,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 **/next-env.d.ts
+
+**/.git.bak/
+.DS_Store
+notes.txt
+GitLab_EcoLoopAI/app_whales/backend/.env
+GitLab_EcoLoopAI/app_whales/frontend/.env.local
+.claude/
+!backend/requirements-deploy.txt
+

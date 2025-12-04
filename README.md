@@ -1,30 +1,101 @@
-# Ecoloop AI - Whale Image generation and Database
+# Ecoloop AI - Whale Image Generation and Database
 
-We provide a user friendly interface to generate new whale iages with fine tuned Lora models. We grow a scientific database of real and generated images of various whale species that can be used for image detection and further fine tuning models.
+We provide a user-friendly interface to generate new whale images with fine-tuned models. We grow a scientific database of real and generated images of various whale species that can be used for image detection and further fine-tuning models.
 
 ## Versions
 
-v0.3 - **Prototype_Complete**
+v0.4 - **Replicate Integration Complete**
+
+-   ✅ Replicate API integration for image generation
+-   ✅ Configurable model provider (Replicate or HuggingFace)
+-   ✅ Enhanced error handling and logging
+-   ✅ Environment configuration templates
+-   ✅ Improved code structure and validation
+
+v0.3 - **Prototype Complete**
 
 -   Completed first version of database
--   repository layer design pattern
--   pydantic models for database
--   service layer fro fetching and uploading data
--   api for communication with frontend
--   frontend redesign
+-   Repository layer design pattern
+-   Pydantic models for database
+-   Service layer for fetching and uploading data
+-   API for communication with frontend
+-   Frontend redesign
 
 ## Tech Stack
 
-## Development
+### AI Model Providers
 
-Create env.docker files for frontend and backend first
+-   **Replicate** (default) - Primary image generation service
+-   **HuggingFace** (optional) - Alternative provider with fine-tuned whale LoRA
 
+## Quick Start
+
+### Prerequisites
+
+-   Node.js 18+
+-   Python 3.8+
+-   Docker & Docker Compose (for containerized deployment)
+-   Supabase CLI ([Installation Guide](https://supabase.com/docs/guides/local-development))
+-   **Replicate API Token** ([Get it here](https://replicate.com/account/api-tokens))
+
+### Local Development Setup
+
+1. **Clone and navigate to the project:**
+```bash
+cd GitLab_EcoLoopAI/app_whales
+```
+
+2. **Set up environment files:**
+```bash
+# Backend
+cp backend/.env.example backend/.env
+# Edit backend/.env and add your API tokens
+
+# Frontend
+cp frontend/.env.example frontend/.env
+# Edit frontend/.env if needed (defaults to localhost:8000)
+```
+
+3. **Start Supabase (required for database):**
 ```bash
 cd backend
 supabase start
+# Save the API URL and keys shown in the output
 cd ..
+```
+
+4. **Install dependencies and run:**
+
+**Option A: Local Development (Recommended for development)**
+```bash
+# Backend
+cd backend
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+pip install -r requirements.txt
+python -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+
+# Frontend (in a new terminal)
+cd frontend
+npm install
+npm run dev
+```
+
+**Option B: Docker Compose**
+```bash
+# Create Docker env files first
+cp backend/.env.docker.example backend/.env.docker
+cp frontend/.env.docker.example frontend/.env.docker
+# Edit the .env.docker files with your configuration
+
+# Start all services
 docker-compose up --build
 ```
+
+5. **Access the application:**
+-   Frontend: [http://localhost:3000](http://localhost:3000)
+-   Backend API: [http://localhost:8000](http://localhost:8000)
+-   API Docs: [http://localhost:8000/docs](http://localhost:8000/docs)
 
 ### Frontend
 
@@ -81,34 +152,79 @@ sh initial_setup.sh
 
 API available at [http://0.0.0.0:8000](http://0.0.0.0:8000)
 
-### Environment Setup
+## Configuration
 
-Download the supabase CLI [Tutorial](https://supabase.com/docs/guides/local-development?queryGroups=package-manager&package-manager=brew#quickstart)
+### Required Environment Variables
 
-Create `.env` files in both frontend and backend with:
+#### Backend Configuration
 
-**Backend `.env`:**
+The backend requires several environment variables. Use `.env.example` as a template:
 
+```bash
+cp backend/.env.example backend/.env
 ```
-# Supabase Configuration
+
+**Key Configuration Options:**
+
+1. **Model Provider Selection:**
+```bash
+MODEL_PROVIDER=replicate  # or "huggingface"
+```
+
+2. **Replicate Configuration (default):**
+```bash
+REPLICATE_API_TOKEN=r8_xxxxxxxxxxxxx  # Get from https://replicate.com/account/api-tokens
+```
+
+3. **HuggingFace Configuration (optional):**
+```bash
+HF_TOKEN=hf_xxxxxxxxxxxxx  # Get from https://huggingface.co/settings/tokens
+```
+
+4. **Supabase (from `supabase start` output):**
+```bash
 SUPABASE_URL=http://127.0.0.1:54321
-SUPABASE_ANON_KEY=your_anon_key
-SUPABASE_SERVICE_ROLE_KEY=your_service_role_key
+SUPABASE_ANON_KEY=eyJ...  # Copy from supabase start output
+SUPABASE_SERVICE_ROLE_KEY=eyJ...  # Copy from supabase start output
+```
 
-# Database Configuration
+5. **Database:**
+```bash
 DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:54322/postgres
+```
 
-# S3 Storage Configuration (for file uploads)
-S3_ACCESS_KEY=your_s3_access
-S3_SECRET_KEY=your_s3_secret
+6. **S3 Storage (for Supabase storage):**
+```bash
+S3_ACCESS_KEY=your_key_from_supabase
+S3_SECRET_KEY=your_secret_from_supabase
 S3_REGION=local
 S3_ENDPOINT=http://127.0.0.1:54321/storage/v1/s3
-
-# App Configuration
-PROJECT_NAME=ecoLoop
-DEBUG=True
-ENVIRONMENT=development
 ```
+
+#### Frontend Configuration
+
+The frontend only needs the API URL:
+
+```bash
+NEXT_PUBLIC_API_URL=http://localhost:8000/api
+```
+
+### Getting Your API Tokens
+
+1. **Replicate API Token (Required for image generation):**
+   - Sign up at [https://replicate.com](https://replicate.com)
+   - Go to [Account Settings > API Tokens](https://replicate.com/account/api-tokens)
+   - Create a new token and copy it to `REPLICATE_API_TOKEN` in your `.env`
+
+2. **Supabase Credentials (Required for database):**
+   - Run `supabase start` in the backend directory
+   - Copy the `API URL`, `anon key`, and `service_role key` from the output
+   - Paste them into your `.env` file
+
+3. **HuggingFace Token (Optional, only if using HuggingFace provider):**
+   - Sign up at [https://huggingface.co](https://huggingface.co)
+   - Go to [Settings > Access Tokens](https://huggingface.co/settings/tokens)
+   - Create a token and copy it to `HF_TOKEN`
 
 ## Project Structure
 
