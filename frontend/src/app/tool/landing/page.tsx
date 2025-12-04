@@ -12,11 +12,12 @@ const FadeVariant: Variants = {
 type ToolCardProps = {
     href: string;
     src: string;
-    label: "Generate" | "Upload";
+    label: "Generate" | "Upload" | "Rate";
     popup: string;
+    className?: string;
 };
 
-function ToolCard({ href, src, label, popup }: ToolCardProps) {
+function ToolCard({ href, src, label, popup, className = "" }: ToolCardProps) {
     return (
         <Link href={href} className="group block">
             <motion.div
@@ -24,7 +25,7 @@ function ToolCard({ href, src, label, popup }: ToolCardProps) {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, ease: "easeOut" }}
                 whileHover={{ scale: 1.01, y: -2, transition: { duration: 0.2 } }}
-                className="relative overflow-hidden rounded-3xl min-h-[80dvh] w-[46vw] max-w-[370px]"
+                className={`relative overflow-hidden rounded-3xl shadow-xl h-full ${className}`}
             >
                 <img src={src} alt="" className="absolute inset-0 h-full w-full object-cover" />
                 <div className="absolute inset-0 group-hover:bg-black/40" />
@@ -54,7 +55,10 @@ export default function ToolLanding() {
                 <div
                     className="absolute inset-0 z-0"
                     aria-hidden="true"
-                    style={{ backgroundImage: "url(/hero/hero3.jpg)", backgroundSize: "cover" }}
+                    style={{
+                        backgroundImage: "url(/hero/hero3.jpg)",
+                        backgroundSize: "cover",
+                    }}
                 />
 
                 <video
@@ -79,6 +83,7 @@ export default function ToolLanding() {
                             "linear-gradient(90deg, rgba(var(--color-secondary-rgb),0.85), rgba(var(--color-secondary-rgb),0.45), transparent)",
                     }}
                 />
+
                 <div className="absolute z-30 top-60 left-10">
                     <motion.div
                         variants={FadeVariant}
@@ -90,19 +95,32 @@ export default function ToolLanding() {
                     </motion.div>
                 </div>
 
-                <div className="absolute z-30 left-180 top-24 grid grid-flow-col auto-cols-max gap-8">
+                <div className="absolute z-30 right-16 top-20 grid w-[120vw] max-w-4xl grid-cols-1 gap-8">
                     <ToolCard
-                        href={"/tool"}
+                        href="/tool"
                         src="/tool-hero/generate.JPEG"
                         label="Generate"
                         popup="Generate realistic images with our tool!"
+                        className="min-h-[18rem] md:min-h-[22rem] w-full"
                     />
-                    <ToolCard
-                        href={"/tool/upload"}
-                        src="/tool-hero/upload.JPEG"
-                        label="Upload"
-                        popup="Upload and tag your own images!"
-                    />
+
+                    <div className="grid grid-cols-2 gap-8">
+                        <ToolCard
+                            href="/tool/upload"
+                            src="/tool-hero/upload.JPEG"
+                            label="Upload"
+                            popup="Upload and tag your own images!"
+                            className="min-h-[12rem] md:min-h-[14rem] w-full"
+                        />
+
+                        <ToolCard
+                            href="/tool/rating"
+                            src="/tool-hero/rate.JPEG"
+                            label="Rate"
+                            popup="Help us evaluate generated images and improve the model!"
+                            className="min-h-[12rem] md:min-h-[14rem] w-full"
+                        />
+                    </div>
                 </div>
             </section>
         </main>

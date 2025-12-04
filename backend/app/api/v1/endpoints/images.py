@@ -1,11 +1,12 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from app.api.dependencies import get_images_service, get_current_user_id
 from typing import List
-from pydantic import UUID4
+from pydantic import UUID4, ValidationError
 from logging import getLogger
 
 from app.services.images_service import ImagesService
 from app.services.generated_images_service import generated_images_service
+from app.services.host_model_service import ModelInferenceError
 from app.api.v1.schemas.images_schemas import (
     ImageForDisplayResponse,
     ImagesListForModelOverviewResponse,
@@ -23,26 +24,45 @@ async def get_images_by_species(
     amount: int = 4,
     images_service: ImagesService = Depends(get_images_service),
 ):
-    try:
+    """
+    Get approved images for a specific whale species.
 
+    Args:
+        species_name: Common name of the whale species (e.g., "Humpback Whale")
+        amount: Maximum number of images to return (default: 4)
+
+    Returns:
+        List of approved images with metadata
+
+    Raises:
+        404: If species not found or no images available
+        422: If validation fails
+        500: If server error occurs
+    """
+    try:
         images_model = await images_service.get_images_for_species_name(
             species_name, amount
         )
-        images: List[ImageForDisplayResponse] = []
+    except Exception as e:
+        logger.error(f"Error fetching images for species '{species_name}': {e}")
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Species '{species_name}' not found or no images available",
+        )
+
+    images: List[ImageForDisplayResponse] = []
+    if images_model:
         for img in images_model:
             images.append(
                 ImageForDisplayResponse(
                     id=img.id,
                     url=img.file_path,
-                    description=None,  # maybe handling to create desc?
+                    description=None,  # TODO: Add image descriptions
                     created_at=img.created_at,
                 )
             )
-        return ImagesListForModelOverviewResponse(images=images, total=len(images))
-    except Exception as e:
-        raise HTTPException(
-            status_code=404, detail=f"No images found for species: {species_name}"
-        )
+
+    return ImagesListForModelOverviewResponse(images=images, total=len(images))
 
 
 @router.post("/generate", response_model=GenerateImageResponse)
@@ -63,6 +83,7 @@ async def generate_image(
             species_name=request.species_name,
             selected_tags=request.selected_tags,
             is_freeform=request.is_freeform,
+            lora_model_id=request.lora_model_id,
         )
 
         if not result:
@@ -84,6 +105,8 @@ async def generate_image(
             message="Image generated successfully",
         )
 
+    except ModelInferenceError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=str(exc)) from exc
     except HTTPException:
         raise
     except Exception as e:

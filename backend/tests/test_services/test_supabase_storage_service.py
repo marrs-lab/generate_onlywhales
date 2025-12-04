@@ -25,6 +25,8 @@ class TestSupabaseStorageService:
         mock_client, _ = mock_supabase_client
         service = SupabaseStorageService()
         service.client = mock_client
+        # Skip bucket verification in tests
+        service._bucket_verified = True
         return service
 
     def test_get_file_path(self, storage_service):

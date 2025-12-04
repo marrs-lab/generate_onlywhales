@@ -45,11 +45,11 @@ class TestImagesAPI:
     @pytest.mark.asyncio
     async def test_get_images_by_species_not_found(self, client):
         """Test GET /api/v1/images/species with non-existent species"""
-        # Arrange
-        with patch("app.api.v1.endpoints.images.get_images_service") as mock_service:
-            mock_svc = AsyncMock()
-            mock_svc.get_images_for_species_name.side_effect = Exception("Not found")
-            mock_service.return_value = mock_svc
+        # Arrange - patch the method directly on the class (like success test)
+        with patch(
+            "app.services.images_service.ImagesService.get_images_for_species_name"
+        ) as mock_method:
+            mock_method.side_effect = Exception("Species not found")
 
             # Act
             response = client.get(

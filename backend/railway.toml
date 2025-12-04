@@ -1,6 +1,8 @@
 [build]
 builder = "nixpacks"
-buildCommand = "pip install -r requirements.txt"
+buildCommand = "pip install -r requirements-deploy.txt"
+#builder = "dockerfile"
+#dockerfilePath = "Dockerfile-deploy"
 
 [deploy]
 startCommand = "sh -c 'uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}'"

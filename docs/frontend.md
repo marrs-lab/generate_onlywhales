@@ -144,7 +144,7 @@ npm run start
 ### Environment Variables
 
 ```env
-NEXT_PUBLIC_API_URL=http://localhost:8000
+NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1
 HUGGING_FACE_TOKEN=your_token_here
 ```
 

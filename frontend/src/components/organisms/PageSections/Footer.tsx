@@ -70,9 +70,9 @@ export default function Footer() {
                         />
                     </div>
                     <div className="mt-6 space-y-2 text-sm text-white/70 md:text-right">
-                        <p>Copyright © {2025} Add Later w/ Client Permission/Advising</p>
+                        <p>Copyright © {new Date().getFullYear()} Duke MaRRS Lab</p>
                         <p>Built with love in Durham, NC</p>
-                        <p>All rights reserved w/ Client Permission/Advising</p>
+                        <p>All rights reserved</p>
                     </div>
                 </div>
             </div>

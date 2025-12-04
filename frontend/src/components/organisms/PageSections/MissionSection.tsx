@@ -3,6 +3,7 @@
 
 "use client";
 
+import Image from "next/image";
 import { motion, type Variants } from "framer-motion";
 import { useEffect, useState } from "react";
 
@@ -38,8 +39,6 @@ export default function MissionSection() {
         return () => clearInterval(t);
     }, []);
 
-    const s = IMAGES[slide];
-
     return (
         <main
             id="mission-main"
@@ -65,12 +64,15 @@ export default function MissionSection() {
                         aria-atomic="true"
                     >
                         {IMAGES.map((x, i) => (
-                            <img
+                            <Image
                                 key={x.id}
                                 src={x.id}
+                                width={1920}
+                                height={1080}
                                 alt={x.accent || "Background image"}
                                 aria-hidden={i !== slide}
                                 className={`slider ${i === slide ? "current-active" : ""}`}
+                                priority={i === slide}
                             />
                         ))}
                     </div>
@@ -105,7 +107,7 @@ export default function MissionSection() {
                             >
                                 <h2
                                     id="mission-description"
-                                    className="w-full max-w-screen-lg mx-auto accent-text !text-white] px-8 pt-50 md:px-16"
+                                    className="w-full max-w-screen-lg mx-auto accent-text !text-white px-8 pt-50 md:px-16"
                                 >
                                     The Marine Robotics and Remote Sensing Laboratory (MaRRS) of the
                                     Duke Marine Lab works as a center to promote interdisciplinary
@@ -123,7 +125,7 @@ export default function MissionSection() {
                             >
                                 <h2
                                     id="mission-description2"
-                                    className="w-full max-w-screen-lg mx-auto accent-text !text-white]"
+                                    className="w-full max-w-screen-lg mx-auto accent-text !text-white"
                                 >
                                     With ecoLoop, we aim to provide extremely detailed, lifelike,
                                     and context-aware and posable photos of whales and other marine

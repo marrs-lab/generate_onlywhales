@@ -28,6 +28,7 @@ class GeneratedImagesBaseSchema(CustomModel):
     inference_steps: int | None = Field(default=None)
     prompt_id: UUID4
     seed: int | None = Field(default=None)
+    lora_model_id: UUID4 | None = Field(default=None)
 
 
 class GeneratedImages(GeneratedImagesBaseSchema):
@@ -71,6 +72,7 @@ class GeneratedImagesInsert(CustomModelInsert):
     guidance_scale: Decimal | None = Field(default=None)
     inference_steps: int | None = Field(default=None)
     seed: int | None = Field(default=None)
+    lora_model_id: UUID4 | None = Field(default=None)
 
 
 class GeneratedImagesUpdate(CustomModelUpdate):
@@ -100,3 +102,4 @@ class GeneratedImagesUpdate(CustomModelUpdate):
     inference_steps: int | None = Field(default=None)
     prompt_id: UUID4 | None = Field(default=None)
     seed: int | None = Field(default=None)
+    lora_model_id: UUID4 | None = Field(default=None)

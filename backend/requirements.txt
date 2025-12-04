@@ -5,27 +5,32 @@ pydantic-settings==2.11.0
 requests==2.32.3
 python-dotenv==1.1.0
 pillow==11.1.0
-
-#sec
-python-jose==3.5.0
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+email-validator==2.2.0
+python-multipart==0.0.12
 
 # models
 replicate==1.0.7
 fal_client==0.8.1
-#huggingface_hub==1.0.1 | conflict with transformers
+# huggingface_hub - let transformers manage this dependency
 numpy==2.3.5
 transformers==4.57.1
 torch==2.9.1
 
 # db
-supabase==2.22.1
-supabase_auth==2.22.1
+supabase==2.24.0
+supabase-auth==2.24.0
+supabase-functions==2.24.0
+storage3==2.24.0
+postgrest==2.24.0
+realtime==2.24.0
 boto3==1.40.64
+psycopg[binary]==3.2.3
 
 # format
 black==24.10.0
 pylint==3.3.5
-
 # testing
 pytest==8.4.2
 pytest-asyncio==1.2.0
