@@ -1,153 +1,46 @@
-# Frontend Documentation
+# Frontend Technical Design
 
 ## Overview
 
-The frontend is a Next.js application that provides an interactive interface for whale species generation and rating. Built with TypeScript and Tailwind CSS, it offers a responsive and intuitive user experience.
+The frontend is built with **Next.js (App Router)** and **TypeScript**. It prioritizes component reusability and type safety to ensure a consistent user experience.
 
-## Tech Stack
+## Design Decisions & Justifications
 
--   **Next.js 15.5.4** - React framework with App Router
--   **TypeScript 5** - Type-safe development
--   **React 19.1.0** - Latest React features and concurrent rendering
--   **Tailwind CSS 4** - Utility-first CSS framework
--   **Prettier 3.6.2** - Code formatting
--   **ESLint 9** - Code linting
+### Atomic Design
+
+**Decision**: Components are organized into Atoms, Molecules, and Organisms.
+**Justification**:
+
+* **Atoms** (Buttons, Inputs): Ensure visual consistency across the entire app. Changing a button style here updates it everywhere.
+* **Molecules** (Search Bars, Cards): manageable chunks of UI logic.
+* **Organisms** (NavBars, Grids): Complex sections that form pages.
+This structure prevents code duplication and makes it clear where a developer should look to modify a specific part of the UI.
+
+### Server-Side Rendering (SSR)
+
+**Decision**: Using Next.js App Router.
+**Justification**: We need the initial page loads to be fast and SEO-friendly (especially for the public gallery). SSR allows us to pre-render the whale images on the server before sending HTML to the client, improving perceived performance.
+
+### Tailwind CSS
+
+**Decision**: Utility-first CSS class system.
+**Justification**: Removes the need for separate `.css` files and "naming fatigue" (figuring out class names like `.sidebar-wrapper-inner`). This speeds up development and ensures the final CSS bundle is small (unused utility classes are purged).
 
 ## Architecture
 
-### App Router Structure
+### App Router (`src/app/`)
 
-Using Next.js App Router for improved performance and developer experience:
+We use the next.js app router
 
-```
-src/app/
-├── page.tsx           # Home/landing page
-├── layout.tsx         # Root layout
-├── globals.css        # Global styles
-├── about/
-│   └── page.tsx       # About page
-├── contact/
-│   └── page.tsx       # Contact page
-├── tool/
-    └── page.tsx       # Main species identification tool
-```
+* `page.tsx`: The UI for that route.
+* `layout.tsx`: Shared UI (navbars, footers) for that route and its children.
 
-### Atomic Design System
+### State Management
 
-Components are organized following Atomic Design principles:
+**Decision**: Primary state is URL-based (search params) or Server State (React Query / Server Components).
+**Justification**: We avoid complex global state stores (like Redux) because the app primarily displays server data. Keeping state in the URL (e.g., `?species=orca`) makes the app shareable and bookmarkable.
 
-```
-src/components/
-├── atoms/                    # Smallest building blocks
-│   ├── Input/               # Form inputs
-│   ├── LinkButton/          # Navigation buttons
-│   └── SimpleButton/        # Action buttons
-│
-├── molecules/               # Simple component combinations
-│   ├── ContactForm/         # Contact form
-│   ├── MenuButton/          # Navigation menu
-│   ├── Stars.tsx           # Star rating component
-│   └── TagChip.tsx         # Species tag chips
-│
-├── organisms/               # Complex components
-    └── NavLinkBar/         # Main navigation
-```
+## Key Component Locations
 
-## Development Setup
-
-### Prerequisites
-
--   Node.js 18+
--   npm, yarn, pnpm, or bun
-
-### Installation
-
-```bash
-cd frontend
-npm install
-```
-
-### Development Server
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Visit [http://localhost:3000](http://localhost:3000)
-
-## Scripts
-
-```json
-{
-    "dev": "next dev --turbopack",
-    "build": "next build --turbopack",
-    "start": "next start",
-    "format": "prettier --write .",
-    "lint": "npx eslint .",
-    "lint:fix": "npx eslint . --fix"
-}
-```
-
-## Configuration
-
-### TypeScript Configuration
-
--   Strict mode enabled
--   Path aliases configured (`@/` for `src/`)
--   Next.js optimizations
-
-### Tailwind CSS Setup
-
-```javascript
-module.exports = {
-    content: [
-        "./src/pages/**/*.{js,ts,jsx,tsx}",
-        "./src/components/**/*.{js,ts,jsx,tsx}",
-        "./src/app/**/*.{js,ts,jsx,tsx}",
-    ],
-    theme: {
-        extend: {
-            // Custom design tokens
-        },
-    },
-    plugins: [],
-};
-```
-
-### Next.js Features
-
--   **App Router** for improved performance
--   **Turbopack** for faster builds
--   **Image Optimization** with next/image
-
-## Deployment
-
-### Vercel (Recommended)
-
-```bash
-npx vercel deploy
-```
-
-### Custom Server
-
-```bash
-npm run build
-npm run start
-```
-
-### Environment Variables
-
-```env
-NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1
-HUGGING_FACE_TOKEN=your_token_here
-```
-
-## Accessibility
-
-We aim to be fully accesibilty compliant (AA) see our accesibility plan for more info
+* **Atoms**: `src/components/atoms/` (Start here for basic styling changes)
+* **API Client**: `src/lib/api.ts` (Typed functions for calling the Backend)

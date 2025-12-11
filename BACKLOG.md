@@ -10,3 +10,9 @@ Future features or ideas we would love to see implemented.
 - More operations and browsing abilities on datasets
 - Refine UI
 - Admin capabilities
+
+## Code Cleanup
+
+- Drop supabase for own postgresql database with SQLAlchemy and Alembic
+- Refactor inference code
+- Refine Frontend code for modularity and reusability
