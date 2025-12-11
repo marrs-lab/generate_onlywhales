@@ -1,14 +1,5 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-*.md
 
-# But keep important docs
-!README.md
-!README-*.md
-!CONTRIBUTING*.md
-!LICENSE
-!LICENSE.*
-!CHANGELOG*.md
-!SECURITY*.md
 
 #gitlab
 .gitlab-ci-local/*

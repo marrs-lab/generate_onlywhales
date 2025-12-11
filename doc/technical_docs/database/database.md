@@ -10,14 +10,14 @@ Images will be stored in AWS?Cloudfare storage as discussed.
 
 ## Notes
 
--   User accounts with support for anonymous-to-authenticated migration
--   images is the base table for all images uploaded or generated
--   For uploaded_images metadata is specific to uploaded images (might add more when talking with client on whats given)
--   generated_images has metadata specific to AI-generated images (parameters etc)
--   ratings are user ratings for images (1-5 stars is our current model)
--   model_checkpoints contains fine-tuned modsel versions and checkpoints so we can compare perfomances etc.
--   training_datasets batches images by quality criteria for fine tuning
--   activity_log is our log for all significant happenings
+- User accounts with support for anonymous-to-authenticated migration
+- images is the base table for all images uploaded or generated
+- For uploaded_images metadata is specific to uploaded images (might add more when talking with client on whats given)
+- generated_images has metadata specific to AI-generated images (parameters etc)
+- ratings are user ratings for images (1-5 stars is our current model)
+- model_checkpoints contains fine-tuned modsel versions and checkpoints so we can compare perfomances etc.
+- training_datasets batches images by quality criteria for fine tuning
+- activity_log is our log for all significant happenings
 
 ## Sample Data
 
