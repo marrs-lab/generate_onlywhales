@@ -1,261 +1,174 @@
 # Ecoloop AI - Whale Image Generation and Database
 
-We provide a user-friendly interface to generate new whale images with fine-tuned models. We grow a scientific database of real and generated images of various whale species that can be used for image detection and further fine-tuning models.
+## Project Purpose
+
+We provide a user-friendly way to create new images of whales using advanced computer programs. We are building a scientific collection of both real and computer-generated whale images. This collection helps scientists and researchers improve systems that can automatically detect whales in the wild.
 
 ## Versions
 
-v0.4 - **Replicate Integration Complete**
+v0.4 - Replicate Integration Complete
 
--   ✅ Replicate API integration for image generation
--   ✅ Configurable model provider (Replicate or HuggingFace)
--   ✅ Enhanced error handling and logging
--   ✅ Environment configuration templates
--   ✅ Improved code structure and validation
+- Replicate integration for creating images
+- Choice between different AI services (Replicate or HuggingFace)
+- Better error checking and recording
+- Easy-to-use setup files
+- Improved code organization
 
-v0.3 - **Prototype Complete**
+v0.3 - Prototype Complete
 
--   Completed first version of database
--   Repository layer design pattern
--   Pydantic models for database
--   Service layer for fetching and uploading data
--   API for communication with frontend
--   Frontend redesign
+- First version of the database
+- Structured way to handle data
+- Rules for how data is saved
+- System to fetch and save information
+- Connection between the visual part and the system logic
+- rigorous design update
 
-## Tech Stack
+## Dependencies
 
-### AI Model Providers
+This project relies on several key pieces of software to work
 
--   **Replicate** (default) - Primary image generation service
--   **HuggingFace** (optional) - Alternative provider with fine-tuned whale LoRA
+### For the Backend
+
+- **FastAPI**: The main framework that runs the logic of the application.
+- **Python**: The programming language used for the heavy lifting and data processing.
+- **Supabase**: A service that handles our database and user accounts securely.
+
+### For the Frontend
+
+- **Next.js**: The tool used to build the website you see and interact with.
+- **TypeScript**: A version of JavaScript that helps prevent errors in the code.
+- **Tailwind CSS**: A tool for styling the website to make it look good.
+
+### For the Image Generation
+
+- **Replicate**: A service that runs the powerful AI models to generate images.
+- **HuggingFace** (Optional): Another service that can be used for specific whale models.
+
+## Deployment Overview
+
+1. **Local Development (Standard)**: You install each part (Python, Node.js) on your own computer and run them one by one. This is best if you are a developer who wants to change the code.
+
+2. **Docker (Containerized)**: This uses a tool called Docker to package everything up so you just have to press one button to start it. This is often easier if you just want to run the app without changing much.
 
 ## Quick Start
 
 ### Prerequisites
 
--   Node.js 18+
--   Python 3.8+
--   Docker & Docker Compose (for containerized deployment)
--   Supabase CLI ([Installation Guide](https://supabase.com/docs/guides/local-development))
--   **Replicate API Token** ([Get it here](https://replicate.com/account/api-tokens))
+Before you start, you need these installed on your computer:
+
+- Node.js (Version 18 or higher)
+- Python (Version 3.8 or higher)
+- Docker (Optional, only for the Containerized method)
+- Supabase CLI (For connecting to the database)
+- A Replicate API Token (To pay for and use the image generator)
 
 ### Local Development Setup
 
-1. **Clone and navigate to the project:**
-```bash
-cd GitLab_EcoLoopAI/app_whales
-```
+1. **Get to the project code:**
 
-2. **Set up environment files:**
-```bash
-# Backend
-cp backend/.env.example backend/.env
-# Edit backend/.env and add your API tokens
+    ```bash
+    cd app_whales
+    ```
 
-# Frontend
-cp frontend/.env.example frontend/.env
-# Edit frontend/.env if needed (defaults to localhost:8000)
-```
+2. **Set up the configuration files:**
 
-3. **Start Supabase (required for database):**
-```bash
-cd backend
-supabase start
-# Save the API URL and keys shown in the output
-cd ..
-```
+   Backend:
 
-4. **Install dependencies and run:**
+   ```bash
+   cd backend
+   cp .env.test .env
+   # Modify .env to use actual values
+   ```
 
-**Option A: Local Development (Recommended for development)**
-```bash
-# Backend
-cd backend
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-pip install -r requirements.txt
-python -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+   Frontend:
 
-# Frontend (in a new terminal)
-cd frontend
-npm install
-npm run dev
-```
+   ```.env
+   NEXT_PUBLIC_API_URL=http://localhost:8000/api
+   API_URL=http://backend:8000/api
+   ```
 
-**Option B: Docker Compose**
-```bash
-# Create Docker env files first
-cp backend/.env.docker.example backend/.env.docker
-cp frontend/.env.docker.example frontend/.env.docker
-# Edit the .env.docker files with your configuration
+3. **Start the Database:**
 
-# Start all services
-docker-compose up --build
-```
+    ```bash
+    cd backend
+    supabase start
+    # Copy the URL and keys provided in the output for .env
+    cd ..
+    ```
 
-5. **Access the application:**
--   Frontend: [http://localhost:3000](http://localhost:3000)
--   Backend API: [http://localhost:8000](http://localhost:8000)
--   API Docs: [http://localhost:8000/docs](http://localhost:8000/docs)
+4. **Install and Run:**
+
+    **Option A: Local Development (Best for editing code)**
+
+    ```bash
+    # Terminal 1: Start the Backend
+    cd backend
+    python -m venv .venv
+    source .venv/bin/activate
+    pip install -r requirements.txt
+    python -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+
+    # Terminal 2: Start the Frontend
+    cd frontend
+    npm install
+    npm run dev
+    ```
+
+    **Option B: Docker (Easier to just run)**
+
+    ```bash
+    # Start everything
+    docker-compose up --build
+    ```
+
+5. **Open the App:**
+    - Website: <http://localhost:3000>
+    - System API: <http://localhost:8000>
+
+## Detailed Documentation
 
 ### Frontend
 
-Link to the [Frontend Documentation](./docs/frontend.md)
-
--   **Next.js 15.5.4** - React framework with App Router
--   **TypeScript** - Type-safe development
--   **Tailwind CSS 4** - Modern styling
+Read the [Frontend Documentation](./doc/technical_docs/frontend.md) to learn about the website part.
 
 ### Backend
 
-Link to the [Backend Documentation](./docs/backend.md)
-
--   **FastAPI 0.119.1** - Python web framework
--   **Pydantic 2.12.3** - Data validation
--   **Uvicorn 0.38.0** - ASGI server
--   **Supabase 2.22.1** - Database and auth
--   **Replicate 1.0.7** - AI model hosting
+Read the [Backend Documentation](./doc/technical_docs/backend.md) to learn about the system logic.
 
 ### Database
 
-Link to the [Database Documentation](./docs/database/database.md)
+Read the [Database Documentation](./doc/technical_docs/database/database.md) to learn about how data is stored.
 
--   **PostgreSQL** (via Supabase)
--   User management with role-based access
--   Whale species data with flexible JSONB characteristics
--   Image storage and metadata
--   Rating and scoring of images
+## Configuration Details
 
-## Getting Started
+### Backend Settings
 
-### Prerequisites
+The backend needs a few passwords and links to work.
 
--   Node.js 18+
--   Python 3.8+
--   PostgreSQL database (or Supabase account)
+- **MODEL_PROVIDER**: Choose "replicate" or "huggingface".
+- **REPLICATE_API_TOKEN**: Your key from the Replicate website.
+- **SUPABASE_URL** and **KEYS**: Your connection details for the database.
 
-### Frontend Setup
+### Frontend Settings
 
-```bash
-cd frontend
-npm install
-npm run dev
-```
+The frontend just needs to know where to find the backend.
 
-Visit [http://localhost:3000](http://localhost:3000)
+- **NEXT_PUBLIC_API_URL**: usually <http://localhost:8000/api>
 
-### Backend Setup
+## Project Folders
 
-```bash
-cd backend
-sh initial_setup.sh
-```
+- **frontend/**: All the code for the website.
+- **backend/**: All the code for the logic and data.
+- **docs/**: More help files and guides.
 
-API available at [http://0.0.0.0:8000](http://0.0.0.0:8000)
+## Common Development Commands
 
-## Configuration
+**Frontend (Website):**
 
-### Required Environment Variables
+- `npm run dev`: Start the site
+- `npm run build`: Prepare the site for the public
+- `npm run lint`: Check the code for lint errors
 
-#### Backend Configuration
+**Backend (Logic):**
 
-The backend requires several environment variables. Use `.env.example` as a template:
-
-```bash
-cp backend/.env.example backend/.env
-```
-
-**Key Configuration Options:**
-
-1. **Model Provider Selection:**
-```bash
-MODEL_PROVIDER=replicate  # or "huggingface"
-```
-
-2. **Replicate Configuration (default):**
-```bash
-REPLICATE_API_TOKEN=r8_xxxxxxxxxxxxx  # Get from https://replicate.com/account/api-tokens
-```
-
-3. **HuggingFace Configuration (optional):**
-```bash
-HF_TOKEN=hf_xxxxxxxxxxxxx  # Get from https://huggingface.co/settings/tokens
-```
-
-4. **Supabase (from `supabase start` output):**
-```bash
-SUPABASE_URL=http://127.0.0.1:54321
-SUPABASE_ANON_KEY=eyJ...  # Copy from supabase start output
-SUPABASE_SERVICE_ROLE_KEY=eyJ...  # Copy from supabase start output
-```
-
-5. **Database:**
-```bash
-DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:54322/postgres
-```
-
-6. **S3 Storage (for Supabase storage):**
-```bash
-S3_ACCESS_KEY=your_key_from_supabase
-S3_SECRET_KEY=your_secret_from_supabase
-S3_REGION=local
-S3_ENDPOINT=http://127.0.0.1:54321/storage/v1/s3
-```
-
-#### Frontend Configuration
-
-The frontend only needs the API URL:
-
-```bash
-NEXT_PUBLIC_API_URL=http://localhost:8000/api
-```
-
-### Getting Your API Tokens
-
-1. **Replicate API Token (Required for image generation):**
-   - Sign up at [https://replicate.com](https://replicate.com)
-   - Go to [Account Settings > API Tokens](https://replicate.com/account/api-tokens)
-   - Create a new token and copy it to `REPLICATE_API_TOKEN` in your `.env`
-
-2. **Supabase Credentials (Required for database):**
-   - Run `supabase start` in the backend directory
-   - Copy the `API URL`, `anon key`, and `service_role key` from the output
-   - Paste them into your `.env` file
-
-3. **HuggingFace Token (Optional, only if using HuggingFace provider):**
-   - Sign up at [https://huggingface.co](https://huggingface.co)
-   - Go to [Settings > Access Tokens](https://huggingface.co/settings/tokens)
-   - Create a token and copy it to `HF_TOKEN`
-
-## Project Structure
-
-```
-app_whales/
-├── frontend/           # Next.js frontend application
-│   ├── src/app/       # App router pages
-│   ├── src/components/ # Reusable UI components
-├── backend/           # FastAPI backend application
-│   ├── app/          # Main application code
-│   ├── tests/        # Test files
-│   └── requirements.txt
-└── docs/             # Documentation
-```
-
-## Development Commands
-
-**Frontend:**
-
-```bash
-npm run dev      # Start development server
-npm run build    # Build for production
-npm run lint     # Run ESLint
-npm run format   # Format with Prettier
-```
-
-**Backend:**
-
-```bash
-python -m pytest               # Run tests
-black .                        # Format code
-pylint app/                    # Lint code
-uvicorn                        # api
-```
+- `./run_tests.sh`: Run automatic backend tests
