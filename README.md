@@ -1,145 +1,174 @@
-# Ecoloop AI - Whale Image generation and Database
+# Ecoloop AI - Whale Image Generation and Database
 
-We provide a user friendly interface to generate new whale iages with fine tuned Lora models. We grow a scientific database of real and generated images of various whale species that can be used for image detection and further fine tuning models.
+## Project Purpose
+
+We provide a user-friendly way to create new images of whales using advanced computer programs. We are building a scientific collection of both real and computer-generated whale images. This collection helps scientists and researchers improve systems that can automatically detect whales in the wild.
 
 ## Versions
 
-v0.3 - **Prototype_Complete**
+v0.4 - Replicate Integration Complete
 
--   Completed first version of database
--   repository layer design pattern
--   pydantic models for database
--   service layer fro fetching and uploading data
--   api for communication with frontend
--   frontend redesign
+- Replicate integration for creating images
+- Choice between different AI services (Replicate or HuggingFace)
+- Better error checking and recording
+- Easy-to-use setup files
+- Improved code organization
 
-## Tech Stack
+v0.3 - Prototype Complete
 
-## Development
+- First version of the database
+- Structured way to handle data
+- Rules for how data is saved
+- System to fetch and save information
+- Connection between the visual part and the system logic
+- rigorous design update
 
-Create env.docker files for frontend and backend first
+## Dependencies
 
-```bash
-cd backend
-supabase start
-cd ..
-docker-compose up --build
-```
+This project relies on several key pieces of software to work
 
-### Frontend
+### For the Backend
 
-Link to the [Frontend Documentation](./docs/frontend.md)
+- **FastAPI**: The main framework that runs the logic of the application.
+- **Python**: The programming language used for the heavy lifting and data processing.
+- **Supabase**: A service that handles our database and user accounts securely.
 
--   **Next.js 15.5.4** - React framework with App Router
--   **TypeScript** - Type-safe development
--   **Tailwind CSS 4** - Modern styling
+### For the Frontend
 
-### Backend
+- **Next.js**: The tool used to build the website you see and interact with.
+- **TypeScript**: A version of JavaScript that helps prevent errors in the code.
+- **Tailwind CSS**: A tool for styling the website to make it look good.
 
-Link to the [Backend Documentation](./docs/backend.md)
+### For the Image Generation
 
--   **FastAPI 0.119.1** - Python web framework
--   **Pydantic 2.12.3** - Data validation
--   **Uvicorn 0.38.0** - ASGI server
--   **Supabase 2.22.1** - Database and auth
--   **Replicate 1.0.7** - AI model hosting
+- **Replicate**: A service that runs the powerful AI models to generate images.
+- **HuggingFace** (Optional): Another service that can be used for specific whale models.
 
-### Database
+## Deployment Overview
 
-Link to the [Database Documentation](./docs/database/database.md)
+1. **Local Development (Standard)**: You install each part (Python, Node.js) on your own computer and run them one by one. This is best if you are a developer who wants to change the code.
 
--   **PostgreSQL** (via Supabase)
--   User management with role-based access
--   Whale species data with flexible JSONB characteristics
--   Image storage and metadata
--   Rating and scoring of images
+2. **Docker (Containerized)**: This uses a tool called Docker to package everything up so you just have to press one button to start it. This is often easier if you just want to run the app without changing much.
 
-## Getting Started
+## Quick Start
 
 ### Prerequisites
 
--   Node.js 18+
--   Python 3.8+
--   PostgreSQL database (or Supabase account)
+Before you start, you need these installed on your computer:
 
-### Frontend Setup
+- Node.js (Version 18 or higher)
+- Python (Version 3.8 or higher)
+- Docker (Optional, only for the Containerized method)
+- Supabase CLI (For connecting to the database)
+- A Replicate API Token (To pay for and use the image generator)
 
-```bash
-cd frontend
-npm install
-npm run dev
-```
+### Local Development Setup
 
-Visit [http://localhost:3000](http://localhost:3000)
+1. **Get to the project code:**
 
-### Backend Setup
+    ```bash
+    cd app_whales
+    ```
 
-```bash
-cd backend
-sh initial_setup.sh
-```
+2. **Set up the configuration files:**
 
-API available at [http://0.0.0.0:8000](http://0.0.0.0:8000)
+   Backend:
 
-### Environment Setup
+   ```bash
+   cd backend
+   cp .env.test .env
+   # Modify .env to use actual values
+   ```
 
-Download the supabase CLI [Tutorial](https://supabase.com/docs/guides/local-development?queryGroups=package-manager&package-manager=brew#quickstart)
+   Frontend:
 
-Create `.env` files in both frontend and backend with:
+   ```.env
+   NEXT_PUBLIC_API_URL=http://localhost:8000/api
+   API_URL=http://backend:8000/api
+   ```
 
-**Backend `.env`:**
+3. **Start the Database:**
 
-```
-# Supabase Configuration
-SUPABASE_URL=http://127.0.0.1:54321
-SUPABASE_ANON_KEY=your_anon_key
-SUPABASE_SERVICE_ROLE_KEY=your_service_role_key
+    ```bash
+    cd backend
+    supabase start
+    # Copy the URL and keys provided in the output for .env
+    cd ..
+    ```
 
-# Database Configuration
-DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:54322/postgres
+4. **Install and Run:**
 
-# S3 Storage Configuration (for file uploads)
-S3_ACCESS_KEY=your_s3_access
-S3_SECRET_KEY=your_s3_secret
-S3_REGION=local
-S3_ENDPOINT=http://127.0.0.1:54321/storage/v1/s3
+    **Option A: Local Development (Best for editing code)**
 
-# App Configuration
-PROJECT_NAME=ecoLoop
-DEBUG=True
-ENVIRONMENT=development
-```
+    ```bash
+    # Terminal 1: Start the Backend
+    cd backend
+    python -m venv .venv
+    source .venv/bin/activate
+    pip install -r requirements.txt
+    python -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 
-## Project Structure
+    # Terminal 2: Start the Frontend
+    cd frontend
+    npm install
+    npm run dev
+    ```
 
-```
-app_whales/
-├── frontend/           # Next.js frontend application
-│   ├── src/app/       # App router pages
-│   ├── src/components/ # Reusable UI components
-├── backend/           # FastAPI backend application
-│   ├── app/          # Main application code
-│   ├── tests/        # Test files
-│   └── requirements.txt
-└── docs/             # Documentation
-```
+    **Option B: Docker (Easier to just run)**
 
-## Development Commands
+    ```bash
+    # Start everything
+    docker-compose up --build
+    ```
 
-**Frontend:**
+5. **Open the App:**
+    - Website: <http://localhost:3000>
+    - System API: <http://localhost:8000>
 
-```bash
-npm run dev      # Start development server
-npm run build    # Build for production
-npm run lint     # Run ESLint
-npm run format   # Format with Prettier
-```
+## Detailed Documentation
 
-**Backend:**
+### Frontend
 
-```bash
-python -m pytest               # Run tests
-black .                        # Format code
-pylint app/                    # Lint code
-uvicorn                        # api
-```
+Read the [Frontend Documentation](./doc/technical_docs/frontend.md) to learn about the website part.
+
+### Backend
+
+Read the [Backend Documentation](./doc/technical_docs/backend.md) to learn about the system logic.
+
+### Database
+
+Read the [Database Documentation](./doc/technical_docs/database/database.md) to learn about how data is stored.
+
+## Configuration Details
+
+### Backend Settings
+
+The backend needs a few passwords and links to work.
+
+- **MODEL_PROVIDER**: Choose "replicate" or "huggingface".
+- **REPLICATE_API_TOKEN**: Your key from the Replicate website.
+- **SUPABASE_URL** and **KEYS**: Your connection details for the database.
+
+### Frontend Settings
+
+The frontend just needs to know where to find the backend.
+
+- **NEXT_PUBLIC_API_URL**: usually <http://localhost:8000/api>
+
+## Project Folders
+
+- **frontend/**: All the code for the website.
+- **backend/**: All the code for the logic and data.
+- **docs/**: More help files and guides.
+
+## Common Development Commands
+
+**Frontend (Website):**
+
+- `npm run dev`: Start the site
+- `npm run build`: Prepare the site for the public
+- `npm run lint`: Check the code for lint errors
+
+**Backend (Logic):**
+
+- `./run_tests.sh`: Run automatic backend tests

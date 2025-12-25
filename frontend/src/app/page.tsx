@@ -8,11 +8,12 @@
 
 "use client";
 
-import { LinkButton, LinkButtonVariant } from "@/components/atoms/LinkButton";
 import { NavLinkBar } from "@/components/organisms/NavLinkBar";
 import HelpSection from "@/components/organisms/PageSections/HelpSection";
 import MissionSection from "@/components/organisms/PageSections/MissionSection";
 import { motion, useMotionValueEvent, useScroll, type Variants } from "framer-motion";
+import { useRouter } from "next/navigation";
+import { getAuthToken } from "@/lib/auth";
 import * as React from "react";
 
 const FadeVariant: Variants = {
@@ -35,9 +36,22 @@ const FadeVariant: Variants = {
 export default function Home() {
     const { scrollYProgress } = useScroll();
     const [fadeState, setState] = React.useState<"onscreen" | "offscreen">("onscreen");
+    const router = useRouter();
+
     useMotionValueEvent(scrollYProgress, "change", (i) => {
         setState(i > 0.025 ? "offscreen" : "onscreen");
     });
+
+    const handleGetStarted = () => {
+        const token = getAuthToken();
+        if (!token) {
+            // Not logged in: redirect to login with tool/landing as destination
+            router.push("/login?redirect=%2Ftool%2Flanding");
+        } else {
+            // Logged in: navigate directly to landing page
+            router.push("/tool/landing");
+        }
+    };
 
     return (
         <main
@@ -109,14 +123,13 @@ export default function Home() {
                     whileHover={{ scale: 1.025, transition: { duration: 0.3 } }}
                     className="absolute inset-x-0 bottom-5 grid items-center justify-items-end pr-5 md:pr-5 z-50"
                 >
-                    <LinkButton
-                        href="/tool"
-                        variant={LinkButtonVariant.HIGHLIGHT}
-                        className="pointer-events-auto px-40 py-5 !bg-[var(--color-primary)] text-white"
+                    <button
+                        onClick={handleGetStarted}
+                        className="pointer-events-auto px-40 py-5 inline-flex items-center justify-center rounded-full bg-[var(--color-primary)] text-white text-sm font-semibold shadow-sm transition hover:brightness-110 active:translate-y-px md:text-base"
                         aria-label="button to navigate to tool"
                     >
                         Click here to get started!
-                    </LinkButton>
+                    </button>
                 </motion.div>
 
                 <div

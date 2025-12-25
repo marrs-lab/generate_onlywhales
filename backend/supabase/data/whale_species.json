@@ -1,110 +1,122 @@
 [
     {
-        "common_name": "Humpback Whale",
+        "id": 1,
         "scientific_name": "Megaptera novaeangliae",
+        "common_name": "Humpback Whale",
         "family": "Balaenopteridae",
         "genus": "Megaptera",
-        "description": "Large baleen whale known for complex songs and acrobatic breaching behavior",
+        "description": "The humpback whale is known for its long migrations, complex vocalizations, and dramatic breaches above the water.",
         "characteristics": {
-            "length": "12-16 meters",
-            "weight": "25-30 tonnes",
-            "diet": "Krill, small fish",
-            "conservation_status": "Least Concern",
+            "average_length": "12-16 meters",
+            "average_weight": "25-30 metric tons",
             "distinctive_features": [
                 "Long pectoral fins",
                 "Knobby head",
-                "Black and white tail flukes"
-            ]
+                "Black and white coloration"
+            ],
+            "habitat": "Worldwide oceans",
+            "conservation_status": "Least Concern",
+            "diet": "Krill, small fish"
         }
     },
     {
-        "common_name": "Blue Whale",
+        "id": 2,
         "scientific_name": "Balaenoptera musculus",
+        "common_name": "Blue Whale",
         "family": "Balaenopteridae",
         "genus": "Balaenoptera",
-        "description": "The largest animal to have ever lived on Earth",
+        "description": "The blue whale is the largest animal ever known to have lived on Earth and is recognized by its blue-gray mottled skin.",
         "characteristics": {
-            "length": "24-27 meters",
-            "weight": "100-200 tonnes",
-            "diet": "Krill",
-            "conservation_status": "Endangered",
+            "average_length": "24-27 meters",
+            "average_weight": "100-120 metric tons",
             "distinctive_features": [
+                "Massive size",
                 "Blue-gray coloration",
-                "Mottled skin pattern",
-                "Enormous size"
-            ]
+                "Mottled pattern"
+            ],
+            "habitat": "All major oceans",
+            "conservation_status": "Endangered",
+            "diet": "Primarily krill"
         }
     },
     {
-        "common_name": "Orca",
+        "id": 3,
         "scientific_name": "Orcinus orca",
+        "common_name": "Orca",
         "family": "Delphinidae",
         "genus": "Orcinus",
-        "description": "Largest member of the dolphin family, highly intelligent apex predator",
+        "description": "Orcas are apex predators with striking black and white bodies and complex social structures.",
         "characteristics": {
-            "length": "6-8 meters",
-            "weight": "3-6 tonnes",
-            "diet": "Fish, seals, other marine mammals",
-            "conservation_status": "Data Deficient",
+            "average_length": "6-8 meters",
+            "average_weight": "3-5 metric tons",
             "distinctive_features": [
                 "Black and white coloration",
                 "Tall dorsal fin",
                 "White eye patches"
-            ]
+            ],
+            "habitat": "All oceans, most common in coastal areas",
+            "conservation_status": "Data Deficient",
+            "diet": "Fish, marine mammals, seabirds"
         }
     },
     {
-        "common_name": "Beluga Whale",
+        "id": 4,
         "scientific_name": "Delphinapterus leucas",
+        "common_name": "Beluga Whale",
         "family": "Monodontidae",
         "genus": "Delphinapterus",
-        "description": "Small, white Arctic whale known for its vocalization abilities",
+        "description": "Beluga whales are small, white whales known for their bulbous foreheads and vocal communication.",
         "characteristics": {
-            "length": "4-5 meters",
-            "weight": "1.5 tonnes",
-            "diet": "Fish, squid, crustaceans",
-            "conservation_status": "Least Concern",
+            "average_length": "4-5 meters",
+            "average_weight": "1-1.5 metric tons",
             "distinctive_features": [
-                "White coloration",
-                "Rounded head (melon)",
-                "No dorsal fin"
-            ]
+                "All-white coloration",
+                "No dorsal fin",
+                "Bulbous forehead"
+            ],
+            "habitat": "Arctic and sub-Arctic waters",
+            "conservation_status": "Near Threatened",
+            "diet": "Fish, crustaceans, mollusks"
         }
     },
     {
-        "common_name": "Gray Whale",
+        "id": 5,
         "scientific_name": "Eschrichtius robustus",
+        "common_name": "Gray Whale",
         "family": "Eschrichtiidae",
         "genus": "Eschrichtius",
-        "description": "Baleen whale known for one of the longest migrations of any mammal",
+        "description": "Gray whales are baleen whales famous for their 12,000-mile round-trip migrations between feeding and breeding grounds.",
         "characteristics": {
-            "length": "12-15 meters",
-            "weight": "15-35 tonnes",
-            "diet": "Bottom-dwelling amphipods",
-            "conservation_status": "Least Concern",
+            "average_length": "11-15 meters",
+            "average_weight": "15-33 metric tons",
             "distinctive_features": [
-                "Gray coloration",
-                "Barnacle-covered skin",
-                "No dorsal fin"
-            ]
+                "Gray coloration with white patches",
+                "No dorsal fin",
+                "Barnacle-covered skin"
+            ],
+            "habitat": "North Pacific Ocean",
+            "conservation_status": "Least Concern",
+            "diet": "Bottom-dwelling amphipods"
         }
     },
     {
-        "common_name": "Sperm Whale",
+        "id": 6,
         "scientific_name": "Physeter macrocephalus",
+        "common_name": "Sperm Whale",
         "family": "Physeteridae",
         "genus": "Physeter",
-        "description": "Largest toothed whale and deepest diving mammal",
+        "description": "Sperm whales are the largest toothed whales and are recognized for their massive square heads and deep diving ability.",
         "characteristics": {
-            "length": "16-20 meters",
-            "weight": "40-50 tonnes",
-            "diet": "Giant squid, fish",
-            "conservation_status": "Vulnerable",
+            "average_length": "16-20 meters",
+            "average_weight": "35-45 metric tons",
             "distinctive_features": [
-                "Large square head",
-                "Wrinkled skin",
-                "Single blowhole on left side"
-            ]
+                "Massive square head",
+                "Dark gray coloration",
+                "Wrinkled skin"
+            ],
+            "habitat": "Deep waters worldwide",
+            "conservation_status": "Vulnerable",
+            "diet": "Primarily giant squid"
         }
     }
 ]

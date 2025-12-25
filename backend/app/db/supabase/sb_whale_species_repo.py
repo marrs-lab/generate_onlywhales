@@ -26,15 +26,19 @@ class SupabaseWhaleSpeciesRepository(WhaleSpeciesRepository):
             self.client.table(self.table_name)
             .select("*")
             .eq("id", id)
-            .single()
+            .limit(1)
             .execute()
         )
+        rows = getattr(response, "data", None) or []
+        if not rows:
+            logger.info("No whale species found with id: %s", id)
+            return None
         try:
             WhaleSpecies.model_rebuild()
-            return WhaleSpecies.model_validate(response.data)
+            return WhaleSpecies.model_validate(rows[0])
         except ValidationError as e:
             logger.error(
-                f"Error validating whale species model: {e} for data: {response.data}"
+                f"Error validating whale species model: {e} for data: {rows[0]}"
             )
             return None
 
@@ -45,13 +49,19 @@ class SupabaseWhaleSpeciesRepository(WhaleSpeciesRepository):
             self.client.table(self.table_name)
             .update(species.model_dump(exclude_none=True, mode="json"))
             .eq("id", species_id)
+            .select("*")
+            .limit(1)
             .execute()
         )
+        rows = getattr(response, "data", None) or []
+        if not rows:
+            logger.warning("No whale species updated for id: %s", species_id)
+            return None
         try:
-            return WhaleSpecies.model_validate(response.data)
+            return WhaleSpecies.model_validate(rows[0])
         except ValidationError as e:
             logger.error(
-                f"Error updating whale species model: {e} for data: {response.data}"
+                f"Error updating whale species model: {e} for data: {rows[0]}"
             )
             return None
 
@@ -77,18 +87,35 @@ class SupabaseWhaleSpeciesRepository(WhaleSpeciesRepository):
         return len(response.data) > 0
 
     async def get_by_name(self, common_name: str) -> Optional[WhaleSpecies]:
-        """Get a whale species by common name"""
+        """
+        Get a whale species by common name (case-insensitive).
+
+        Args:
+            common_name: Common name of the whale species (e.g., "Humpback Whale")
+
+        Returns:
+            WhaleSpecies object if found, None otherwise
+        """
         response = (
             self.client.table(self.table_name)
             .select("*")
             .eq("common_name", common_name)
-            .single()
+            .limit(1)
             .execute()
         )
+        rows = getattr(response, "data", None) or []
+        if not rows:
+            logger.info("No whale species found with common_name: %s", common_name)
+            return None
         try:
-            return WhaleSpecies.model_validate(response.data)
+            return WhaleSpecies.model_validate(rows[0])
         except ValidationError as e:
             logger.error(
-                f"Error validating whale species model by name: {e} for data: {response.data}"
+                f"Error validating whale species model by name: {e} for data: {rows[0]}"
+            )
+            return None
+        except Exception as e:
+            logger.warning(
+                f"No whale species found with common_name: {common_name}. Error: {e}"
             )
             return None

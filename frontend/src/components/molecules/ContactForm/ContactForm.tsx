@@ -2,6 +2,7 @@
 
 import { Input, InputVariant } from "@/components/atoms/Input";
 import { ButtonVariant, SimpleButton } from "@/components/atoms/SimpleButton";
+import { apiService } from "@/lib/api";
 import React, { useState } from "react";
 
 // TODO: interface in types file
@@ -26,6 +27,8 @@ export const ContactForm: React.FC<ContactFormProps> = ({ className = "" }) => {
 
     const [errors, setErrors] = useState<Partial<FormData>>({});
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const [statusMessage, setStatusMessage] = useState<string | null>(null);
+    const [statusVariant, setStatusVariant] = useState<"success" | "error" | null>(null);
 
     const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
@@ -58,16 +61,18 @@ export const ContactForm: React.FC<ContactFormProps> = ({ className = "" }) => {
         if (!validateForm()) return;
 
         setIsSubmitting(true);
+        setStatusMessage(null);
+        setStatusVariant(null);
 
         try {
-            // TODO: implement
-            await new Promise((resolve) => setTimeout(resolve, 1000));
-
-            // Reset form on success
+            await apiService.submitContact(formData);
             setFormData({ name: "", email: "", subject: "", message: "" });
-            alert("Email sent successfully!");
+            setStatusMessage("Thanks for reaching out! We'll respond shortly.");
+            setStatusVariant("success");
         } catch (err) {
-            alert("Failed to send email");
+            console.error(err);
+            setStatusMessage(err instanceof Error ? err.message : "Failed to send message.");
+            setStatusVariant("error");
         } finally {
             setIsSubmitting(false);
         }
@@ -120,6 +125,12 @@ export const ContactForm: React.FC<ContactFormProps> = ({ className = "" }) => {
                 multiline
                 required
             />
+
+            {statusMessage && (
+                <p className={`text-sm ${statusVariant === "success" ? "text-emerald-200" : "text-red-300"}`}>
+                    {statusMessage}
+                </p>
+            )}
 
             <div className="flex justify-end">
                 <SimpleButton type="submit" variant={ButtonVariant.PRIMARY} loading={isSubmitting}>

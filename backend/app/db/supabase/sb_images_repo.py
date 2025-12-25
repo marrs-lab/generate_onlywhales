@@ -90,23 +90,54 @@ class SupabaseImagesRepository(ImagesRepository):
         limit: int = 20,
         offset: int = 0,
     ) -> List[Images]:
-        # implement status filtering
-        response = (
+        """
+        Get images for a specific species with optional filtering and pagination.
+
+        Args:
+            species_id: ID of the whale species
+            status: Optional status filter (e.g., 'approved', 'pending_clip')
+            limit: Maximum number of results to return
+            offset: Number of results to skip (for pagination)
+
+        Returns:
+            List of Images matching the criteria
+        """
+        # Build query with species filter
+        query = (
             self.client.table(self.table_name)
             .select("*")
             .eq("species_id", species_id)
-            .execute()
         )
 
+        # Add status filter if provided
+        if status is not None:
+            query = query.eq("status", status.value)
+
+        # Apply server-side pagination
+        query = query.range(offset, offset + limit - 1)
+
+        # Execute query
+        response = query.execute()
+
         if not response.data:
-            logger.info(f"No images found for species_id: {species_id}")
+            logger.info(
+                f"No images found for species_id: {species_id}, "
+                f"status: {status.value if status else 'any'}, "
+                f"offset: {offset}, limit: {limit}"
+            )
             return []
 
+        # Validate and return images
         images = []
-        for item in response.data[:limit]:
+        for item in response.data:
             try:
                 image = Images.model_validate(item)
                 images.append(image)
             except ValidationError as e:
                 logger.error(f"Error validating image model: {e} for data: {item}")
+
+        logger.info(
+            f"Returned {len(images)} images for species_id: {species_id}, "
+            f"status: {status.value if status else 'any'}"
+        )
         return images

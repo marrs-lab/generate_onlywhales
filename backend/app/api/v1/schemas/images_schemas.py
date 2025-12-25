@@ -18,11 +18,29 @@ class ImagesListForModelOverviewResponse(BaseModel):
 
 class GenerateImageRequest(BaseModel):
     prompt: Optional[str] = Field(
-        None, min_length=1, description="Text prompt for image generation"
+        None,
+        min_length=1,
+        max_length=1000,
+        description="Text prompt for image generation"
     )
-    species_name: Optional[str] = Field(None, description="Whale species name")
-    selected_tags: Optional[List[int]] = Field(None, description="List of tag IDs")
-    is_freeform: bool = Field(True, description="Whether the prompt is freeform text")
+    species_name: Optional[str] = Field(
+        None,
+        max_length=100,
+        description="Whale species name"
+    )
+    selected_tags: Optional[List[int]] = Field(
+        None,
+        max_length=20,
+        description="List of tag IDs"
+    )
+    is_freeform: bool = Field(
+        True,
+        description="Whether the prompt is freeform text"
+    )
+    lora_model_id: Optional[UUID] = Field(
+        None,
+        description="Optional LoRA model ID for custom model generation"
+    )
 
 
 class GenerateImageResponse(BaseModel):
